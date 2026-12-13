@@ -100,14 +100,17 @@ export interface GithubProjectItem {
   featured?: boolean;
 }
 
+export type CertificateCategory = 'ai' | 'backend' | 'hki' | 'security' | 'seminar';
+
 export interface CertificateItem {
   id: string;
   title: LocalizedText;
   issuer: string;
   issueDate: string;
   credentialId: string;
-  credentialUrl: string;
-  category: 'cloud' | 'frontend' | 'backend' | 'security' | 'ai';
+  credentialUrl?: string;
+  documentUrl?: string;
+  category: CertificateCategory;
   skills: string[];
   description: LocalizedText;
 }
