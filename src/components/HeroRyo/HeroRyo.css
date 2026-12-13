@@ -321,17 +321,18 @@
   align-items: center;
   justify-content: center;
   padding: 10px 12px;
+  color: #121726;
 }
 
 .hero-ryo__emblem-svg {
   width: 108px;
   height: auto;
   display: block;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
 }
 
 .hero-ryo__card--icon:hover .hero-ryo__emblem-svg {
-  transform: rotate(-5deg) scale(1.05);
+  transform: translateY(-2px) scale(1.05);
 }
 
 .hero-ryo__card--bio {
@@ -791,4 +792,148 @@
     font-size: 0.94rem;
     width: 100%;
   }
+}
+
+/* ==========================================================================
+   PERSONA 3 DARK HOUR EDITION ([data-theme='dark'])
+   ========================================================================== */
+[data-theme='dark'] .hero-ryo {
+  background-color: #050c1f;
+  color: var(--ink-light, #f4f8ff);
+}
+
+[data-theme='dark'] .hero-ryo__topbar {
+  border-bottom-color: rgba(244, 248, 255, 0.28);
+}
+
+[data-theme='dark'] .hero-ryo__blue-bar {
+  background-color: #3b82ff;
+  box-shadow: 0 0 14px rgba(59, 130, 255, 0.55);
+}
+
+[data-theme='dark'] .hero-ryo__top-label,
+[data-theme='dark'] .hero-ryo__creator-prefix,
+[data-theme='dark'] .hero-ryo__jp-tagline,
+[data-theme='dark'] .hero-ryo__secondary-tagline {
+  color: #f4f8ff;
+}
+
+[data-theme='dark'] .hero-ryo__rule,
+[data-theme='dark'] .hero-ryo__subtitle-dash {
+  background-color: rgba(244, 248, 255, 0.72);
+}
+
+[data-theme='dark'] .hero-ryo__creator-pill {
+  background-color: rgba(11, 26, 61, 0.92);
+  border-color: rgba(36, 229, 255, 0.72);
+  color: #ffffff;
+}
+
+[data-theme='dark'] .hero-ryo__creator-pill:hover,
+[data-theme='dark'] .hero-ryo__creator-pill:focus-visible {
+  background-color: var(--p3-cyan, #24e5ff);
+  border-color: var(--p3-cyan, #24e5ff);
+  color: var(--p3-navy, #040d26);
+}
+
+[data-theme='dark'] .hero-ryo__giant-word {
+  color: #3b82ff;
+  text-shadow: 0 0 42px rgba(59, 130, 255, 0.22);
+}
+
+[data-theme='dark'] .hero-ryo__ghost--photo {
+  opacity: 0.14;
+}
+
+[data-theme='dark'] .hero-ryo__ghost-img {
+  filter: grayscale(100%) brightness(1.7);
+}
+
+[data-theme='dark'] .hero-ryo__ghost-svg path {
+  fill: #c7ddff;
+}
+
+[data-theme='dark'] .ryo-artwork--photo .ryo-artwork__img,
+[data-theme='dark'] .ryo-artwork__svg {
+  filter: drop-shadow(-8px 10px 24px rgba(0, 0, 0, 0.58));
+}
+
+[data-theme='dark'] .hero-ryo__card {
+  background-color: rgba(11, 26, 61, 0.94);
+  border-color: rgba(56, 189, 248, 0.34);
+  box-shadow:
+    0 16px 36px rgba(2, 6, 20, 0.58),
+    0 0 0 1px rgba(59, 130, 255, 0.14);
+}
+
+[data-theme='dark'] .hero-ryo__card:hover {
+  border-color: rgba(36, 229, 255, 0.7);
+  box-shadow:
+    0 20px 40px rgba(2, 8, 26, 0.68),
+    0 0 20px rgba(0, 184, 255, 0.18);
+}
+
+[data-theme='dark'] .hero-ryo__card--icon {
+  color: #e6f2ff;
+}
+
+[data-theme='dark'] .hero-ryo__card--icon:hover {
+  color: var(--p3-cyan, #24e5ff);
+}
+
+[data-theme='dark'] .hero-ryo__card-name {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .hero-ryo__card-desc {
+  color: #d6e4ff;
+}
+
+[data-theme='dark'] .hero-ryo__action-rail {
+  background-color: #050c1f;
+  border-top-color: rgba(244, 248, 255, 0.24);
+}
+
+[data-theme='dark'] .hero-ryo__issue-code {
+  color: var(--p3-cyan, #24e5ff);
+}
+
+[data-theme='dark'] .hero-ryo__scroll-cue {
+  color: #b7ccff;
+}
+
+[data-theme='dark'] .hero-ryo__scroll-cue:hover,
+[data-theme='dark'] .hero-ryo__scroll-cue:focus-visible {
+  color: var(--p3-cyan, #24e5ff);
+}
+
+[data-theme='dark'] .hero-ryo__cta--primary {
+  background-color: var(--p3-royal, #1d5cff);
+  color: #ffffff;
+}
+
+[data-theme='dark'] .hero-ryo__cta--primary:hover,
+[data-theme='dark'] .hero-ryo__cta--primary:focus-visible {
+  background-color: #3b82ff;
+}
+
+[data-theme='dark'] .hero-ryo__cta--secondary {
+  background-color: #0b1a3d;
+  color: #f4f8ff;
+  box-shadow: inset 0 0 0 2px var(--p3-electric, #00b8ff);
+}
+
+[data-theme='dark'] .hero-ryo__cta--secondary:hover,
+[data-theme='dark'] .hero-ryo__cta--secondary:focus-visible {
+  background-color: var(--p3-cyan, #24e5ff);
+  color: var(--p3-navy, #040d26);
+  box-shadow: inset 0 0 0 2px var(--p3-cyan, #24e5ff);
+}
+
+[data-theme='dark'] .hero-ryo__transition {
+  background-color: #050c1f;
+}
+
+[data-theme='dark'] .hero-ryo__slash--navy {
+  background-color: #050c1f;
 }

@@ -1,8 +1,33 @@
 import { useEffect, useState } from 'react';
 import { portfolioConfig } from '../../data/portfolio.config';
 import { useLanguage } from '../../context/LanguageContext';
+import { useTheme } from '../../context/ThemeContext';
 import type { LocalizedText } from '../../types/portfolio';
 import './Navbar.css';
+
+function ThemeIcon({ isDark }: { isDark: boolean }) {
+  if (isDark) {
+    return (
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2" />
+        <line x1="12" y1="2.5" x2="12" y2="5" />
+        <line x1="12" y1="19" x2="12" y2="21.5" />
+        <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
+        <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
+        <line x1="2.5" y1="12" x2="5" y2="12" />
+        <line x1="19" y1="12" x2="21.5" y2="12" />
+        <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
+        <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z" />
+    </svg>
+  );
+}
 
 interface NavSectionItem {
   id: string;
@@ -23,9 +48,11 @@ const NAV_SECTIONS: NavSectionItem[] = [
 
 export function Navbar() {
   const { locale, toggleLocale, pick } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
   const [activeId, setActiveId] = useState<string>('hero');
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
+  const isDark = theme === 'dark';
 
   // Deterministic scroll-position & resize tracking (plus IntersectionObserver layout-shift sync)
   useEffect(() => {
@@ -119,6 +146,14 @@ export function Navbar() {
       ? 'Switch language to Indonesian'
       : 'Ganti bahasa ke Bahasa Inggris';
 
+  const themeButtonLabel = isDark
+    ? locale === 'id'
+      ? 'Ganti ke Mode Terang'
+      : 'Switch to Light Mode'
+    : locale === 'id'
+      ? 'Ganti ke Mode Gelap'
+      : 'Switch to Dark Mode';
+
   return (
     <>
       <header
@@ -160,8 +195,19 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right Controls: Prominent EN/ID Toggle + Mobile Hamburger */}
+          {/* Right Controls: Theme Toggle + EN/ID Toggle + Mobile Hamburger */}
           <div className="p3-nav__controls">
+            <button
+              type="button"
+              className="p3-nav__theme-btn"
+              onClick={toggleTheme}
+              aria-pressed={isDark}
+              aria-label={themeButtonLabel}
+              title={themeButtonLabel}
+            >
+              <ThemeIcon isDark={isDark} />
+            </button>
+
             <button
               type="button"
               className="p3-nav__lang-btn"
@@ -267,6 +313,29 @@ export function Navbar() {
         </nav>
 
         <div className="p3-drawer__footer">
+          <button
+            type="button"
+            className="p3-drawer__theme-btn"
+            onClick={toggleTheme}
+            tabIndex={drawerOpen ? 0 : -1}
+            aria-pressed={isDark}
+            aria-label={themeButtonLabel}
+          >
+            <span>{locale === 'id' ? 'TEMA' : 'THEME'}</span>
+            <span className="p3-drawer__theme-pill">
+              <ThemeIcon isDark={isDark} />
+              <span>
+                {isDark
+                  ? locale === 'id'
+                    ? 'GELAP'
+                    : 'DARK'
+                  : locale === 'id'
+                    ? 'TERANG'
+                    : 'LIGHT'}
+              </span>
+            </span>
+          </button>
+
           <button
             type="button"
             className="p3-drawer__lang-btn"

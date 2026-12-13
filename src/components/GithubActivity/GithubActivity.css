@@ -1284,3 +1284,289 @@ a.p3-commit-sha:hover {
     font-size: 0.82rem;
   }
 }
+
+/* ---------- Persona 3 Dark Hour Theme ---------- */
+[data-theme='dark'] .gh-activity {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(36, 229, 255, 0.14), transparent 44%),
+    linear-gradient(180deg, #060f26 0%, #050c1f 100%);
+  color: #f4f8ff;
+}
+
+[data-theme='dark'] .gh-activity__index-tag {
+  background: var(--p3-cobalt);
+  color: var(--p3-cyan);
+  box-shadow: 3px 3px 0 rgba(36, 229, 255, 0.45);
+}
+
+[data-theme='dark'] .gh-activity__jp {
+  color: #79efff;
+}
+
+[data-theme='dark'] .gh-activity__title {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .gh-status-pill--live {
+  background: rgba(4, 13, 38, 0.94);
+  color: #6ef9ff;
+  border-color: var(--p3-cyan);
+}
+
+[data-theme='dark'] .gh-status-pill--loading {
+  background: rgba(29, 92, 255, 0.22);
+  color: #a6d7ff;
+  border-color: rgba(36, 229, 255, 0.45);
+}
+
+[data-theme='dark'] .gh-status-pill--fallback {
+  background: #0d1f47;
+  color: #f4f8ff;
+  border-color: rgba(36, 229, 255, 0.52);
+}
+
+[data-theme='dark'] .gh-switcher__field {
+  background: #0b193b;
+  border-color: rgba(36, 229, 255, 0.48);
+  box-shadow: 3px 3px 0 rgba(0, 184, 255, 0.22);
+}
+
+[data-theme='dark'] .gh-switcher__field:focus-within {
+  border-color: var(--p3-cyan);
+  box-shadow: 3px 3px 0 var(--p3-cyan);
+}
+
+[data-theme='dark'] .gh-switcher__at {
+  color: var(--p3-cyan);
+}
+
+[data-theme='dark'] .gh-switcher__input {
+  color: #f4f8ff;
+}
+
+[data-theme='dark'] .gh-switcher__input::placeholder {
+  color: #8da6d9;
+  opacity: 0.85;
+}
+
+[data-theme='dark'] .gh-switcher__submit {
+  background: var(--p3-royal);
+  color: #ffffff;
+  border-color: var(--p3-cyan);
+  box-shadow: 3px 3px 0 #020817;
+}
+
+[data-theme='dark'] .gh-switcher__submit:hover:not(:disabled) {
+  background: var(--p3-cyan);
+  color: #040d26;
+  border-color: var(--p3-cyan);
+  box-shadow: 4px 4px 0 var(--p3-royal);
+}
+
+[data-theme='dark'] .gh-switcher__reset {
+  background: #0d1f47;
+  color: #e6f0ff;
+  border-color: rgba(36, 229, 255, 0.45);
+  box-shadow: 3px 3px 0 rgba(2, 8, 24, 0.72);
+}
+
+[data-theme='dark'] .gh-switcher__reset:hover:not(:disabled) {
+  background: var(--p3-cyan);
+  color: #040d26;
+  border-color: var(--p3-cyan);
+}
+
+[data-theme='dark'] .gh-activity__notice {
+  background: rgba(15, 33, 74, 0.88);
+  border: 1px solid rgba(36, 229, 255, 0.22);
+  border-left: 4px solid var(--p3-cyan);
+  color: #d5e4ff;
+}
+
+[data-theme='dark'] .gh-activity__notice-icon {
+  color: var(--p3-cyan);
+}
+
+[data-theme='dark'] .p3-cal-stage {
+  background: #0a1736;
+  border-color: rgba(36, 229, 255, 0.28);
+  box-shadow:
+    0 24px 60px rgba(0, 4, 16, 0.65),
+    8px 8px 0 var(--p3-royal);
+}
+
+/* Preserve crisp high-contrast ink inside vibrant left P3R calendar */
+[data-theme='dark'] .p3-cal-brand__word,
+[data-theme='dark'] .p3-cal-brand__year,
+[data-theme='dark'] .p3-cal-day--active,
+[data-theme='dark'] .p3-cal-day--selected .p3-cal-day__num {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .p3-cal-nav-btn__bumper {
+  background: #ffffff;
+  color: #040d26;
+}
+
+[data-theme='dark'] .p3-cal-day__dot {
+  background: #ffffff;
+}
+
+/* Dark Cobalt Right Editorial Push Feed */
+[data-theme='dark'] .p3-feed-panel {
+  background: #0a1736;
+  color: #f4f8ff;
+}
+
+[data-theme='dark'] .p3-feed-panel__shards {
+  background:
+    linear-gradient(125deg, transparent 58%, rgba(36, 229, 255, 0.08) 58%, rgba(36, 229, 255, 0.08) 64%, transparent 64%),
+    linear-gradient(235deg, transparent 74%, rgba(29, 92, 255, 0.12) 74%, rgba(29, 92, 255, 0.12) 82%, transparent 82%);
+}
+
+[data-theme='dark'] .p3-feed-header__title-group {
+  border-bottom-color: rgba(36, 229, 255, 0.45);
+}
+
+[data-theme='dark'] .p3-feed-header__sub {
+  color: var(--p3-cyan);
+}
+
+[data-theme='dark'] .p3-feed-header__big {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .p3-feed-date-pill {
+  background: var(--p3-cyan);
+  color: #040d26;
+}
+
+[data-theme='dark'] .p3-feed-clear-btn {
+  background: #0f214a;
+  color: #7ef7ff;
+  border-color: var(--p3-cyan);
+}
+
+[data-theme='dark'] .p3-feed-clear-btn:hover {
+  background: var(--p3-cyan);
+  color: #040d26;
+}
+
+[data-theme='dark'] .p3-feed-list::-webkit-scrollbar-track {
+  background: #060f26;
+}
+
+[data-theme='dark'] .p3-feed-list::-webkit-scrollbar-thumb {
+  background: rgba(36, 229, 255, 0.42);
+}
+
+[data-theme='dark'] .p3-push-card {
+  background: #0f214a;
+  border-color: rgba(36, 229, 255, 0.24);
+  box-shadow: 0 6px 18px rgba(2, 8, 24, 0.45);
+}
+
+[data-theme='dark'] .p3-push-card:hover {
+  border-color: var(--p3-cyan);
+  box-shadow: 0 10px 26px rgba(0, 184, 255, 0.24);
+}
+
+[data-theme='dark'] .p3-push-card__head {
+  background: linear-gradient(105deg, #040d26 0%, #091d52 68%, #1038a8 100%);
+  border-bottom: 1px solid rgba(36, 229, 255, 0.2);
+  color: #ffffff;
+}
+
+[data-theme='dark'] .p3-push-card__repo-link {
+  color: #ffffff;
+}
+
+[data-theme='dark'] a.p3-push-card__repo-link:hover {
+  color: var(--p3-cyan);
+}
+
+[data-theme='dark'] .p3-commit-count {
+  background: var(--p3-cyan);
+  color: #040d26;
+}
+
+[data-theme='dark'] .p3-push-card__time {
+  color: #9bb4e4;
+}
+
+[data-theme='dark'] .p3-commit-sha {
+  background: rgba(36, 229, 255, 0.14);
+  border-color: rgba(36, 229, 255, 0.5);
+  color: #7ef7ff;
+  box-shadow: 0 0 10px rgba(36, 229, 255, 0.16);
+}
+
+[data-theme='dark'] a.p3-commit-sha:hover {
+  background: var(--p3-cyan);
+  border-color: var(--p3-cyan);
+  color: #040d26;
+}
+
+[data-theme='dark'] .p3-commit-msg {
+  color: #eef4ff;
+}
+
+[data-theme='dark'] .p3-commit-summary {
+  color: #b4c8ef;
+}
+
+[data-theme='dark'] .p3-commit-toggle {
+  background: rgba(4, 13, 38, 0.65);
+  border-color: rgba(36, 229, 255, 0.45);
+  color: #7ef7ff;
+}
+
+[data-theme='dark'] .p3-commit-toggle:hover {
+  background: var(--p3-cyan);
+  border-color: var(--p3-cyan);
+  color: #040d26;
+}
+
+[data-theme='dark'] .p3-skeleton-card {
+  background: #0f214a;
+  border-color: rgba(36, 229, 255, 0.2);
+}
+
+[data-theme='dark'] .p3-skeleton-card__bar {
+  background: linear-gradient(90deg, #132a5c 25%, #1d3c7a 50%, #132a5c 75%);
+  background-size: 200% 100%;
+}
+
+[data-theme='dark'] .p3-skeleton-card__line {
+  background: linear-gradient(90deg, #152e64 25%, #22448a 50%, #152e64 75%);
+  background-size: 200% 100%;
+}
+
+[data-theme='dark'] .p3-feed-empty {
+  background: #0f214a;
+  border-color: rgba(36, 229, 255, 0.35);
+}
+
+[data-theme='dark'] .p3-feed-empty__title {
+  color: #c9dbff;
+}
+
+[data-theme='dark'] .p3-feed-guide {
+  border-top-color: rgba(36, 229, 255, 0.18);
+}
+
+[data-theme='dark'] .p3-feed-guide__line {
+  background: var(--p3-cyan);
+}
+
+[data-theme='dark'] .p3-feed-guide__hint {
+  color: #9cb6e8;
+}
+
+@media (max-width: 480px) {
+  [data-theme='dark'] .p3-cal-stage {
+    box-shadow:
+      0 14px 36px rgba(0, 4, 16, 0.6),
+      4px 4px 0 var(--p3-royal);
+  }
+}

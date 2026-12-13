@@ -90,10 +90,15 @@ export function HeroRyo() {
             />
           </div>
 
-          {/* Layer 4: Floating Bottom-Left Dual White Editorial Cards */}
+          {/* Layer 4: Floating Bottom-Left Dual Editorial Cards */}
           <div className="hero-ryo__cards">
-            <div className="hero-ryo__card hero-ryo__card--icon" aria-hidden="true">
-              <RyoCardEmblem />
+            <div
+              className="hero-ryo__card hero-ryo__card--icon"
+              title={locale === 'id' ? 'Laptop / Workstation Developer' : 'Laptop / Developer Workstation'}
+            >
+              <RyoCardEmblem
+                label={locale === 'id' ? 'Laptop / Workstation Developer' : 'Laptop / Developer Workstation'}
+              />
             </div>
 
             <div className="hero-ryo__card hero-ryo__card--bio">

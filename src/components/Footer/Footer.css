@@ -387,3 +387,15 @@
     align-items: flex-start;
   }
 }
+
+[data-theme='dark'] .p3-footer {
+  background-color: #03091a;
+}
+
+[data-theme='dark'] .p3-footer__top-slash {
+  background-color: #050c1f;
+}
+
+[data-theme='dark'] .p3-footer__slash-navy {
+  background-color: #03091a;
+}

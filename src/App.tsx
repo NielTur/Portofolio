@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { portfolioConfig } from './data/portfolio.config';
 import { Navbar } from './components/Navbar/Navbar';
 import { HeroRyo } from './components/HeroRyo/HeroRyo';
@@ -46,8 +47,10 @@ function PortfolioShell() {
 
 export default function App() {
   return (
-    <LanguageProvider>
-      <PortfolioShell />
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <PortfolioShell />
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }

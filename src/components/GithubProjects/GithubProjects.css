@@ -943,3 +943,290 @@
     text-align: center;
   }
 }
+
+/* ---------- Persona 3 Dark Hour Theme ---------- */
+[data-theme='dark'] .gh-projects {
+  background: linear-gradient(180deg, #050c1f 0%, #071330 100%);
+  color: #f4f8ff;
+}
+
+[data-theme='dark'] .gh-projects__top-slash {
+  opacity: 0.28;
+}
+
+[data-theme='dark'] .gh-projects__halftone-corner {
+  background-image: radial-gradient(
+    rgba(36, 229, 255, 0.22) 2px,
+    transparent 2.4px
+  );
+}
+
+[data-theme='dark'] .gh-projects__index-tag {
+  background: var(--p3-cobalt);
+  color: #ffffff;
+  box-shadow: 3px 3px 0 var(--p3-cyan);
+}
+
+[data-theme='dark'] .gh-projects__jp {
+  color: #79efff;
+}
+
+[data-theme='dark'] .gh-projects__title {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .gh-projects__subtitle {
+  color: #b4c7ec;
+}
+
+[data-theme='dark'] .gh-proj-pill--live {
+  background: #040d26;
+  color: #6ef9ff;
+  border-color: var(--p3-cyan);
+}
+
+[data-theme='dark'] .gh-proj-pill--loading {
+  background: rgba(29, 92, 255, 0.22);
+  color: #a6d7ff;
+  border-color: rgba(36, 229, 255, 0.45);
+}
+
+[data-theme='dark'] .gh-proj-pill--fallback {
+  background: #0c1c42;
+  color: #f4f8ff;
+  border-color: rgba(36, 229, 255, 0.52);
+}
+
+[data-theme='dark'] .gh-projects__profile-link {
+  color: #79efff;
+}
+
+[data-theme='dark'] .gh-projects__profile-link:hover {
+  color: #ffffff;
+  border-bottom-color: var(--p3-cyan);
+}
+
+[data-theme='dark'] .gh-projects__notice {
+  background: #0b193b;
+  border-color: rgba(36, 229, 255, 0.25);
+  border-left-color: var(--p3-cyan);
+}
+
+[data-theme='dark'] .gh-projects__notice-badge {
+  background: var(--p3-cyan);
+  color: #040d26;
+}
+
+[data-theme='dark'] .gh-projects__notice-text {
+  color: #d5e4ff;
+}
+
+/* Dark Skewed Language Filter Tabs */
+[data-theme='dark'] .gh-lang-tab {
+  background: #0c1c42;
+  color: #e8f1ff;
+  border-color: rgba(36, 229, 255, 0.38);
+  box-shadow: 3px 3px 0 rgba(2, 8, 24, 0.78);
+}
+
+[data-theme='dark'] .gh-lang-tab:hover {
+  background: #132c63;
+  color: #ffffff;
+  border-color: var(--p3-cyan);
+  box-shadow: 4px 5px 0 rgba(36, 229, 255, 0.34);
+}
+
+[data-theme='dark'] .gh-lang-tab__count {
+  background: rgba(36, 229, 255, 0.16);
+  color: #8af8ff;
+}
+
+[data-theme='dark'] .gh-lang-tab--active {
+  background: linear-gradient(115deg, var(--p3-cyan) 0%, var(--p3-electric) 100%);
+  color: #040d26;
+  border-color: #8af8ff;
+  box-shadow: 4px 4px 0 var(--p3-royal);
+}
+
+[data-theme='dark'] .gh-lang-tab--active:hover {
+  background: linear-gradient(115deg, #6ef8ff 0%, var(--p3-cyan) 100%);
+  color: #040d26;
+}
+
+[data-theme='dark'] .gh-lang-tab--active .gh-lang-tab__count {
+  background: rgba(4, 13, 38, 0.2);
+  color: #040d26;
+}
+
+/* Dark Cobalt Repo Cards */
+[data-theme='dark'] .gh-mission-card {
+  background: #0b193b;
+  border-color: rgba(36, 229, 255, 0.24);
+  border-left-color: var(--p3-cyan);
+  color: #f4f8ff;
+  box-shadow: 5px 5px 0 rgba(29, 92, 255, 0.28);
+}
+
+[data-theme='dark'] .gh-mission-card:hover {
+  border-color: var(--p3-cyan);
+  box-shadow: 8px 9px 0 rgba(36, 229, 255, 0.34);
+}
+
+[data-theme='dark'] .gh-mission-rank--a {
+  background: rgba(36, 229, 255, 0.14);
+  color: #7ef7ff;
+  border-color: rgba(36, 229, 255, 0.42);
+}
+
+[data-theme='dark'] .gh-mission-lang {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(36, 229, 255, 0.26);
+  color: #eef5ff;
+}
+
+[data-theme='dark'] .gh-mission-card__name,
+[data-theme='dark'] .gh-mission-card__title-link {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .gh-mission-card__title-link:hover {
+  color: var(--p3-cyan);
+}
+
+[data-theme='dark'] .gh-mission-card__desc {
+  color: #b7caf0;
+}
+
+[data-theme='dark'] .gh-mission-topic {
+  background: rgba(29, 92, 255, 0.2);
+  border-color: rgba(36, 229, 255, 0.32);
+  color: #9cf6ff;
+}
+
+[data-theme='dark'] .gh-mission-meta {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme='dark'] .gh-mission-counter {
+  color: var(--p3-cyan);
+}
+
+[data-theme='dark'] .gh-mission-updated {
+  color: #9cb5e6;
+}
+
+[data-theme='dark'] .gh-mission-btn--repo {
+  background: var(--p3-cyan);
+  color: #040d26;
+  border-color: var(--p3-cyan);
+  box-shadow: 3px 3px 0 var(--p3-royal);
+}
+
+[data-theme='dark'] .gh-mission-btn--repo:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #040d26;
+  box-shadow: 4px 4px 0 var(--p3-cyan);
+}
+
+[data-theme='dark'] .gh-mission-btn--demo {
+  background: transparent;
+  color: #f4f8ff;
+  border-color: rgba(255, 255, 255, 0.58);
+  box-shadow: 3px 3px 0 var(--p3-accent-pink);
+}
+
+[data-theme='dark'] .gh-mission-btn--demo:hover {
+  background: var(--p3-accent-pink);
+  border-color: var(--p3-accent-pink);
+  color: #ffffff;
+}
+
+/* Dark Skeletons & Empty State */
+[data-theme='dark'] .gh-proj-skeleton {
+  background: #0b193b;
+  border-color: rgba(36, 229, 255, 0.2);
+}
+
+[data-theme='dark'] .gh-proj-skeleton__pill,
+[data-theme='dark'] .gh-proj-skeleton__title,
+[data-theme='dark'] .gh-proj-skeleton__text {
+  background: linear-gradient(90deg, #122757 25%, #1d3d80 50%, #122757 75%);
+  background-size: 200% 100%;
+}
+
+[data-theme='dark'] .gh-projects__empty {
+  background: #0b193b;
+  border-color: rgba(36, 229, 255, 0.35);
+}
+
+[data-theme='dark'] .gh-projects__empty-text {
+  color: #c9dbff;
+}
+
+[data-theme='dark'] .gh-projects__reset-filter {
+  background: var(--p3-cyan);
+  border-color: var(--p3-cyan);
+  color: #040d26;
+}
+
+[data-theme='dark'] .gh-projects__reset-filter:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #040d26;
+}
+
+/* Dark Bottom Direct GitHub CTA Banner */
+[data-theme='dark'] .gh-projects__cta-banner {
+  border-color: rgba(36, 229, 255, 0.48);
+  background:
+    radial-gradient(circle at 90% 15%, rgba(36, 229, 255, 0.22), transparent 48%),
+    linear-gradient(115deg, #081433 0%, #0d2259 62%, #11358f 100%);
+  color: #f4f8ff;
+  box-shadow:
+    0 18px 40px rgba(0, 4, 16, 0.55),
+    6px 6px 0 var(--p3-cyan);
+}
+
+[data-theme='dark'] .gh-projects__cta-stat strong {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .gh-projects__cta-copy {
+  color: #d7e6ff;
+}
+
+[data-theme='dark'] .gh-projects__cta-btn {
+  background: var(--p3-cyan);
+  color: #040d26;
+  border-color: var(--p3-cyan);
+}
+
+[data-theme='dark'] .gh-projects__cta-btn:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #040d26;
+}
+
+[data-theme='dark'] .gh-mission-card--featured {
+  color: #f4f8ff;
+}
+
+[data-theme='dark'] .gh-mission-card--featured .gh-mission-lang,
+[data-theme='dark'] .gh-mission-card--featured .gh-mission-btn--demo {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .gh-mission-card--featured .gh-mission-btn--repo:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #040d26;
+}
+
+@media (max-width: 480px) {
+  [data-theme='dark'] .gh-projects__cta-banner {
+    box-shadow:
+      0 10px 24px rgba(0, 4, 16, 0.52),
+      4px 4px 0 var(--p3-cyan);
+  }
+}

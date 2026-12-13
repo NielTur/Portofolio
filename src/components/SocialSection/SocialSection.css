@@ -987,3 +987,93 @@
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Dark Mode — Seamless Top Slash & Deep Cobalt Direct-Connect Banner
+   ========================================================================== */
+
+[data-theme='dark'] .social-top-slash {
+  background: #060f26;
+}
+
+[data-theme='dark'] .social-card {
+  border-color: rgba(36, 229, 255, 0.44);
+}
+
+[data-theme='dark'] .social-cta-banner {
+  background: linear-gradient(135deg, #0b1b42 0%, #091536 100%);
+  color: #f4f8ff;
+  border-color: var(--p3-cyan, #24e5ff);
+  box-shadow:
+    10px 10px 0 var(--p3-accent-pink, #ff1e6e),
+    0 20px 44px rgba(2, 7, 20, 0.65);
+}
+
+[data-theme='dark'] .social-cta-banner__stripe {
+  background: linear-gradient(
+    135deg,
+    rgba(29, 92, 255, 0.2) 0%,
+    rgba(36, 229, 255, 0.14) 100%
+  );
+}
+
+[data-theme='dark'] .social-cta-eyebrow {
+  background: var(--p3-cyan, #24e5ff);
+  color: var(--p3-navy, #040d26);
+}
+
+[data-theme='dark'] .social-cta-heading {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .social-cta-desc {
+  color: #cfe0ff;
+}
+
+[data-theme='dark'] .social-cta-email-chip {
+  background: rgba(4, 13, 38, 0.72);
+  border-color: rgba(36, 229, 255, 0.55);
+}
+
+[data-theme='dark'] .social-cta-email-chip code {
+  color: var(--p3-cyan, #24e5ff);
+}
+
+[data-theme='dark'] .social-cta-btn--primary {
+  background: var(--p3-cyan, #24e5ff);
+  border-color: var(--p3-cyan, #24e5ff);
+  color: var(--p3-navy, #040d26);
+  box-shadow: 4px 4px 0 var(--p3-royal, #1d5cff);
+}
+
+[data-theme='dark'] .social-cta-btn--primary:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--p3-cobalt, #0c33a8);
+  box-shadow: 4px 4px 0 var(--p3-accent-pink, #ff1e6e);
+}
+
+[data-theme='dark'] .social-cta-btn--secondary {
+  background: #0f2559;
+  border-color: rgba(36, 229, 255, 0.78);
+  color: #ffffff;
+}
+
+[data-theme='dark'] .social-cta-btn--secondary:hover {
+  background: var(--p3-royal, #1d5cff);
+  border-color: var(--p3-cyan, #24e5ff);
+  color: #ffffff;
+  box-shadow: 4px 4px 0 var(--p3-cyan, #24e5ff);
+}
+
+[data-theme='dark'] .social-cta-btn--secondary.is-copied {
+  background: var(--p3-accent-pink, #ff1e6e);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+@media (max-width: 639px) {
+  [data-theme='dark'] .social-cta-banner {
+    box-shadow: 6px 6px 0 var(--p3-accent-pink, #ff1e6e);
+  }
+}

@@ -981,3 +981,107 @@
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Dark Mode — Seamless Persona 3 Dark Hour Framing ([data-theme='dark'])
+   ========================================================================== */
+
+[data-theme='dark'] .stack-section {
+  background: linear-gradient(
+    158deg,
+    #040b20 0%,
+    #07194a 36%,
+    #0a277d 70%,
+    #050e25 100%
+  );
+  color: #f4f8ff;
+}
+
+[data-theme='dark'] .stack-bg-slash--primary {
+  background: linear-gradient(90deg, #0d2a78 0%, #24e5ff 50%, #3b82ff 100%);
+  opacity: 0.9;
+}
+
+[data-theme='dark'] .stack-bg-slash--accent {
+  background: linear-gradient(90deg, #3b82ff 0%, #24e5ff 62%, #0d2a78 100%);
+  opacity: 0.9;
+}
+
+[data-theme='dark'] .stack-section-badge {
+  background: #24e5ff;
+  color: #040d26;
+  border-left-color: #ffffff;
+  box-shadow: 4px 4px 0 #3b82ff;
+}
+
+[data-theme='dark'] .stack-title,
+[data-theme='dark'] .stack-counter-label,
+[data-theme='dark'] .stack-equipped-name,
+[data-theme='dark'] .stack-equipped-cat,
+[data-theme='dark'] .stack-focus-pill,
+[data-theme='dark'] .stack-card-name {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .stack-command-rail {
+  background: linear-gradient(165deg, rgba(3, 10, 30, 0.95) 0%, rgba(12, 51, 168, 0.44) 100%);
+  border-color: rgba(36, 229, 255, 0.4);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.58);
+}
+
+[data-theme='dark'] .stack-cmd-btn:hover {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .stack-cmd-btn.is-active {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #040d26;
+  box-shadow: 0 10px 28px rgba(36, 229, 255, 0.42);
+}
+
+[data-theme='dark'] .stack-card.is-equipped .stack-card-top-slash {
+  background: linear-gradient(90deg, #ffffff 0%, #24e5ff 75%, #ff1e6e 100%);
+}
+
+[data-theme='dark'] .stack-equipped-bar {
+  background: linear-gradient(
+    125deg,
+    rgba(16, 61, 188, 0.72) 0%,
+    rgba(7, 25, 74, 0.94) 58%,
+    rgba(4, 13, 38, 0.98) 100%
+  );
+  border-color: rgba(36, 229, 255, 0.78);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+[data-theme='dark'] .stack-rank-pill {
+  background: #ffffff;
+  color: #040d26;
+}
+
+[data-theme='dark'] .stack-rank-pill.is-max {
+  background: linear-gradient(90deg, #24e5ff 0%, #8bf3ff 100%);
+  color: #040d26;
+}
+
+[data-theme='dark'] .stack-card {
+  background: linear-gradient(160deg, rgba(8, 24, 72, 0.92) 0%, rgba(4, 12, 34, 0.96) 100%);
+  border-color: rgba(36, 229, 255, 0.3);
+}
+
+[data-theme='dark'] .stack-card.is-equipped {
+  background: linear-gradient(155deg, rgba(18, 66, 198, 0.74) 0%, rgba(7, 24, 70, 0.96) 100%);
+  border-color: #24e5ff;
+}
+
+[data-theme='dark'] .stack-card-rank {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .stack-card-rank.is-max {
+  background: #ffffff;
+  color: #040d26;
+}

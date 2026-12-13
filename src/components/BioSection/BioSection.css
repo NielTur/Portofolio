@@ -1247,3 +1247,301 @@
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Dark Mode — Persona 3 Dark Hour Edition ([data-theme='dark'])
+   ========================================================================== */
+
+[data-theme='dark'] .bio-section {
+  background: linear-gradient(180deg, #050c1f 0%, #071330 100%);
+  color: #eef5ff;
+}
+
+[data-theme='dark'] .bio-top-ribbon {
+  background: linear-gradient(90deg, #24e5ff, #3b82ff, #0c33a8);
+}
+
+[data-theme='dark'] .bio-shard {
+  background: linear-gradient(145deg, rgba(36, 229, 255, 0.12), rgba(59, 130, 255, 0.08));
+}
+
+[data-theme='dark'] .bio-shard--three {
+  background: linear-gradient(145deg, rgba(0, 184, 255, 0.12), rgba(12, 51, 168, 0.08));
+}
+
+[data-theme='dark'] .bio-section-badge {
+  background: #0d2154;
+  color: #24e5ff;
+  border: 1px solid rgba(36, 229, 255, 0.4);
+  border-left: 4px solid #24e5ff;
+  box-shadow: 4px 4px 0 #3b82ff;
+}
+
+[data-theme='dark'] .bio-jp-tag {
+  color: #24e5ff;
+  border-bottom-color: rgba(36, 229, 255, 0.65);
+}
+
+[data-theme='dark'] .bio-title {
+  color: #f4f8ff;
+  text-shadow: 3px 3px 0 rgba(12, 51, 168, 0.72);
+}
+
+[data-theme='dark'] .bio-title-slash {
+  background: linear-gradient(90deg, #24e5ff 0%, #3b82ff 78%, transparent 100%);
+}
+
+[data-theme='dark'] .bio-availability-pill {
+  background: #24e5ff;
+  color: #040d26;
+  box-shadow: 0 0 22px rgba(36, 229, 255, 0.36);
+}
+
+[data-theme='dark'] .bio-status-panel {
+  background: linear-gradient(
+    158deg,
+    #1749d1 0%,
+    #0b2c8f 32%,
+    #07194a 68%,
+    #040d26 100%
+  );
+  border-color: rgba(36, 229, 255, 0.44);
+  box-shadow:
+    0 24px 52px rgba(0, 0, 0, 0.55),
+    -6px 8px 0 #24e5ff;
+}
+
+[data-theme='dark'] .bio-fullname {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .bio-motto-badge {
+  background: rgba(3, 10, 30, 0.82);
+  border-color: rgba(36, 229, 255, 0.48);
+  border-left-color: #24e5ff;
+  box-shadow: 4px 4px 0 rgba(36, 229, 255, 0.3);
+}
+
+[data-theme='dark'] .bio-motto-text {
+  color: #f4f8ff;
+}
+
+[data-theme='dark'] .bio-radar-frame {
+  background: rgba(3, 10, 30, 0.68);
+  border-color: rgba(36, 229, 255, 0.36);
+}
+
+[data-theme='dark'] .bio-radar-title,
+[data-theme='dark'] .bio-stat-name {
+  color: #f4f8ff;
+}
+
+[data-theme='dark'] .bio-radar-center,
+[data-theme='dark'] .bio-radar-dot,
+[data-theme='dark'] .bio-radar-axis-label.is-active,
+[data-theme='dark'] .bio-radar-rank-label.is-active {
+  fill: #ffffff;
+}
+
+[data-theme='dark'] .bio-radar-node.is-active .bio-radar-dot {
+  fill: #24e5ff;
+  stroke: #ffffff;
+}
+
+[data-theme='dark'] .bio-highlight-card {
+  background: rgba(3, 10, 30, 0.72);
+  border-top-color: rgba(36, 229, 255, 0.22);
+  border-left-color: #24e5ff;
+}
+
+/* Dark Cobalt-Navy Right Editorial Card */
+[data-theme='dark'] .bio-editorial-panel {
+  background: #0a1736;
+  border-color: rgba(36, 229, 255, 0.28);
+  box-shadow:
+    0 24px 52px rgba(0, 0, 0, 0.55),
+    8px 8px 0 #1d5cff;
+}
+
+[data-theme='dark'] .bio-editorial-slash-bar {
+  background: linear-gradient(
+    90deg,
+    #040d26 0%,
+    #040d26 14%,
+    #3b82ff 14%,
+    #3b82ff 68%,
+    #24e5ff 68%,
+    #24e5ff 92%,
+    #ff1e6e 92%,
+    #ff1e6e 100%
+  );
+}
+
+[data-theme='dark'] .bio-editorial-crystal {
+  background: linear-gradient(135deg, rgba(36, 229, 255, 0.12), rgba(59, 130, 255, 0.05));
+}
+
+[data-theme='dark'] .bio-brief-tag {
+  color: #24e5ff;
+}
+
+[data-theme='dark'] .bio-editorial-headline {
+  color: #f4f8ff;
+  border-left-color: #24e5ff;
+}
+
+[data-theme='dark'] .bio-paragraph {
+  color: #cad9f7;
+}
+
+[data-theme='dark'] .bio-education,
+[data-theme='dark'] .bio-journey {
+  border-top-color: rgba(36, 229, 255, 0.24);
+}
+
+[data-theme='dark'] .bio-subblock-icon {
+  background: #132d73;
+  color: #24e5ff;
+}
+
+[data-theme='dark'] .bio-subblock-icon--exp {
+  background: #2558ff;
+  color: #ffffff;
+}
+
+[data-theme='dark'] .bio-subblock-title {
+  color: #f4f8ff;
+}
+
+[data-theme='dark'] .bio-subblock-jp {
+  color: #24e5ff;
+}
+
+/* UBSI Education Cobalt Highlight Card */
+[data-theme='dark'] .bio-edu-card {
+  background: linear-gradient(135deg, #0f255c 0%, #153ca8 100%);
+  border: 1px solid rgba(36, 229, 255, 0.4);
+  border-left: 5px solid #24e5ff;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
+}
+
+[data-theme='dark'] .bio-edu-institution {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .bio-edu-degree {
+  color: #e4f0ff;
+}
+
+[data-theme='dark'] .bio-edu-major {
+  background: rgba(4, 13, 38, 0.72);
+  border-color: rgba(36, 229, 255, 0.5);
+  color: #24e5ff;
+}
+
+[data-theme='dark'] .bio-edu-summary {
+  color: #d6e6ff;
+}
+
+/* GitHub Profile Chip */
+[data-theme='dark'] .bio-github-chip {
+  background: #0f224d;
+  border-color: rgba(36, 229, 255, 0.58);
+  color: #eef5ff;
+}
+
+[data-theme='dark'] .bio-github-chip:hover {
+  background: #24e5ff;
+  border-color: #24e5ff;
+  color: #040d26;
+}
+
+/* Dark Experience Timeline Cards */
+[data-theme='dark'] .bio-journey-list::before {
+  background: linear-gradient(180deg, #24e5ff 0%, #3b82ff 60%, rgba(36, 229, 255, 0.2) 100%);
+}
+
+[data-theme='dark'] .bio-journey-marker {
+  background: #0a1736;
+  border-color: #24e5ff;
+}
+
+[data-theme='dark'] .bio-journey-item.is-current .bio-journey-marker {
+  background: #24e5ff;
+  border-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(36, 229, 255, 0.28);
+}
+
+[data-theme='dark'] .bio-journey-card {
+  background: #0f224d;
+  border-color: rgba(36, 229, 255, 0.24);
+  border-left: 3px solid #24e5ff;
+}
+
+[data-theme='dark'] .bio-journey-item.is-current .bio-journey-card {
+  background: linear-gradient(135deg, #132a60 0%, #0f224d 100%);
+  border-left-color: #24e5ff;
+}
+
+[data-theme='dark'] .bio-journey-item:hover .bio-journey-card {
+  border-color: #24e5ff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+}
+
+[data-theme='dark'] .bio-journey-period {
+  background: #040d26;
+  color: #24e5ff;
+}
+
+[data-theme='dark'] .bio-journey-org {
+  color: #7eeeff;
+}
+
+[data-theme='dark'] .bio-journey-org--link:hover {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .bio-journey-role {
+  color: #f4f8ff;
+}
+
+[data-theme='dark'] .bio-journey-summary {
+  color: #c5d7f5;
+}
+
+/* Dark Quick Jump CTAs */
+[data-theme='dark'] .bio-cta--primary {
+  background: #2558ff;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(37, 88, 255, 0.38);
+}
+
+[data-theme='dark'] .bio-cta--primary:hover {
+  background: #24e5ff;
+  color: #040d26;
+}
+
+[data-theme='dark'] .bio-cta--secondary {
+  background: #0f224d;
+  color: #eef5ff;
+  box-shadow: inset 0 0 0 2px #24e5ff;
+}
+
+[data-theme='dark'] .bio-cta--secondary:hover {
+  background: #24e5ff;
+  color: #040d26;
+}
+
+@media (max-width: 520px) {
+  [data-theme='dark'] .bio-status-panel {
+    box-shadow:
+      0 18px 36px rgba(0, 0, 0, 0.5),
+      -4px 5px 0 #24e5ff;
+  }
+
+  [data-theme='dark'] .bio-editorial-panel {
+    box-shadow:
+      0 18px 36px rgba(0, 0, 0, 0.5),
+      5px 5px 0 #1d5cff;
+  }
+}

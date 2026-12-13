@@ -13,12 +13,27 @@
   --p3-cyan: #24e5ff;
   --p3-accent-pink: #ff1e6e;
 
-  /* Surfaces & Ink */
+  /* Raw Surfaces & Ink (stable across themes for explicit contrast rules) */
   --surface-white: #ffffff;
   --surface-ice: #f3f7ff;
   --ink-dark: #0a1024;
   --ink-muted: #4b587c;
   --ink-light: #f4f8ff;
+
+  /* Semantic Theme Tokens — Light Mode (Default) */
+  --bg-page: #ffffff;
+  --bg-section: #f3f7ff;
+  --bg-section-alt: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-elevated: #f8faff;
+  --text-primary: #0a1024;
+  --text-secondary: #4b587c;
+  --border-subtle: rgba(10, 16, 36, 0.12);
+  --border-accent: rgba(29, 92, 255, 0.3);
+  --accent-luminous: #3b62ff;
+  --scrollbar-track: #eef3ff;
+  --scrollbar-thumb: #3b62ff;
+  --scrollbar-thumb-hover: #1d5cff;
 
   /* Typography */
   --font-display: 'Bebas Neue', 'Anton', sans-serif;
@@ -34,4 +49,23 @@
   --shadow-editorial: 0 14px 36px rgba(10, 16, 36, 0.08), 0 2px 8px rgba(59, 98, 255, 0.06);
   --shadow-persona: 8px 8px 0 rgba(4, 13, 38, 0.85);
   --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='dark'] {
+  /* Semantic Theme Tokens — Persona 3 Dark Hour Mode */
+  --bg-page: #050c1f;
+  --bg-section: #060f26;
+  --bg-section-alt: #050c1f;
+  --bg-card: #0a1736;
+  --bg-card-elevated: #0f224d;
+  --text-primary: #f4f8ff;
+  --text-secondary: #a8bcdf;
+  --border-subtle: rgba(36, 229, 255, 0.2);
+  --border-accent: rgba(36, 229, 255, 0.45);
+  --accent-luminous: #3b82ff;
+  --scrollbar-track: #040d26;
+  --scrollbar-thumb: #1d5cff;
+  --scrollbar-thumb-hover: #24e5ff;
+  --shadow-editorial: 0 18px 42px rgba(2, 6, 20, 0.65), 0 2px 12px rgba(0, 184, 255, 0.14);
+  --shadow-persona: 8px 8px 0 rgba(0, 184, 255, 0.32);
 }

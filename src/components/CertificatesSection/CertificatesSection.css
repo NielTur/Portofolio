@@ -1208,3 +1208,310 @@
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Dark Mode — Persona 3 Dark Hour Navy & Electric Cyan
+   ========================================================================== */
+
+[data-theme='dark'] .certs-section {
+  background: linear-gradient(180deg, #060f26 0%, #060f26 100%);
+  color: var(--ink-light, #f4f8ff);
+}
+
+[data-theme='dark'] .certs-halftone-strip {
+  background-image: radial-gradient(
+    rgba(36, 229, 255, 0.16) 1.5px,
+    transparent 1.5px
+  );
+}
+
+[data-theme='dark'] .certs-shard--soft {
+  fill: rgba(29, 92, 255, 0.14);
+}
+
+[data-theme='dark'] .certs-shard--mid {
+  fill: rgba(0, 184, 255, 0.14);
+}
+
+[data-theme='dark'] .certs-shard--bright {
+  fill: rgba(36, 229, 255, 0.2);
+}
+
+[data-theme='dark'] .certs-watermark {
+  color: rgba(36, 229, 255, 0.055);
+}
+
+[data-theme='dark'] .certs-header-banner {
+  box-shadow: 10px 10px 0 rgba(0, 184, 255, 0.2);
+}
+
+[data-theme='dark'] .certs-stat-card {
+  background: #08173b;
+  color: #f4f8ff;
+  border-color: var(--p3-cyan, #24e5ff);
+  box-shadow: 5px 5px 0 rgba(0, 184, 255, 0.45);
+}
+
+[data-theme='dark'] .certs-stat-number {
+  color: var(--p3-cyan, #24e5ff);
+}
+
+[data-theme='dark'] .certs-stat-label {
+  color: #e6f0ff;
+}
+
+/* Coming Soon Dossier Card (Dark Mode) */
+[data-theme='dark'] .certs-coming-soon {
+  background: #0a1736;
+  border-color: rgba(36, 229, 255, 0.44);
+  box-shadow: 8px 8px 0 rgba(29, 92, 255, 0.48);
+}
+
+[data-theme='dark'] .certs-coming-soon__top {
+  background: linear-gradient(90deg, #071330 0%, #0d1f49 65%);
+  border-bottom-color: rgba(36, 229, 255, 0.22);
+}
+
+[data-theme='dark'] .certs-coming-soon__jp {
+  color: var(--p3-cyan, #24e5ff);
+}
+
+[data-theme='dark'] .certs-coming-soon__body {
+  background:
+    radial-gradient(
+      circle at 96% 14%,
+      rgba(36, 229, 255, 0.16) 0%,
+      transparent 48%
+    ),
+    #0a1736;
+}
+
+[data-theme='dark'] .certs-coming-soon__emblem {
+  background: linear-gradient(145deg, #071433 0%, #102a66 100%);
+  border-color: rgba(36, 229, 255, 0.68);
+  box-shadow:
+    5px 5px 0 rgba(0, 184, 255, 0.3),
+    0 0 24px rgba(36, 229, 255, 0.18);
+}
+
+[data-theme='dark'] .certs-coming-soon__seal-outer {
+  fill: rgba(36, 229, 255, 0.18);
+  stroke: var(--p3-cyan, #24e5ff);
+}
+
+[data-theme='dark'] .certs-coming-soon__seal-inner {
+  fill: #040d26;
+}
+
+[data-theme='dark'] .certs-coming-soon__title {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .certs-coming-soon__desc {
+  color: #cfe0ff;
+}
+
+[data-theme='dark'] .certs-coming-soon__footer {
+  background: #071330;
+  border-top-color: rgba(36, 229, 255, 0.18);
+  color: #a7c0eb;
+}
+
+[data-theme='dark'] .certs-coming-soon__dot {
+  background: var(--p3-cyan, #24e5ff);
+}
+
+/* Filter Toolbar & Credential Cards (Dark Mode) */
+[data-theme='dark'] .certs-filter-pill {
+  background: #0c1c42;
+  border-color: rgba(36, 229, 255, 0.36);
+  color: #e2eeff;
+}
+
+[data-theme='dark'] .certs-filter-pill:hover {
+  border-color: var(--p3-cyan, #24e5ff);
+  color: #ffffff;
+  box-shadow: 4px 4px 0 rgba(36, 229, 255, 0.25);
+}
+
+[data-theme='dark'] .certs-filter-pill.is-active {
+  background: var(--p3-royal, #1d5cff);
+  border-color: var(--p3-cyan, #24e5ff);
+  color: #ffffff;
+  box-shadow: 4px 4px 0 var(--p3-cyan, #24e5ff);
+}
+
+[data-theme='dark'] .certs-filter-pill__count {
+  background: rgba(36, 229, 255, 0.14);
+  color: var(--p3-cyan, #24e5ff);
+}
+
+[data-theme='dark'] .certs-results-readout {
+  color: #a9c0e8;
+}
+
+[data-theme='dark'] .certs-results-readout strong {
+  color: var(--p3-cyan, #24e5ff);
+}
+
+[data-theme='dark'] .certs-empty {
+  background: #0a1736;
+  border-color: rgba(36, 229, 255, 0.45);
+  color: #cfe0ff;
+}
+
+[data-theme='dark'] .cert-card {
+  background: #0a1736;
+  border-color: rgba(36, 229, 255, 0.38);
+  box-shadow: 6px 6px 0 rgba(29, 92, 255, 0.48);
+}
+
+[data-theme='dark'] .cert-card:hover {
+  border-color: var(--p3-cyan, #24e5ff);
+  box-shadow: 9px 9px 0 var(--p3-electric, #00b8ff);
+}
+
+[data-theme='dark'] .cert-card__top {
+  background: linear-gradient(90deg, #071330 0%, #0d1f49 65%);
+  border-bottom-color: rgba(36, 229, 255, 0.2);
+}
+
+[data-theme='dark'] .cert-card__cat-tag {
+  color: var(--p3-cyan, #24e5ff);
+}
+
+[data-theme='dark'] .cert-seal-outer {
+  fill: rgba(36, 229, 255, 0.16);
+  stroke: var(--p3-cyan, #24e5ff);
+}
+
+[data-theme='dark'] .cert-card--ai .cert-seal-outer {
+  fill: rgba(255, 30, 110, 0.22);
+  stroke: var(--p3-accent-pink, #ff1e6e);
+}
+
+[data-theme='dark'] .cert-card__title {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .cert-card__desc {
+  color: #c8daf8;
+}
+
+[data-theme='dark'] .cert-card__skill-chip {
+  background: #102454;
+  border-color: rgba(36, 229, 255, 0.32);
+  color: #dff1ff;
+}
+
+[data-theme='dark'] .cert-card__footer {
+  background: #071330;
+  border-top-color: rgba(36, 229, 255, 0.18);
+}
+
+[data-theme='dark'] .cert-card__cred-row {
+  background: #0d1f49;
+  border-color: rgba(36, 229, 255, 0.28);
+}
+
+[data-theme='dark'] .cert-card__cred-id {
+  color: #e6f2ff;
+}
+
+/* Shared Buttons (Dark Mode) */
+[data-theme='dark'] .cert-btn--primary {
+  background: var(--p3-royal, #1d5cff);
+  border-color: var(--p3-cyan, #24e5ff);
+  color: #ffffff;
+}
+
+[data-theme='dark'] .cert-btn--primary:hover {
+  background: var(--p3-cyan, #24e5ff);
+  border-color: var(--p3-cyan, #24e5ff);
+  color: var(--p3-navy, #040d26);
+  box-shadow: 3px 3px 0 var(--p3-accent-pink, #ff1e6e);
+}
+
+[data-theme='dark'] .cert-btn--outline {
+  background: #0e214d;
+  border-color: rgba(36, 229, 255, 0.72);
+  color: #f4f8ff;
+}
+
+[data-theme='dark'] .cert-btn--outline:hover {
+  background: var(--p3-cyan, #24e5ff);
+  border-color: var(--p3-cyan, #24e5ff);
+  color: var(--p3-navy, #040d26);
+  box-shadow: 3px 3px 0 var(--p3-accent-pink, #ff1e6e);
+}
+
+/* Portaled Credential Inspection Modal (Dark Mode) */
+[data-theme='dark'] .cert-modal-backdrop {
+  background: rgba(2, 7, 20, 0.84);
+}
+
+[data-theme='dark'] .cert-modal {
+  background: #0a1736;
+  color: #f4f8ff;
+  border-color: var(--p3-cyan, #24e5ff);
+  box-shadow:
+    12px 12px 0 rgba(29, 92, 255, 0.55),
+    0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+[data-theme='dark'] .cert-modal__desc {
+  color: #cfe0ff;
+}
+
+[data-theme='dark'] .cert-modal__meta-item {
+  background: #0f224d;
+  border-left-color: var(--p3-cyan, #24e5ff);
+}
+
+[data-theme='dark'] .cert-modal__meta-item dt {
+  color: #9cb8e8;
+}
+
+[data-theme='dark'] .cert-modal__meta-item dd {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .cert-modal__cred-dd code {
+  color: var(--p3-cyan, #24e5ff);
+}
+
+[data-theme='dark'] .cert-modal__copy-btn {
+  background: #081533;
+  border-color: var(--p3-cyan, #24e5ff);
+  color: var(--p3-cyan, #24e5ff);
+}
+
+[data-theme='dark'] .cert-modal__copy-btn:hover {
+  background: var(--p3-cyan, #24e5ff);
+  color: var(--p3-navy, #040d26);
+}
+
+[data-theme='dark'] .cert-modal__copy-btn.is-copied {
+  background: var(--p3-accent-pink, #ff1e6e);
+  border-color: var(--p3-accent-pink, #ff1e6e);
+  color: #ffffff;
+}
+
+[data-theme='dark'] .cert-modal__skills-heading {
+  color: #9cb8e8;
+}
+
+[data-theme='dark'] .cert-modal__footer {
+  background: #071330;
+  border-top-color: rgba(36, 229, 255, 0.2);
+}
+
+@media (max-width: 639px) {
+  [data-theme='dark'] .certs-header-banner {
+    box-shadow: 6px 6px 0 rgba(0, 184, 255, 0.2);
+  }
+
+  [data-theme='dark'] .certs-coming-soon {
+    box-shadow: 5px 5px 0 rgba(29, 92, 255, 0.48);
+  }
+}

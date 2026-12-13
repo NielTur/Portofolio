@@ -710,73 +710,79 @@ export function RyoGhostSilhouette({
   );
 }
 
+interface RyoCardEmblemProps {
+  label?: string;
+}
+
 /**
- * Crisp minimalist monochrome line-art emblem for the bottom-left floating card.
- * Echoes the iconic tilted monochrome bass guitar line-art card in the Ryo poster
- * while subtly blending geometric dev-craft linework.
+ * Crisp minimalist monochrome editorial Laptop / PC workstation line-art SVG
+ * for the bottom-left floating card. Uses `currentColor` so it adapts cleanly
+ * across both Light Mode and Persona Dark Mode.
  */
-export function RyoCardEmblem() {
+export function RyoCardEmblem({
+  label = 'Laptop Developer Workstation',
+}: RyoCardEmblemProps) {
   return (
     <svg
       viewBox="0 0 120 88"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className="hero-ryo__emblem-svg"
-      aria-hidden="true"
+      role="img"
+      aria-label={label}
     >
-      <g transform="translate(60 44) rotate(-38) translate(-60 -44)" stroke="#121726" strokeLinecap="round" strokeLinejoin="round">
-        {/* Stylized precision bass body contour */}
+      <title>{label}</title>
+      <g
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {/* Modern thin-bezel laptop lid */}
+        <rect x="24" y="13" width="72" height="46" rx="4" strokeWidth="1.8" />
+        {/* Inner display viewport */}
+        <rect x="28.5" y="17.5" width="63" height="37" rx="1.8" strokeWidth="1.15" />
+        {/* Top webcam lens */}
+        <circle cx="60" cy="15.3" r="0.9" fill="currentColor" stroke="none" />
+
+        {/* Minimalist code editor top bar & window controls */}
+        <circle cx="33" cy="21.5" r="0.95" fill="currentColor" stroke="none" />
+        <circle cx="36.6" cy="21.5" r="0.95" fill="currentColor" stroke="none" />
+        <circle cx="40.2" cy="21.5" r="0.95" fill="currentColor" stroke="none" />
+        <line x1="28.5" y1="25.2" x2="91.5" y2="25.2" strokeWidth="0.9" strokeOpacity="0.5" />
+
+        {/* Crisp centered </> developer code brackets */}
+        <path d="M 51 34 L 44.5 39.5 L 51 45" strokeWidth="1.85" />
+        <path d="M 62.6 32.5 L 57.4 46.5" strokeWidth="1.85" />
+        <path d="M 69 34 L 75.5 39.5 L 69 45" strokeWidth="1.85" />
+
+        {/* Subtle status/code accent lines inside screen */}
+        <line x1="34" y1="49.8" x2="48" y2="49.8" strokeWidth="1.1" strokeOpacity="0.45" />
+        <line x1="72" y1="49.8" x2="86" y2="49.8" strokeWidth="1.1" strokeOpacity="0.45" />
+
+        {/* Sleek angled laptop keyboard deck / chassis base */}
         <path
-          d="M 16 44
-             C 16 32, 26 24, 38 25
-             C 45 26, 48 31, 54 31
-             C 59 31, 61 25, 65 25
-             C 68 25, 69 30, 67 34
-             L 64 38
-             L 64 50
-             L 67 54
-             C 69 57, 67 61, 63 61
-             C 58 61, 56 57, 51 57
-             C 45 57, 42 63, 34 63
-             C 24 63, 16 55, 16 44 Z"
-          strokeWidth="1.65"
-          fill="#ffffff"
+          d="M 24 59 L 13 70.5 C 12 71.6, 12.8 73.5, 14.5 73.5 L 105.5 73.5 C 107.2 73.5, 108 71.6, 107 70.5 L 96 59 Z"
+          strokeWidth="1.8"
         />
-        {/* Pickguard detail */}
+        {/* Front lip thickness underline */}
+        <line x1="15.5" y1="76" x2="104.5" y2="76" strokeWidth="1.1" strokeOpacity="0.65" />
+
+        {/* Crisp keyboard key rows */}
         <path
-          d="M 35 30 C 44 30, 50 35, 58 36 L 58 51 C 50 52, 43 56, 35 55 C 32 50, 32 36, 35 30 Z"
-          strokeWidth="1.15"
+          d="M 26 62.8 H 37 M 40 62.8 H 53 M 56 62.8 H 69 M 72 62.8 H 84 M 87 62.8 H 94"
+          strokeWidth="1.2"
         />
-        {/* Bridge & pickups */}
-        <rect x="23" y="38.5" width="6" height="11" rx="1" strokeWidth="1.2" />
-        <rect x="38" y="37" width="4.5" height="6.5" rx="0.8" strokeWidth="1.15" />
-        <rect x="43" y="44.5" width="4.5" height="6.5" rx="0.8" strokeWidth="1.15" />
-        {/* Control knobs */}
-        <circle cx="44" cy="54.5" r="1.5" strokeWidth="1.1" />
-        <circle cx="49" cy="53.5" r="1.5" strokeWidth="1.1" />
-        <circle cx="54" cy="52" r="1.3" strokeWidth="1.1" />
-        {/* Long neck & frets */}
-        <path d="M 60 40.5 L 104 41.2 L 104 46.8 L 60 47.5 Z" strokeWidth="1.45" fill="#ffffff" />
-        <line x1="68" y1="40.8" x2="68" y2="47.2" strokeWidth="0.9" />
-        <line x1="74" y1="40.9" x2="74" y2="47.1" strokeWidth="0.9" />
-        <line x1="80" y1="41" x2="80" y2="47" strokeWidth="0.9" />
-        <line x1="86" y1="41.1" x2="86" y2="46.9" strokeWidth="0.9" />
-        <line x1="92" y1="41.2" x2="92" y2="46.8" strokeWidth="0.9" />
-        <line x1="98" y1="41.2" x2="98" y2="46.8" strokeWidth="0.9" />
-        {/* Headstock & 4 tuning pegs */}
         <path
-          d="M 104 40.2 C 110 38, 117 39, 118 42.5 C 119 46, 113 48.5, 104 47.5 Z"
-          strokeWidth="1.45"
-          fill="#ffffff"
+          d="M 23 66.2 H 35 M 38 66.2 H 55 M 58 66.2 H 74 M 77 66.2 H 97"
+          strokeWidth="1.2"
         />
-        <line x1="107" y1="39.6" x2="107" y2="36.2" strokeWidth="1.2" />
-        <line x1="110.5" y1="39.2" x2="110.5" y2="35.8" strokeWidth="1.2" />
-        <line x1="114" y1="39.5" x2="114" y2="36.3" strokeWidth="1.2" />
-        <line x1="116.5" y1="40.4" x2="117.5" y2="37.4" strokeWidth="1.2" />
-        {/* Subtle strings */}
-        <line x1="25" y1="42" x2="104" y2="42.5" strokeWidth="0.65" strokeOpacity="0.65" />
-        <line x1="25" y1="44" x2="104" y2="44" strokeWidth="0.65" strokeOpacity="0.65" />
-        <line x1="25" y1="46" x2="104" y2="45.5" strokeWidth="0.65" strokeOpacity="0.65" />
+
+        {/* Centered precision trackpad */}
+        <path d="M 51 69.4 H 69 L 70.5 71.6 H 49.5 Z" strokeWidth="1.15" />
+
+        {/* Subtle editorial desk registration ticks */}
+        <line x1="8" y1="76" x2="12.5" y2="76" strokeWidth="1" strokeOpacity="0.35" />
+        <line x1="107.5" y1="76" x2="112" y2="76" strokeWidth="1" strokeOpacity="0.35" />
       </g>
     </svg>
   );
