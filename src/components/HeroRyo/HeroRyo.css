@@ -120,23 +120,23 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: clamp(10px, 1.5vw, 18px);
+  gap: clamp(8px, 1.3vw, 16px);
   margin-top: clamp(10px, 1.4vw, 16px);
   padding-left: clamp(4px, 1.8vw, 24px);
-  max-width: min(100%, 740px);
+  max-width: min(100%, 790px);
 }
 
 .hero-ryo__jp-tagline {
   font-family: var(--font-jp, 'Noto Sans JP', sans-serif);
   font-weight: 900;
-  font-size: clamp(0.98rem, 1.65vw, 1.42rem);
+  font-size: clamp(0.95rem, 1.5vw, 1.34rem);
   letter-spacing: 0.05em;
   color: #0e1320;
 }
 
 .hero-ryo__subtitle-dash {
   display: inline-block;
-  width: clamp(24px, 4vw, 52px);
+  width: clamp(22px, 3.4vw, 44px);
   height: 2px;
   background-color: #141824;
   flex-shrink: 0;
@@ -145,7 +145,7 @@
 .hero-ryo__secondary-tagline {
   font-family: var(--font-jp, 'Noto Sans JP', sans-serif), var(--font-body, 'Space Grotesk', sans-serif);
   font-weight: 800;
-  font-size: clamp(0.86rem, 1.25vw, 1.12rem);
+  font-size: clamp(0.84rem, 1.15vw, 1.06rem);
   color: #0e1320;
   letter-spacing: 0.01em;
 }
@@ -155,11 +155,21 @@
    ========================================================================== */
 .hero-ryo__stage {
   position: relative;
-  min-height: clamp(465px, 54vh, 535px);
-  margin-top: clamp(4px, 0.8vw, 8px);
+  min-height: clamp(470px, 55vh, 535px);
+  margin-top: clamp(8px, 1vw, 12px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+}
+
+/* Clipped backdrop layer for the faint ghosted silhouette echo behind left letters */
+.hero-ryo__ghost-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
 }
 
 /* Faint ghosted silhouette echo behind/left of the blue display letters */
@@ -169,9 +179,15 @@
   bottom: 14px;
   width: clamp(210px, 31%, 365px);
   opacity: 0.075;
-  pointer-events: none;
-  z-index: 1;
-  user-select: none;
+}
+
+/* Calibrated placement for transparent PNG portrait (left ~32.5% transparent margin) */
+.hero-ryo__ghost--photo {
+  left: 0;
+  bottom: 0;
+  width: auto;
+  height: clamp(450px, 55vh, 530px);
+  opacity: 0.14;
 }
 
 .hero-ryo__ghost-svg {
@@ -180,14 +196,24 @@
   height: auto;
 }
 
-/* Massive condensed royal-blue display typography spanning ~75% height */
+.hero-ryo__ghost-img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  filter: grayscale(100%) contrast(1.06) brightness(1.12);
+  transform: translateX(-26%);
+}
+
+/* Massive condensed royal-blue display typography spanning cleanly above bottom cards */
 .hero-ryo__backdrop-wrap {
   position: absolute;
   inset: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: flex-start;
-  padding-bottom: 36px;
+  padding-top: 6px;
   overflow: hidden;
   pointer-events: none;
   z-index: 2;
@@ -198,18 +224,18 @@
   display: block;
   font-family: 'Bebas Neue', 'Anton', 'Impact', 'Arial Narrow', var(--font-display, sans-serif);
   font-weight: 400;
-  font-size: clamp(8rem, calc(78vw / var(--backdrop-chars, 3) * 1.18), calc(960px / var(--backdrop-chars, 3) * 1.16));
+  font-size: clamp(7.8rem, calc(86vw / var(--backdrop-chars, 3.44) * 1.1), calc(1320px / var(--backdrop-chars, 3.44)));
   line-height: 0.78;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--ryo-blue, #3b62ff);
-  transform: scale(1.18, 1.28);
-  transform-origin: left center;
+  transform: scale(1.48, 1.2);
+  transform-origin: left top;
   white-space: nowrap;
   will-change: transform;
 }
 
-/* Foreground Cel-Shaded Anime Portrait on Right */
+/* Foreground Portrait on Right */
 .hero-ryo__portrait-wrap {
   position: absolute;
   right: clamp(-14px, -0.5vw, 0px);
@@ -220,9 +246,22 @@
   animation: ryoPortraitSettle 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Uploaded transparent PNG portrait (818x1024; right 67.5% opaque, top 9.6% clear) */
+.hero-ryo__portrait-wrap--photo {
+  right: clamp(-12px, -0.5vw, 0px);
+  bottom: 0;
+  width: auto;
+  height: clamp(540px, 66vh, 625px);
+}
+
 .ryo-artwork {
   width: 100%;
   display: block;
+}
+
+.ryo-artwork--photo {
+  width: auto;
+  height: 100%;
 }
 
 .ryo-artwork__svg,
@@ -233,10 +272,13 @@
   filter: drop-shadow(-8px 10px 22px rgba(15, 29, 74, 0.12));
 }
 
-.ryo-artwork__img {
-  max-height: 660px;
+.ryo-artwork--photo .ryo-artwork__img {
+  width: auto;
+  height: 100%;
+  max-width: none;
   object-fit: contain;
   object-position: bottom right;
+  filter: drop-shadow(-6px 8px 18px rgba(15, 29, 74, 0.1));
 }
 
 /* ==========================================================================
@@ -247,9 +289,9 @@
   z-index: 5;
   display: flex;
   align-items: stretch;
-  gap: 18px;
-  max-width: min(530px, 56%);
-  padding: 0 0 20px clamp(0px, 0.8vw, 10px);
+  gap: 16px;
+  max-width: min(540px, 56%);
+  padding: 0 0 14px clamp(0px, 0.8vw, 10px);
   animation: ryoCardsRise 0.65s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -272,17 +314,17 @@
 }
 
 .hero-ryo__card--icon {
-  width: 150px;
-  min-height: 112px;
+  width: 136px;
+  min-height: 102px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 14px;
+  padding: 10px 12px;
 }
 
 .hero-ryo__emblem-svg {
-  width: 116px;
+  width: 108px;
   height: auto;
   display: block;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
@@ -295,18 +337,18 @@
 .hero-ryo__card--bio {
   flex: 1;
   min-width: 215px;
-  padding: 16px 20px;
+  padding: 13px 18px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .hero-ryo__card-name {
   margin: 0;
   font-family: Georgia, 'Times New Roman', serif;
   font-weight: 700;
-  font-size: clamp(1.05rem, 1.35vw, 1.24rem);
+  font-size: clamp(1rem, 1.25vw, 1.18rem);
   line-height: 1.2;
   color: #0e1320;
   letter-spacing: -0.01em;
@@ -315,8 +357,8 @@
 .hero-ryo__card-desc {
   margin: 0;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(0.84rem, 1.02vw, 0.94rem);
-  line-height: 1.48;
+  font-size: clamp(0.8rem, 0.94vw, 0.88rem);
+  line-height: 1.42;
   color: #252c40;
 }
 
@@ -520,11 +562,20 @@
    ========================================================================== */
 @media (max-width: 1080px) {
   .hero-ryo__stage {
-    min-height: 490px;
+    min-height: 470px;
   }
 
   .hero-ryo__portrait-wrap {
     width: clamp(280px, 44%, 410px);
+  }
+
+  .hero-ryo__portrait-wrap--photo {
+    width: auto;
+    height: clamp(470px, 58vh, 550px);
+  }
+
+  .hero-ryo__ghost--photo {
+    height: clamp(390px, 48vh, 460px);
   }
 
   .hero-ryo__cards {
@@ -554,20 +605,28 @@
 
   .hero-ryo__stage {
     min-height: 0;
-    padding-top: clamp(280px, 68vw, 410px);
+    padding-top: clamp(290px, 74vw, 400px);
+  }
+
+  .hero-ryo__ghost-layer {
+    bottom: auto;
+    height: clamp(290px, 74vw, 400px);
   }
 
   .hero-ryo__backdrop-wrap {
     bottom: auto;
-    height: clamp(280px, 68vw, 410px);
+    height: clamp(290px, 74vw, 400px);
+    padding-top: 0;
     padding-bottom: 0;
     align-items: center;
     justify-content: flex-start;
   }
 
   .hero-ryo__giant-word {
-    font-size: clamp(7.4rem, calc(94vw / var(--backdrop-chars, 3) * 1.24), 14.5rem);
-    transform: scale(1.06, 1.22);
+    font-size: clamp(7.2rem, calc(114vw / var(--backdrop-chars, 3.44) * 1.24), 14.5rem);
+    letter-spacing: 0.035em;
+    transform: scale(1.06, 1.26);
+    transform-origin: left center;
   }
 
   .hero-ryo__ghost {
@@ -577,11 +636,19 @@
     width: clamp(160px, 44vw, 260px);
   }
 
+  .hero-ryo__ghost--photo {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    height: 94%;
+  }
+
   .hero-ryo__portrait-wrap {
     bottom: auto;
     top: 0;
     right: -8px;
-    height: clamp(280px, 68vw, 410px);
+    height: clamp(290px, 74vw, 400px);
     width: auto;
     display: flex;
     align-items: flex-end;
@@ -589,12 +656,26 @@
     overflow: hidden;
   }
 
-  .hero-ryo__portrait-wrap .ryo-artwork,
-  .hero-ryo__portrait-wrap .ryo-artwork__svg,
-  .hero-ryo__portrait-wrap .ryo-artwork__img {
+  .hero-ryo__portrait-wrap .ryo-artwork--vector,
+  .hero-ryo__portrait-wrap .ryo-artwork--vector .ryo-artwork__svg {
     height: 100%;
     width: auto;
     max-width: 62vw;
+  }
+
+  .hero-ryo__portrait-wrap--photo {
+    top: -16px;
+    right: -4px;
+    height: calc(clamp(290px, 74vw, 400px) + 16px);
+    width: auto;
+    overflow: visible;
+  }
+
+  .hero-ryo__portrait-wrap--photo .ryo-artwork--photo,
+  .hero-ryo__portrait-wrap--photo .ryo-artwork__img {
+    height: 100%;
+    width: auto;
+    max-width: none;
   }
 
   /* Cards sit cleanly right below portrait crop with crisp elevation, zero text overlap */

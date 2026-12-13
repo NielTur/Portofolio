@@ -626,7 +626,7 @@
   box-shadow: 3px 3px 0 var(--p3-accent-pink);
 }
 
-.stack-years-pill {
+.stack-focus-pill {
   display: inline-flex;
   align-items: baseline;
   gap: 0.45rem;
@@ -639,7 +639,7 @@
   color: var(--surface-white);
 }
 
-.stack-years-caption {
+.stack-focus-caption {
   font-size: 0.65rem;
   letter-spacing: 0.1em;
   color: rgba(244, 248, 255, 0.66);
@@ -913,8 +913,14 @@
   font-size: 0.74rem;
 }
 
-.stack-card-years {
-  color: rgba(244, 248, 255, 0.76);
+.stack-card-focus {
+  padding: 0.08rem 0.42rem;
+  background: rgba(36, 229, 255, 0.12);
+  border: 1px solid rgba(36, 229, 255, 0.28);
+  border-radius: 3px;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: rgba(244, 248, 255, 0.86);
 }
 
 .stack-card-level {

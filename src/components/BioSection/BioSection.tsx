@@ -95,9 +95,13 @@ function buildRingPolygonPoints(count: number, percent: number): string {
   return pts.join(' ');
 }
 
+function isGithubOrgPath(value: string): boolean {
+  return /^github\.com\/[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)?$/i.test(value.trim());
+}
+
 export function BioSection() {
   const { locale, pick } = useLanguage();
-  const { bio } = portfolioConfig;
+  const { bio, githubUsername } = portfolioConfig;
   const [activeStatKey, setActiveStatKey] = useState<string | null>(null);
 
   const stats = bio.personaStats;
@@ -107,6 +111,13 @@ export function BioSection() {
     .join(' ');
   const highestRank = stats.reduce((max, item) => Math.max(max, item.rank), 0);
 
+  const cleanUsername = githubUsername.trim();
+  const githubProfileUrl = cleanUsername
+    ? `https://github.com/${encodeURIComponent(cleanUsername)}`
+    : '';
+  const educationList = bio.education ?? [];
+  const mottoText = bio.motto?.trim() ?? '';
+
   const copy =
     locale === 'id'
       ? {
@@ -114,13 +125,18 @@ export function BioSection() {
           heading: 'Profil Developer',
           jpTag: 'ステータス',
           codenameLabel: 'KODE NAMA',
+          mottoLabel: 'MOTTO',
           statsTitle: 'Statistik Persona',
           statsJp: '人間パラメータ',
           statsHint: 'Sorot atau klik parameter untuk inspeksi',
           radarAria: 'Diagram radar statistik Persona 5 sumbu',
-          profileBrief: 'RINGKASAN PROFIL //',
-          journeyHeading: 'Perjalanan Karier & Belajar',
-          journeyJp: 'キャリア',
+          profileBrief: 'TENTANG SAYA //',
+          educationHeading: 'Pendidikan',
+          educationJp: '学歴',
+          majorLabel: 'Jurusan',
+          journeyHeading: 'Pengalaman',
+          journeyJp: '経験',
+          githubProfileLabel: 'Lihat GitHub',
           ctaProjects: 'Lihat Proyek',
           ctaSocial: 'Tautan Sosmed',
           rankPrefix: 'RANK',
@@ -130,13 +146,18 @@ export function BioSection() {
           heading: 'Developer Profile',
           jpTag: 'ステータス',
           codenameLabel: 'CODENAME',
+          mottoLabel: 'MOTTO',
           statsTitle: 'Persona Parameters',
           statsJp: '人間パラメータ',
           statsHint: 'Hover or select a stat to inspect',
           radarAria: 'Five-axis Persona social stats radar chart',
-          profileBrief: 'PROFILE BRIEF //',
-          journeyHeading: 'Career & Learning Journey',
-          journeyJp: 'キャリア',
+          profileBrief: 'ABOUT ME //',
+          educationHeading: 'Education',
+          educationJp: '学歴',
+          majorLabel: 'Major',
+          journeyHeading: 'Experience',
+          journeyJp: '経験',
+          githubProfileLabel: 'View GitHub',
           ctaProjects: 'Explore Projects',
           ctaSocial: 'Social Links',
           rankPrefix: 'RANK',
@@ -218,6 +239,17 @@ export function BioSection() {
                 </p>
               </div>
 
+              {/* Persona Quote Motto Badge */}
+              {mottoText && (
+                <blockquote className="bio-motto-badge">
+                  <span className="bio-motto-kicker">
+                    <span className="bio-motto-kicker-slash" aria-hidden="true" />
+                    {copy.mottoLabel}
+                  </span>
+                  <p className="bio-motto-text">“{mottoText}”</p>
+                </blockquote>
+              )}
+
               {/* Persona Social Stats Radar Card */}
               <div className="bio-radar-frame">
                 <div className="bio-radar-header">
@@ -258,7 +290,6 @@ export function BioSection() {
                       </filter>
                     </defs>
 
-                    {/* Ambient cyan radial backdrop */}
                     <circle
                       cx={RADAR_CX}
                       cy={RADAR_CY}
@@ -266,7 +297,6 @@ export function BioSection() {
                       fill="url(#bio-radar-ambient)"
                     />
 
-                    {/* Concentric polygon grid rings */}
                     {RADAR_RINGS.map((ring) => (
                       <polygon
                         key={ring}
@@ -281,7 +311,6 @@ export function BioSection() {
                       />
                     ))}
 
-                    {/* Axis spoke lines */}
                     {vertices.map((vertex) => {
                       const isActive = activeStatKey === vertex.stat.key;
                       return (
@@ -296,7 +325,6 @@ export function BioSection() {
                       );
                     })}
 
-                    {/* Data polygon */}
                     <polygon
                       points={dataPolygonPoints}
                       fill="url(#bio-radar-fill)"
@@ -307,13 +335,11 @@ export function BioSection() {
                       className="bio-radar-polygon"
                     />
 
-                    {/* Center Persona diamond reticle */}
                     <polygon
                       points={`${RADAR_CX},${RADAR_CY - 6} ${RADAR_CX + 6},${RADAR_CY} ${RADAR_CX},${RADAR_CY + 6} ${RADAR_CX - 6},${RADAR_CY}`}
                       className="bio-radar-center"
                     />
 
-                    {/* Vertices and bilingual axis + rank labels */}
                     {vertices.map((vertex) => {
                       const isActive = activeStatKey === vertex.stat.key;
                       const isPeak = vertex.stat.rank === highestRank && highestRank > 0;
@@ -385,7 +411,6 @@ export function BioSection() {
                   </svg>
                 </div>
 
-                {/* Numeric Stat Bars for crystal-clear mobile & desktop readability */}
                 <div className="bio-stat-bars">
                   {stats.map((stat) => {
                     const isActive = activeStatKey === stat.key;
@@ -426,7 +451,11 @@ export function BioSection() {
               </div>
 
               {/* Highlights Strip */}
-              <dl className="bio-highlights">
+              <dl
+                className={`bio-highlights${
+                  bio.highlights.length === 4 ? ' bio-highlights--four' : ''
+                }`}
+              >
                 {bio.highlights.map((item, idx) => (
                   <div key={`${item.value}-${idx}`} className="bio-highlight-card">
                     <dd className="bio-highlight-value">{item.value}</dd>
@@ -437,7 +466,7 @@ export function BioSection() {
             </div>
           </aside>
 
-          {/* Right Column: Crisp White Editorial Persona Card with Blue Graphic Slash Accent */}
+          {/* Right Column: Crisp White Editorial Persona Card with Education + Experience */}
           <article className="bio-editorial-panel">
             <div className="bio-editorial-slash-bar" aria-hidden="true" />
             <div className="bio-editorial-shards" aria-hidden="true">
@@ -458,32 +487,135 @@ export function BioSection() {
                 ))}
               </div>
 
-              {/* Career / Learning Journey Timeline */}
-              <div className="bio-journey">
-                <div className="bio-journey-head">
-                  <h4 className="bio-journey-title">{copy.journeyHeading}</h4>
-                  <span className="bio-journey-jp" lang="ja">
-                    {copy.journeyJp}
-                  </span>
+              {/* Dedicated Pendidikan / Education Block */}
+              {educationList.length > 0 && (
+                <div className="bio-education" aria-labelledby="bio-education-heading">
+                  <div className="bio-subblock-head">
+                    <div className="bio-subblock-title-wrap">
+                      <span className="bio-subblock-icon" aria-hidden="true">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M22 10 12 5 2 10l10 5 10-5Z" />
+                          <path d="M6 12v5c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-5" />
+                        </svg>
+                      </span>
+                      <h4 id="bio-education-heading" className="bio-subblock-title">
+                        {copy.educationHeading}
+                      </h4>
+                    </div>
+                    <span className="bio-subblock-jp" lang="ja">
+                      {copy.educationJp}
+                    </span>
+                  </div>
+
+                  <div className="bio-education-list">
+                    {educationList.map((edu, idx) => (
+                      <div key={`${edu.institution}-${idx}`} className="bio-edu-card">
+                        <div className="bio-edu-card-top">
+                          <h5 className="bio-edu-institution">{edu.institution}</h5>
+                          <span className="bio-edu-period">{pick(edu.period)}</span>
+                        </div>
+
+                        <div className="bio-edu-meta">
+                          <span className="bio-edu-degree">{pick(edu.degree)}</span>
+                          <span className="bio-edu-major">
+                            <span className="bio-edu-major-label">{copy.majorLabel}:</span>{' '}
+                            {pick(edu.major)}
+                          </span>
+                        </div>
+
+                        <p className="bio-edu-summary">{pick(edu.summary)}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Clearly Separated Pengalaman / Experience Block */}
+              <div className="bio-journey" aria-labelledby="bio-experience-heading">
+                <div className="bio-subblock-head">
+                  <div className="bio-subblock-title-wrap">
+                    <span className="bio-subblock-icon bio-subblock-icon--exp" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <rect x="3" y="7" width="18" height="13" rx="2" />
+                        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                        <path d="M3 13h18" />
+                      </svg>
+                    </span>
+                    <h4 id="bio-experience-heading" className="bio-subblock-title">
+                      {copy.journeyHeading}
+                    </h4>
+                    <span className="bio-subblock-jp" lang="ja">
+                      {copy.journeyJp}
+                    </span>
+                  </div>
+
+                  {githubProfileUrl && (
+                    <a
+                      href={githubProfileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bio-github-chip"
+                      aria-label={`${copy.githubProfileLabel} (${cleanUsername})`}
+                    >
+                      <svg
+                        className="bio-github-chip-icon"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+                      </svg>
+                      <span>github.com/{cleanUsername}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
                 </div>
 
                 <ol className="bio-journey-list">
-                  {bio.journey.map((entry, idx) => (
-                    <li
-                      key={`${entry.period}-${entry.org}-${idx}`}
-                      className={`bio-journey-item${idx === 0 ? ' is-current' : ''}`}
-                    >
-                      <span className="bio-journey-marker" aria-hidden="true" />
-                      <div className="bio-journey-card">
-                        <div className="bio-journey-meta">
-                          <span className="bio-journey-period">{entry.period}</span>
-                          <span className="bio-journey-org">{entry.org}</span>
+                  {bio.journey.map((entry, idx) => {
+                    const orgIsGithub = isGithubOrgPath(entry.org);
+                    return (
+                      <li
+                        key={`${entry.period}-${entry.org}-${idx}`}
+                        className={`bio-journey-item${idx === 0 ? ' is-current' : ''}`}
+                      >
+                        <span className="bio-journey-marker" aria-hidden="true" />
+                        <div className="bio-journey-card">
+                          <div className="bio-journey-meta">
+                            <span className="bio-journey-period">{entry.period}</span>
+                            {orgIsGithub ? (
+                              <a
+                                href={`https://${entry.org.trim()}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="bio-journey-org bio-journey-org--link"
+                              >
+                                {entry.org} ↗
+                              </a>
+                            ) : (
+                              <span className="bio-journey-org">{entry.org}</span>
+                            )}
+                          </div>
+                          <h5 className="bio-journey-role">{pick(entry.role)}</h5>
+                          <p className="bio-journey-summary">{pick(entry.summary)}</p>
                         </div>
-                        <h5 className="bio-journey-role">{pick(entry.role)}</h5>
-                        <p className="bio-journey-summary">{pick(entry.summary)}</p>
-                      </div>
-                    </li>
-                  ))}
+                      </li>
+                    );
+                  })}
                 </ol>
               </div>
 

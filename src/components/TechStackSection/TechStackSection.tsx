@@ -8,7 +8,6 @@ type FilterCategory = 'all' | SkillCategory;
 
 interface CategoryMeta {
   id: FilterCategory;
-  index: string;
   label: { en: string; id: string };
   subLabel: { en: string; id: string };
   jp: string;
@@ -18,51 +17,38 @@ interface CategoryMeta {
 const CATEGORIES: readonly CategoryMeta[] = [
   {
     id: 'all',
-    index: '01',
     label: { en: 'ALL', id: 'SEMUA' },
-    subLabel: { en: 'Full Arsenal', id: 'Semua Keahlian' },
+    subLabel: { en: 'Full Stack Arsenal', id: 'Semua Keahlian' },
     jp: 'すべて',
     watermark: 'SKILL',
   },
   {
-    id: 'frontend',
-    index: '02',
-    label: { en: 'FRONTEND', id: 'FRONTEND' },
-    subLabel: { en: 'Interfaces & Web', id: 'Antarmuka & Web' },
-    jp: 'フロント',
-    watermark: 'FRONT',
-  },
-  {
     id: 'backend',
-    index: '03',
     label: { en: 'BACKEND', id: 'BACKEND' },
-    subLabel: { en: 'Services & Data', id: 'Layanan & Data' },
+    subLabel: { en: 'Server & Database', id: 'Server & Basis Data' },
     jp: 'バックエンド',
     watermark: 'BACK',
   },
   {
-    id: 'tools',
-    index: '04',
-    label: { en: 'TOOLS', id: 'ALAT & CLOUD' },
-    subLabel: { en: 'DevOps & Cloud', id: 'DevOps & Cloud' },
-    jp: 'ツール',
-    watermark: 'TOOLS',
+    id: 'frontend',
+    label: { en: 'FRONTEND', id: 'FRONTEND' },
+    subLabel: { en: 'Web UI & Markup', id: 'Antarmuka Web' },
+    jp: 'フロント',
+    watermark: 'FRONT',
   },
   {
-    id: 'design',
-    index: '05',
-    label: { en: 'DESIGN', id: 'UI & DESAIN' },
-    subLabel: { en: 'Systems & Motion', id: 'Sistem & Gerak' },
-    jp: 'デザイン',
-    watermark: 'DESIGN',
+    id: 'mobile',
+    label: { en: 'MOBILE', id: 'MOBILE' },
+    subLabel: { en: 'Cross-Platform Apps', id: 'Aplikasi Mobile' },
+    jp: 'モバイル',
+    watermark: 'MOBILE',
   },
 ] as const;
 
 const CATEGORY_TAG_TEXT: Record<SkillCategory, { en: string; id: string }> = {
-  frontend: { en: 'FRONTEND', id: 'FRONTEND' },
   backend: { en: 'BACKEND', id: 'BACKEND' },
-  tools: { en: 'TOOLS & CLOUD', id: 'ALAT & CLOUD' },
-  design: { en: 'UI & DESIGN', id: 'UI & DESAIN' },
+  frontend: { en: 'FRONTEND', id: 'FRONTEND' },
+  mobile: { en: 'MOBILE', id: 'MOBILE' },
 };
 
 const MASTERY_SEGMENTS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100] as const;
@@ -71,16 +57,73 @@ function SkillIcon({ iconKey }: { iconKey: string }) {
   const key = iconKey.trim().toLowerCase();
 
   switch (key) {
-    case 'typescript':
-    case 'ts':
+    case 'laravel':
       return (
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="2.5" y="2.5" width="19" height="19" rx="2.5" stroke="currentColor" strokeWidth="1.8" />
-          <path d="M6.5 10.5h5M9 10.5v7" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
           <path
-            d="M17.5 12c-.4-.9-1.2-1.4-2.3-1.4-1.3 0-2.2.7-2.2 1.7 0 2.3 4.6 1.2 4.6 3.6 0 1.1-1 1.8-2.4 1.8-1.3 0-2.2-.5-2.6-1.4"
+            d="M3.5 6.2 7 4.2l3.5 2v6.6l3.5 2v-4l3.5-2 3 1.7v4.1L14 18.4l-3.5 2-7-4V6.2Z"
             stroke="currentColor"
-            strokeWidth="1.8"
+            strokeWidth="1.65"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M3.5 6.2 7 8.2l3.5-2M7 8.2v6.6l3.5 2M14 10.8l3.5 2 3-1.7M17.5 12.8v3.6M10.5 16.8l3.5-2"
+            stroke="currentColor"
+            strokeWidth="1.45"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+
+    case 'php':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <ellipse cx="12" cy="12" rx="10" ry="6.2" stroke="currentColor" strokeWidth="1.7" />
+          <path
+            d="M5.4 14.4 6.3 9.6h1.9a1.45 1.45 0 0 1 0 2.9H5.8"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M10.5 14.4 11.4 9.6M13.6 14.4l.9-4.8M11 12h3"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M15.7 14.4 16.6 9.6h1.9a1.45 1.45 0 0 1 0 2.9h-2.4"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+
+    case 'mysql':
+    case 'sql':
+    case 'database':
+    case 'postgres':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <ellipse cx="10.5" cy="6" rx="6.5" ry="2.6" stroke="currentColor" strokeWidth="1.7" />
+          <path
+            d="M4 6v11.5C4 19 6.9 20.2 10.5 20.2S17 19 17 17.5V6"
+            stroke="currentColor"
+            strokeWidth="1.7"
+          />
+          <path
+            d="M4 11.7c0 1.5 2.9 2.6 6.5 2.6s6.5-1.1 6.5-2.6"
+            stroke="currentColor"
+            strokeWidth="1.55"
+          />
+          <path
+            d="M18.8 7.5c1.8 1.2 2.4 3.2 1.4 5.2-.5 1-.9 1.7-.4 2.8"
+            stroke="currentColor"
+            strokeWidth="1.65"
             strokeLinecap="round"
           />
         </svg>
@@ -91,9 +134,86 @@ function SkillIcon({ iconKey }: { iconKey: string }) {
       return (
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <rect x="2.5" y="2.5" width="19" height="19" rx="2.5" stroke="currentColor" strokeWidth="1.8" />
-          <path d="M10.5 10v5.5a2 2 0 0 1-2 2c-.9 0-1.5-.4-1.9-1.1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           <path
-            d="M17.5 11.7c-.4-.8-1.1-1.2-2.1-1.2-1.2 0-2 .6-2 1.6 0 2.1 4.2 1.1 4.2 3.4 0 1.1-.9 1.8-2.2 1.8-1.2 0-2-.5-2.4-1.3"
+            d="M10.4 9.8v5.7a2 2 0 0 1-2 2c-.9 0-1.5-.4-1.9-1.1"
+            stroke="currentColor"
+            strokeWidth="1.85"
+            strokeLinecap="round"
+          />
+          <path
+            d="M17.6 11.6c-.4-.8-1.1-1.2-2.1-1.2-1.2 0-2 .6-2 1.6 0 2.1 4.2 1.1 4.2 3.4 0 1.1-.9 1.8-2.2 1.8-1.2 0-2-.5-2.4-1.3"
+            stroke="currentColor"
+            strokeWidth="1.85"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+
+    case 'html':
+    case 'html5':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M4 3.5h16l-1.5 14.6L12 20.5 5.5 18.1 4 3.5Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M16 7.8H8.6l.4 3.6h6.4l-.6 4.1-2.8.9-2.8-.9-.2-1.8"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+
+    case 'dart':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M6.2 6.2 14 3.5 20.5 10v7.8l-2.8 2.7H10L3.5 14V8.8l2.7-2.6Z"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M6.2 6.2h7.6l6.7 6.7M6.2 6.2l11.5 11.5M6.2 6.2v7.6l3.8 6.7"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+
+    case 'flutter':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M13.8 3 4.8 12l2.9 2.9L19.6 3h-5.8Z"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M13.8 11.1 9.2 15.7l4.6 4.8h5.8l-4.7-4.8 4.7-4.6h-5.8Z"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+
+    case 'typescript':
+    case 'ts':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="2.5" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M6.5 10.5h5M9 10.5v7" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+          <path
+            d="M17.5 12c-.4-.9-1.2-1.4-2.3-1.4-1.3 0-2.2.7-2.2 1.7 0 2.3 4.6 1.2 4.6 3.6 0 1.1-1 1.8-2.4 1.8-1.3 0-2.2-.5-2.6-1.4"
             stroke="currentColor"
             strokeWidth="1.8"
             strokeLinecap="round"
@@ -128,37 +248,9 @@ function SkillIcon({ iconKey }: { iconKey: string }) {
         </svg>
       );
 
-    case 'nextjs':
-    case 'next':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.8" />
-          <path d="M8.5 16V8.5l8 10.5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M15.5 8.5v4.5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
-        </svg>
-      );
-
-    case 'vite':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M20.5 4.2 12 20.5 3.5 4.2l8.5 2 8.5-2Z"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M14.2 3.5 9.8 11h3.1l-1.5 5.4 4.8-7.4h-3l1-5.5Z"
-            fill="currentColor"
-          />
-        </svg>
-      );
-
     case 'css':
     case 'css3':
     case 'tailwind':
-    case 'tailwindcss':
-    case 'scss':
       return (
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path
@@ -174,16 +266,6 @@ function SkillIcon({ iconKey }: { iconKey: string }) {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-        </svg>
-      );
-
-    case 'html':
-    case 'html5':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="m8 7-5 5 5 5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="m16 7 5 5-5 5" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="m13.8 5-3.6 14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
         </svg>
       );
 
@@ -207,107 +289,6 @@ function SkillIcon({ iconKey }: { iconKey: string }) {
         </svg>
       );
 
-    case 'go':
-    case 'golang':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M3 9h5M2 12h4.5M3.5 15h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          <path
-            d="M14.5 9.5a3.5 3.5 0 1 0 0 5h2.2v-2.2H14"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <circle cx="19.2" cy="12" r="2.6" stroke="currentColor" strokeWidth="1.8" />
-        </svg>
-      );
-
-    case 'python':
-    case 'py':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M12 3c-3 0-3.5 1.3-3.5 3v2h7v1.2H7c-2 0-3.5 1.4-3.5 3.8s1.2 3.8 3.2 3.8h1.8v-2.2c0-1.9 1.5-3.4 3.5-3.4h4c1.6 0 2.8-1.2 2.8-2.8V6c0-1.7-1.4-3-3.8-3H12Z"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M12 21c3 0 3.5-1.3 3.5-3v-2h-7v-1.2H17c2 0 3.5-1.4 3.5-3.8S19.3 7.2 17.3 7.2h-1.8"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-
-    case 'rust':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="7" stroke="currentColor" strokeWidth="1.8" />
-          <circle cx="12" cy="12" r="2.6" stroke="currentColor" strokeWidth="1.8" />
-          <path
-            d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-          />
-        </svg>
-      );
-
-    case 'postgres':
-    case 'postgresql':
-    case 'sql':
-    case 'database':
-    case 'prisma':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <ellipse cx="12" cy="6" rx="7.5" ry="3" stroke="currentColor" strokeWidth="1.8" />
-          <path d="M4.5 6v12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6" stroke="currentColor" strokeWidth="1.8" />
-          <path d="M4.5 12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3" stroke="currentColor" strokeWidth="1.7" />
-        </svg>
-      );
-
-    case 'api':
-    case 'graphql':
-    case 'rest':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M12 3.2 19.6 7.6v8.8L12 20.8 4.4 16.4V7.6L12 3.2Z"
-            stroke="currentColor"
-            strokeWidth="1.6"
-          />
-          <path d="M12 3.2 19.6 16.4H4.4L12 3.2Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-          <circle cx="12" cy="3.2" r="1.5" fill="currentColor" />
-          <circle cx="19.6" cy="7.6" r="1.5" fill="currentColor" />
-          <circle cx="19.6" cy="16.4" r="1.5" fill="currentColor" />
-          <circle cx="12" cy="20.8" r="1.5" fill="currentColor" />
-          <circle cx="4.4" cy="16.4" r="1.5" fill="currentColor" />
-          <circle cx="4.4" cy="7.6" r="1.5" fill="currentColor" />
-        </svg>
-      );
-
-    case 'docker':
-    case 'container':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="4" y="10" width="3.5" height="3.2" stroke="currentColor" strokeWidth="1.5" />
-          <rect x="8.2" y="10" width="3.5" height="3.2" stroke="currentColor" strokeWidth="1.5" />
-          <rect x="12.4" y="10" width="3.5" height="3.2" stroke="currentColor" strokeWidth="1.5" />
-          <rect x="8.2" y="6.2" width="3.5" height="3.2" stroke="currentColor" strokeWidth="1.5" />
-          <rect x="12.4" y="6.2" width="3.5" height="3.2" stroke="currentColor" strokeWidth="1.5" />
-          <path
-            d="M2.5 14h16.5c.8 0 1.8-.3 2.5-1 .2 3.6-2.4 7-8.2 7-5.6 0-10.8-2.3-10.8-6Z"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-
     case 'git':
     case 'github':
       return (
@@ -321,72 +302,6 @@ function SkillIcon({ iconKey }: { iconKey: string }) {
             strokeWidth="1.8"
             strokeLinecap="round"
           />
-        </svg>
-      );
-
-    case 'cloud':
-    case 'aws':
-    case 'cloudflare':
-    case 'gcp':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M6.8 18.5h10.8a4.2 4.2 0 0 0 .9-8.3A5.8 5.8 0 0 0 7.2 8.7 4.4 4.4 0 0 0 6.8 18.5Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M12 15.5v-4.8m0 0-2 2m2-2 2 2"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-
-    case 'figma':
-    case 'design':
-    case 'ui':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M9.5 3.5H12v5.5H9.5a2.75 2.75 0 1 1 0-5.5Z" stroke="currentColor" strokeWidth="1.7" />
-          <path d="M12 3.5h2.5a2.75 2.75 0 1 1 0 5.5H12V3.5Z" stroke="currentColor" strokeWidth="1.7" />
-          <path d="M9.5 9H12v5.5H9.5a2.75 2.75 0 1 1 0-5.5Z" stroke="currentColor" strokeWidth="1.7" />
-          <circle cx="14.75" cy="11.75" r="2.75" stroke="currentColor" strokeWidth="1.7" />
-          <path d="M9.5 14.5H12v2.75a2.75 2.75 0 1 1-2.5-2.75Z" stroke="currentColor" strokeWidth="1.7" />
-        </svg>
-      );
-
-    case 'motion':
-    case 'framer':
-    case 'animation':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M5 4h14l-5.2 6H19l-7 10v-6.5H5l5.4-5.5H5V4Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-
-    case 'vercel':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 4 21 19.5H3L12 4Z" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" />
-        </svg>
-      );
-
-    case 'linux':
-    case 'cli':
-    case 'terminal':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="3" y="4.5" width="18" height="15" rx="2.5" stroke="currentColor" strokeWidth="1.8" />
-          <path d="m7.5 9.5 3 2.5-3 2.5M12.5 14.5h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
 
@@ -421,10 +336,9 @@ export function TechStackSection() {
   const categoryCounts = useMemo(() => {
     const counts: Record<FilterCategory, number> = {
       all: skills.length,
-      frontend: 0,
       backend: 0,
-      tools: 0,
-      design: 0,
+      frontend: 0,
+      mobile: 0,
     };
     for (const skill of skills) {
       counts[skill.category] += 1;
@@ -432,12 +346,23 @@ export function TechStackSection() {
     return counts;
   }, [skills]);
 
+  const visibleCategories = useMemo(
+    () =>
+      CATEGORIES.filter((cat) =>
+        cat.id === 'all' ? skills.length > 0 : categoryCounts[cat.id] > 0,
+      ),
+    [categoryCounts, skills.length],
+  );
+
+  const effectiveCategory: FilterCategory =
+    activeCategory === 'all' || categoryCounts[activeCategory] > 0 ? activeCategory : 'all';
+
   const filteredSkills = useMemo<SkillItem[]>(() => {
-    if (activeCategory === 'all') {
+    if (effectiveCategory === 'all') {
       return skills;
     }
-    return skills.filter((skill) => skill.category === activeCategory);
-  }, [activeCategory, skills]);
+    return skills.filter((skill) => skill.category === effectiveCategory);
+  }, [effectiveCategory, skills]);
 
   const equippedSkill = useMemo<SkillItem | undefined>(() => {
     if (filteredSkills.length === 0) {
@@ -447,7 +372,9 @@ export function TechStackSection() {
   }, [filteredSkills, selectedSkillId]);
 
   const activeCategoryMeta =
-    CATEGORIES.find((cat) => cat.id === activeCategory) ?? CATEGORIES[0];
+    visibleCategories.find((cat) => cat.id === effectiveCategory) ??
+    visibleCategories[0] ??
+    CATEGORIES[0];
 
   const handleSelectCategory = (nextCategory: FilterCategory) => {
     setActiveCategory(nextCategory);
@@ -467,11 +394,11 @@ export function TechStackSection() {
           heading: 'Tech Stack & Keahlian',
           jpTag: 'スキル・装備',
           subtitle:
-            'Pilih kategori perintah untuk menyaring teknologi, lalu klik kartu skill untuk melihat detail terpasang.',
+            'Pilih kategori perintah untuk menyaring teknologi yang digunakan, lalu klik kartu skill untuk melihat detail terpasang.',
           commandLabel: 'MENU PERINTAH',
           equippedTag: 'SKILL TERPASANG //',
           masteryLabel: 'PENGUASAAN',
-          experienceLabel: 'PENGALAMAN',
+          focusLabel: 'FOKUS',
           equippedBadge: 'TERPASANG',
           selectHint: 'Klik kartu untuk equip',
           emptyMessage: 'Belum ada skill pada kategori ini.',
@@ -487,7 +414,7 @@ export function TechStackSection() {
           commandLabel: 'COMMAND MENU',
           equippedTag: 'EQUIPPED SKILL //',
           masteryLabel: 'MASTERY',
-          experienceLabel: 'EXPERIENCE',
+          focusLabel: 'FOCUS',
           equippedBadge: 'EQUIPPED',
           selectHint: 'Select card to equip',
           emptyMessage: 'No skills listed in this category yet.',
@@ -544,9 +471,10 @@ export function TechStackSection() {
             </div>
 
             <div className="stack-command-list" role="group" aria-label={copy.categoryGroupAria}>
-              {CATEGORIES.map((category) => {
-                const isActive = activeCategory === category.id;
+              {visibleCategories.map((category, idx) => {
+                const isActive = effectiveCategory === category.id;
                 const count = categoryCounts[category.id];
+                const indexLabel = String(idx + 1).padStart(2, '0');
                 return (
                   <button
                     key={category.id}
@@ -558,7 +486,7 @@ export function TechStackSection() {
                     <span className="stack-cmd-slash-bg" aria-hidden="true" />
                     <span className="stack-cmd-sliver" aria-hidden="true" />
                     <span className="stack-cmd-content">
-                      <span className="stack-cmd-index">{category.index}</span>
+                      <span className="stack-cmd-index">{indexLabel}</span>
                       <span className="stack-cmd-text">
                         <span className="stack-cmd-name">{pick(category.label)}</span>
                         <span className="stack-cmd-sub">{pick(category.subLabel)}</span>
@@ -606,8 +534,8 @@ export function TechStackSection() {
                     >
                       {equippedSkill.rankLabel}
                     </span>
-                    <span className="stack-years-pill">
-                      <span className="stack-years-caption">{copy.experienceLabel}</span>
+                    <span className="stack-focus-pill">
+                      <span className="stack-focus-caption">{copy.focusLabel}</span>
                       <strong>{equippedSkill.years}</strong>
                     </span>
                   </div>
@@ -683,7 +611,7 @@ export function TechStackSection() {
 
                       <div className="stack-card-foot">
                         <div className="stack-card-meta">
-                          <span className="stack-card-years">{skill.years}</span>
+                          <span className="stack-card-focus">{skill.years}</span>
                           <span className="stack-card-level">{clampedLevel}%</span>
                         </div>
                         <span className="stack-card-bar" aria-hidden="true">

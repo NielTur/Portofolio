@@ -793,6 +793,103 @@
   color: var(--p3-cyan);
 }
 
+/* ---------- Direct GitHub Repositories CTA Banner ---------- */
+.gh-projects__cta-banner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.15rem 1.75rem;
+  margin-top: 2rem;
+  padding: 1.35rem 1.65rem;
+  border-radius: 16px;
+  border: 2px solid rgba(36, 229, 255, 0.35);
+  background:
+    radial-gradient(circle at 90% 15%, rgba(36, 229, 255, 0.2), transparent 46%),
+    linear-gradient(115deg, var(--p3-navy) 0%, var(--p3-deep) 56%, var(--p3-cobalt) 100%);
+  color: var(--ink-light);
+  box-shadow:
+    0 14px 32px rgba(4, 13, 38, 0.16),
+    6px 6px 0 var(--p3-royal);
+  overflow: hidden;
+}
+
+.gh-projects__cta-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.gh-projects__cta-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8af8ff;
+}
+
+.gh-projects__cta-stat strong {
+  color: var(--surface-white);
+  font-size: 0.9rem;
+}
+
+.gh-projects__cta-sep {
+  opacity: 0.45;
+}
+
+.gh-projects__cta-copy {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgba(244, 248, 255, 0.88);
+}
+
+.gh-projects__cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.35rem;
+  background: var(--p3-cyan);
+  color: var(--p3-navy);
+  border: 2px solid var(--p3-cyan);
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: skewX(-10deg);
+  box-shadow: 4px 4px 0 rgba(4, 13, 38, 0.65);
+  transition:
+    transform 0.16s ease,
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.gh-projects__cta-btn > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transform: skewX(10deg);
+  white-space: nowrap;
+}
+
+.gh-projects__cta-btn:hover {
+  background: var(--surface-white);
+  border-color: var(--surface-white);
+  transform: skewX(-10deg) translate(-1px, -2px);
+  box-shadow: 5px 6px 0 var(--p3-accent-pink);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .gh-projects__status-col {
@@ -826,5 +923,23 @@
   .gh-mission-btn {
     padding: 0.44rem 0.85rem;
     font-size: 0.82rem;
+  }
+
+  .gh-projects__cta-banner {
+    padding: 1.15rem 1rem;
+    box-shadow:
+      0 10px 24px rgba(4, 13, 38, 0.15),
+      4px 4px 0 var(--p3-royal);
+  }
+
+  .gh-projects__cta-btn {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    font-size: 0.86rem;
+  }
+
+  .gh-projects__cta-btn > span {
+    white-space: normal;
+    text-align: center;
   }
 }

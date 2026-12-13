@@ -323,6 +323,14 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .social-grid--three {
+    gap: 1.5rem;
+  }
+
+  .social-grid--three .social-card {
+    padding: 1.45rem 1.4rem 1.35rem;
+  }
+
   .social-grid--tablet-orphan > .social-card:last-child {
     grid-column: auto;
   }
@@ -855,6 +863,11 @@
   width: 18px;
   height: 18px;
   flex-shrink: 0;
+}
+
+.social-cta-btn__inner svg:last-child:not(:first-child) {
+  width: 15px;
+  height: 15px;
 }
 
 .social-cta-btn--primary {

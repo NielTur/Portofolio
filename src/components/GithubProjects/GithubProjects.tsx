@@ -3,6 +3,7 @@ import { portfolioConfig } from '../../data/portfolio.config';
 import { useLanguage } from '../../context/LanguageContext';
 import {
   fetchGithubProjects,
+  isPlaceholderUsername,
   type GithubFetchResult,
 } from '../../services/github';
 import type { GithubProjectItem, Locale } from '../../types/portfolio';
@@ -15,6 +16,9 @@ export interface GithubProjectsProps {
 const LANGUAGE_COLORS: Record<string, string> = {
   TypeScript: '#3178c6',
   JavaScript: '#f1e05a',
+  Blade: '#f7523f',
+  PHP: '#4f5d95',
+  Dart: '#00b4ab',
   Python: '#3572a5',
   Go: '#00add8',
   Rust: '#dea584',
@@ -26,13 +30,12 @@ const LANGUAGE_COLORS: Record<string, string> = {
   HTML: '#e34c26',
   Vue: '#41b883',
   Svelte: '#ff3e00',
-  Dart: '#00b4ab',
   Kotlin: '#a97bff',
   Swift: '#f05138',
-  PHP: '#4f5d95',
   Ruby: '#701516',
   Shell: '#89e051',
   SCSS: '#c6538c',
+  SQL: '#e38c00',
   Dockerfile: '#384d54',
 };
 
@@ -87,25 +90,25 @@ function getProjectsFallbackReason(
   switch (reason) {
     case 'placeholder':
       return locale === 'id'
-        ? 'Menampilkan repositori demo kurasi. Masukkan username GitHub publik di bagian atas untuk memuat repo langsung dari GitHub.'
-        : 'Showing curated showcase repositories. Enter any public GitHub username above to load live repositories.';
+        ? 'Menampilkan repositori contoh. Masukkan username GitHub publik di bagian atas untuk memuat repo secara langsung.'
+        : 'Showing sample repositories. Enter any public GitHub username above to load live repositories.';
     case 'rate-limit':
       return locale === 'id'
-        ? 'Batas permintaan GitHub API tercapai — menampilkan repositori fallback kurasi.'
-        : 'GitHub API rate limit reached — showing curated fallback repositories.';
+        ? `Batas permintaan GitHub API tercapai — menampilkan snapshot repositori lokal @${displayUser}.`
+        : `GitHub API rate limit reached — showing local repository snapshot for @${displayUser}.`;
     case 'not-found':
       return locale === 'id'
-        ? `Akun GitHub @${displayUser} tidak ditemukan — menampilkan repositori fallback kurasi.`
-        : `GitHub user @${displayUser} was not found — showing curated fallback repositories.`;
+        ? `Akun GitHub @${displayUser} tidak ditemukan — menampilkan snapshot repositori lokal.`
+        : `GitHub user @${displayUser} was not found — showing local repository snapshot.`;
     case 'empty':
       return locale === 'id'
-        ? `Belum ada repositori publik untuk @${displayUser} — menampilkan repositori fallback kurasi.`
-        : `No public repositories found for @${displayUser} — showing curated fallback repositories.`;
+        ? `Belum ada repositori publik untuk @${displayUser} — menampilkan snapshot repositori lokal.`
+        : `No public repositories found for @${displayUser} — showing local repository snapshot.`;
     case 'network-error':
     default:
       return locale === 'id'
-        ? 'Tidak dapat terhubung ke GitHub API — menampilkan repositori fallback kurasi.'
-        : 'Unable to reach GitHub API — showing curated fallback repositories.';
+        ? `Tidak dapat terhubung ke GitHub API untuk @${displayUser} — menampilkan snapshot repositori lokal.`
+        : `Unable to reach GitHub API for @${displayUser} — showing local repository snapshot.`;
   }
 }
 
@@ -179,11 +182,27 @@ export function GithubProjects({ username }: GithubProjectsProps) {
     return { featuredProjects: featured, regularProjects: regular };
   }, [filteredProjects]);
 
+  const repoStats = useMemo(() => {
+    let totalStars = 0;
+    let totalForks = 0;
+    for (const project of projects) {
+      totalStars += project.stargazersCount;
+      totalForks += project.forksCount;
+    }
+    return {
+      totalRepos: projects.length,
+      totalStars,
+      totalForks,
+      totalLanguages: languageCounts.length,
+    };
+  }, [projects, languageCounts]);
+
   const activeSource = result?.source ?? 'fallback';
   const activeDisplayUsername = result?.username || username;
+  const trimmedUsername = activeDisplayUsername.trim();
   const safeProfileUrl =
-    activeSource === 'live' && activeDisplayUsername.trim()
-      ? `https://github.com/${encodeURIComponent(activeDisplayUsername.trim())}?tab=repositories`
+    trimmedUsername && !isPlaceholderUsername(trimmedUsername)
+      ? `https://github.com/${encodeURIComponent(trimmedUsername)}?tab=repositories`
       : null;
 
   const renderCard = (
@@ -458,10 +477,15 @@ export function GithubProjects({ username }: GithubProjectsProps) {
               ) : (
                 <span className="gh-proj-pill gh-proj-pill--fallback">
                   <span className="gh-proj-pill__diamond" aria-hidden="true" />
-                  {pick({
-                    en: 'DEMO / FALLBACK REPOS',
-                    id: 'REPO DEMO / FALLBACK',
-                  })}
+                  {result?.reason === 'placeholder'
+                    ? pick({
+                        en: 'DEMO / FALLBACK REPOS',
+                        id: 'REPO DEMO / FALLBACK',
+                      })
+                    : pick({
+                        en: `FALLBACK SNAPSHOT · @${activeDisplayUsername}`,
+                        id: `SNAPSHOT FALLBACK · @${activeDisplayUsername}`,
+                      })}
                 </span>
               )}
             </div>
@@ -552,12 +576,7 @@ export function GithubProjects({ username }: GithubProjectsProps) {
             })}
           >
             {[0, 1, 2, 3, 4, 5].map((idx) => (
-              <div
-                key={idx}
-                className={`gh-proj-skeleton${
-                  idx < 2 ? ' gh-proj-skeleton--featured' : ''
-                }`}
-              >
+              <div key={idx} className="gh-proj-skeleton">
                 <div className="gh-proj-skeleton__pill" />
                 <div className="gh-proj-skeleton__title" />
                 <div className="gh-proj-skeleton__text" />
@@ -598,6 +617,66 @@ export function GithubProjects({ username }: GithubProjectsProps) {
                 )}
               </div>
             )}
+          </div>
+        )}
+
+        {/* Direct GitHub Repositories CTA Strip */}
+        {!loading && safeProfileUrl && (
+          <div className="gh-projects__cta-banner">
+            <div className="gh-projects__cta-info">
+              <div className="gh-projects__cta-stats">
+                <span className="gh-projects__cta-stat">
+                  <strong>{repoStats.totalRepos}</strong>{' '}
+                  {pick({ en: 'Repos', id: 'Repo' })}
+                </span>
+                <span className="gh-projects__cta-sep" aria-hidden="true">
+                  /
+                </span>
+                <span className="gh-projects__cta-stat">
+                  <strong>{repoStats.totalLanguages}</strong>{' '}
+                  {pick({ en: 'Languages', id: 'Bahasa' })}
+                </span>
+                <span className="gh-projects__cta-sep" aria-hidden="true">
+                  /
+                </span>
+                <span className="gh-projects__cta-stat">
+                  <strong>{formatCompactCount(repoStats.totalStars)}</strong>{' '}
+                  {pick({ en: 'Stars', id: 'Bintang' })}
+                </span>
+              </div>
+              <p className="gh-projects__cta-copy">
+                {pick({
+                  en: `Browse source code, commits, and full repository history directly on GitHub (@${activeDisplayUsername}).`,
+                  id: `Telusuri kode sumber, riwayat komit, dan seluruh repositori langsung di GitHub (@${activeDisplayUsername}).`,
+                })}
+              </p>
+            </div>
+
+            <a
+              href={safeProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="gh-projects__cta-btn"
+            >
+              <span>
+                <svg
+                  className="gh-mission-btn__icon"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    fillRule="evenodd"
+                    clipRule="evenodd"
+                    d="M8 1.3a6.7 6.7 0 00-2.12 13.06c.34.06.46-.14.46-.32v-1.15c-1.86.4-2.25-.9-2.25-.9-.3-.78-.75-.98-.75-.98-.6-.42.05-.41.05-.41.67.05 1.02.7 1.02.7.6 1.02 1.56.72 1.94.55.06-.43.24-.72.43-.89-1.49-.17-3.05-.75-3.05-3.32 0-.73.26-1.33.7-1.8-.07-.17-.3-.86.06-1.78 0 0 .56-.18 1.84.68a6.42 6.42 0 013.36 0c1.28-.86 1.84-.68 1.84-.68.36.92.13 1.61.06 1.78.44.47.7 1.07.7 1.8 0 2.58-1.56 3.15-3.06 3.31.24.21.46.62.46 1.25v1.85c0 .18.12.39.46.32A6.7 6.7 0 008 1.3z"
+                  />
+                </svg>
+                {pick({
+                  en: `Open @${activeDisplayUsername} on GitHub ↗`,
+                  id: `Buka Repo @${activeDisplayUsername} di GitHub ↗`,
+                })}
+              </span>
+            </a>
           </div>
         )}
       </div>

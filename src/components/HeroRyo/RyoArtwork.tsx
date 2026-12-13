@@ -1,20 +1,30 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface RyoArtworkProps {
   portraitImage?: string;
   alt: string;
   className?: string;
+  onImageError?: () => void;
 }
 
 /**
  * Foreground anime-editorial portrait for the Ryo Yamada-inspired hero.
  * If `portfolioConfig.hero.portraitImage` is configured and loads cleanly,
- * it renders that image; otherwise it renders a bespoke, cel-shaded blue-haired
- * anime developer portrait SVG matching the editorial poster aesthetic.
+ * it renders that transparent PNG cleanly; otherwise it renders a bespoke,
+ * cel-shaded blue-haired anime portrait SVG matching the editorial poster aesthetic.
  */
-export function RyoArtwork({ portraitImage, alt, className = '' }: RyoArtworkProps) {
+export function RyoArtwork({
+  portraitImage,
+  alt,
+  className = '',
+  onImageError,
+}: RyoArtworkProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const customSrc = portraitImage?.trim();
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [customSrc]);
 
   if (customSrc && !imgFailed) {
     return (
@@ -25,7 +35,10 @@ export function RyoArtwork({ portraitImage, alt, className = '' }: RyoArtworkPro
           className="ryo-artwork__img"
           loading="eager"
           decoding="async"
-          onError={() => setImgFailed(true)}
+          onError={() => {
+            setImgFailed(true);
+            onImageError?.();
+          }}
         />
       </div>
     );
@@ -629,12 +642,45 @@ export function RyoArtwork({ portraitImage, alt, className = '' }: RyoArtworkPro
   );
 }
 
+interface RyoGhostSilhouetteProps {
+  portraitImage?: string;
+  onImageError?: () => void;
+}
+
 /**
- * Subtle faint ghosted monochrome silhouette positioned behind/left of the
- * giant royal-blue typography, faithfully echoing the layered depth of the
- * Ryo Yamada editorial poster reference.
+ * Subtle faint ghosted silhouette positioned behind/left of the giant
+ * royal-blue typography, echoing the layered depth of the editorial poster.
+ * Uses a faint ghosted copy of `portraitImage` when configured, falling back
+ * cleanly to a matching monochrome vector silhouette.
  */
-export function RyoGhostSilhouette() {
+export function RyoGhostSilhouette({
+  portraitImage,
+  onImageError,
+}: RyoGhostSilhouetteProps) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const customSrc = portraitImage?.trim();
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [customSrc]);
+
+  if (customSrc && !imgFailed) {
+    return (
+      <img
+        src={customSrc}
+        alt=""
+        aria-hidden="true"
+        className="hero-ryo__ghost-img"
+        loading="eager"
+        decoding="async"
+        onError={() => {
+          setImgFailed(true);
+          onImageError?.();
+        }}
+      />
+    );
+  }
+
   return (
     <svg
       viewBox="0 0 420 580"

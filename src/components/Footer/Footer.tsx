@@ -106,8 +106,10 @@ export function Footer() {
             <div className="p3-footer__brand-head">
               <span className="p3-footer__brand-bar" aria-hidden="true" />
               <div>
-                <p className="p3-footer__codename">{bio.codename} // {hero.creatorHandle}</p>
-                <h2 className="p3-footer__name">{hero.cardName}</h2>
+                <p className="p3-footer__codename">
+                  {bio.codename} // {pick(bio.role)}
+                </p>
+                <h2 className="p3-footer__name">{bio.fullName}</h2>
               </div>
             </div>
 
@@ -205,7 +207,7 @@ export function Footer() {
         {/* Bottom Copyright Strip */}
         <div className="p3-footer__bottom">
           <p className="p3-footer__copyright">
-            © {currentYear} {hero.cardName}.{' '}
+            © {currentYear} {bio.fullName}.{' '}
             {locale === 'id' ? 'Seluruh hak cipta dilindungi.' : 'All rights reserved.'}
           </p>
           <p className="p3-footer__credit">

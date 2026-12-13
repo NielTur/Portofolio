@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { portfolioConfig } from '../../data/portfolio.config';
 import { useLanguage } from '../../context/LanguageContext';
 import { RyoArtwork, RyoCardEmblem, RyoGhostSilhouette } from './RyoArtwork';
@@ -8,10 +8,20 @@ export function HeroRyo() {
   const { locale, pick } = useLanguage();
   const { hero } = portfolioConfig;
 
-  const backdropWord = hero.giantBackdropWord.trim() || 'DEV';
-  const charCount = Math.max(3, backdropWord.length);
+  const [portraitFailed, setPortraitFailed] = useState(false);
+
+  useEffect(() => {
+    setPortraitFailed(false);
+  }, [hero.portraitImage]);
+
+  const activePortraitSrc = !portraitFailed ? hero.portraitImage?.trim() || '' : '';
+  const hasPhotoPortrait = Boolean(activePortraitSrc);
+
+  const backdropWord = hero.giantBackdropWord.trim() || 'NIEL';
+  const narrowCount = (backdropWord.match(/[IJL1!|]/gi) ?? []).length;
+  const effectiveChars = Math.max(2.8, backdropWord.length - narrowCount * 0.28);
   const backdropStyle = {
-    '--backdrop-chars': String(charCount),
+    '--backdrop-chars': String(effectiveChars),
   } as CSSProperties;
 
   return (
@@ -50,9 +60,16 @@ export function HeroRyo() {
 
         {/* === EDITORIAL POSTER CENTERPIECE === */}
         <div className="hero-ryo__stage">
-          {/* Layer 1: Faint Ghosted Silhouette Echo behind/left of giant typography */}
-          <div className="hero-ryo__ghost" aria-hidden="true">
-            <RyoGhostSilhouette />
+          {/* Layer 1: Faint Ghosted Portrait Echo behind/left of giant typography */}
+          <div className="hero-ryo__ghost-layer" aria-hidden="true">
+            <div
+              className={`hero-ryo__ghost ${hasPhotoPortrait ? 'hero-ryo__ghost--photo' : ''}`}
+            >
+              <RyoGhostSilhouette
+                portraitImage={activePortraitSrc}
+                onImageError={() => setPortraitFailed(true)}
+              />
+            </div>
           </div>
 
           {/* Layer 2: Massive Vertically Condensed Royal-Blue Display Typography */}
@@ -62,11 +79,14 @@ export function HeroRyo() {
             </span>
           </div>
 
-          {/* Layer 3: Foreground Cel-Shaded Anime Portrait */}
-          <div className="hero-ryo__portrait-wrap">
+          {/* Layer 3: Foreground Portrait (uploaded transparent PNG or cel-shaded vector fallback) */}
+          <div
+            className={`hero-ryo__portrait-wrap ${hasPhotoPortrait ? 'hero-ryo__portrait-wrap--photo' : ''}`}
+          >
             <RyoArtwork
-              portraitImage={hero.portraitImage}
+              portraitImage={activePortraitSrc}
               alt={pick(hero.portraitAlt)}
+              onImageError={() => setPortraitFailed(true)}
             />
           </div>
 

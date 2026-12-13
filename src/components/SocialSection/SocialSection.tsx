@@ -281,7 +281,11 @@ function getCardHref(item: SocialLinkItem): {
 export function SocialSection() {
   const { locale, pick } = useLanguage();
   const socials = portfolioConfig.socials;
-  const directEmail = portfolioConfig.email;
+  const directEmail = portfolioConfig.email.trim();
+  const hasEmail = directEmail.length > 0;
+  const linkedinSocial = socials.find((item) => item.platform === 'linkedin');
+  const githubSocial = socials.find((item) => item.platform === 'github');
+  const hasCopyableSocial = socials.some((item) => Boolean(item.copyValue));
 
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -310,6 +314,7 @@ export function SocialSection() {
 
   const gridClassNames = [
     'social-grid',
+    socials.length === 3 ? 'social-grid--three' : '',
     socials.length % 3 === 1 ? 'social-grid--desktop-orphan' : '',
     socials.length % 2 === 1 ? 'social-grid--tablet-orphan' : '',
   ]
@@ -323,32 +328,48 @@ export function SocialSection() {
       locale === 'id' ? 'Sosial Media & Kontak' : 'Connect & Social Media',
     subtitle:
       locale === 'id'
-        ? 'Terhubung langsung untuk kolaborasi proyek, diskusi arsitektur frontend/backend, atau peluang kerja sama terbaru.'
-        : 'Establish a direct Social Link for engineering collaboration, open-source projects, freelance inquiries, or a quick hello.',
+        ? 'Terhubung langsung untuk peluang software engineering, pengembangan backend, atau kolaborasi proyek web & mobile.'
+        : 'Establish a direct Social Link for software engineering opportunities, backend work, or web & mobile collaborations.',
     commuStatus: locale === 'id' ? 'KONEKSI AKTIF' : 'LINKS ACTIVE',
     openProfile: locale === 'id' ? 'Buka Profil' : 'Open Link',
     sendEmail: locale === 'id' ? 'Kirim Email' : 'Send Email',
     copyBtn: locale === 'id' ? 'Salin' : 'Copy',
     copiedBtn: locale === 'id' ? 'Tersalin!' : 'Copied!',
-    ctaEyebrow:
-      locale === 'id'
+    ctaEyebrow: hasEmail
+      ? locale === 'id'
         ? 'KONTAK LANGSUNG // DIRECT LINK'
-        : 'DIRECT TRANSMISSION // EMAIL',
-    ctaHeading:
-      locale === 'id'
+        : 'DIRECT TRANSMISSION // EMAIL'
+      : locale === 'id'
+        ? 'TERHUBUNG LANGSUNG // TERBUKA UNTUK BEKERJA'
+        : 'DIRECT CONNECT // OPEN TO WORK',
+    ctaHeading: hasEmail
+      ? locale === 'id'
         ? 'Punya Ide Proyek atau Peluang Kolaborasi?'
-        : 'Ready to Build Something Unforgettable?',
-    ctaDesc:
-      locale === 'id'
+        : 'Ready to Build Something Unforgettable?'
+      : locale === 'id'
+        ? 'Mari Terhubung & Berkolaborasi'
+        : "Let's Connect & Build Together",
+    ctaDesc: hasEmail
+      ? locale === 'id'
         ? 'Kirim pesan langsung ke kotak masuk saya — biasanya dibalas dalam 24 jam.'
-        : 'Drop a direct message straight to my inbox — typically replies within 24 hours.',
+        : 'Drop a direct message straight to my inbox — typically replies within 24 hours.'
+      : locale === 'id'
+        ? 'Terbuka untuk peluang software engineering, pengembangan backend, maupun kolaborasi proyek. Hubungi langsung lewat LinkedIn atau telusuri repositori saya di GitHub.'
+        : 'Open to software engineering roles, backend development, and project collaborations. Reach out directly via LinkedIn or explore my repositories on GitHub.',
     ctaPrimary:
       locale === 'id' ? 'Kirim Email Langsung' : 'Send Direct Email',
     ctaCopy: locale === 'id' ? 'Salin Alamat Email' : 'Copy Email',
+    ctaLinkedin:
+      locale === 'id' ? 'Hubungi via LinkedIn' : 'Connect on LinkedIn',
+    ctaGithub: locale === 'id' ? 'Lihat GitHub' : 'Explore GitHub',
     commandGuide:
-      locale === 'id'
-        ? 'Pilih tautan sosial untuk terhubung atau salin kontak dengan satu klik'
-        : 'Select any Social Link to connect or one-click copy direct handles',
+      hasEmail || hasCopyableSocial
+        ? locale === 'id'
+          ? 'Pilih tautan sosial untuk terhubung atau salin kontak dengan satu klik'
+          : 'Select any Social Link to connect or one-click copy direct handles'
+        : locale === 'id'
+          ? 'Pilih tautan Sosial Media di atas untuk terhubung langsung ke profil resmi'
+          : 'Select any Social Link above to connect directly with official profiles',
     copiedAnnouncement:
       locale === 'id'
         ? 'Berhasil disalin ke papan klip.'
@@ -552,7 +573,7 @@ export function SocialSection() {
           })}
         </div>
 
-        {/* Prominent Persona Direct Contact CTA Banner */}
+        {/* Prominent Persona Direct Contact / Direct-Connect CTA Banner */}
         <div className="social-cta-banner">
           <div className="social-cta-banner__stripe" aria-hidden="true" />
           <div className="social-cta-banner__content">
@@ -561,41 +582,90 @@ export function SocialSection() {
             </span>
             <h3 className="social-cta-heading">{t.ctaHeading}</h3>
             <p className="social-cta-desc">{t.ctaDesc}</p>
-            <div className="social-cta-email-chip">
-              <span className="social-cta-email-dot" aria-hidden="true" />
-              <code>{directEmail}</code>
-            </div>
+
+            {hasEmail ? (
+              <div className="social-cta-email-chip">
+                <span className="social-cta-email-dot" aria-hidden="true" />
+                <code>{directEmail}</code>
+              </div>
+            ) : (
+              <div className="social-cta-email-chip">
+                <span className="social-cta-email-dot" aria-hidden="true" />
+                <code>
+                  {pick(portfolioConfig.bio.availability)} ·{' '}
+                  {portfolioConfig.bio.location}
+                </code>
+              </div>
+            )}
           </div>
 
           <div className="social-cta-banner__actions">
-            <a
-              href={`mailto:${directEmail}`}
-              className="social-cta-btn social-cta-btn--primary"
-            >
-              <span className="social-cta-btn__inner">
-                <PlatformIcon platform="email" />
-                <span>{t.ctaPrimary}</span>
-              </span>
-            </a>
+            {hasEmail ? (
+              <>
+                <a
+                  href={`mailto:${directEmail}`}
+                  className="social-cta-btn social-cta-btn--primary"
+                >
+                  <span className="social-cta-btn__inner">
+                    <PlatformIcon platform="email" />
+                    <span>{t.ctaPrimary}</span>
+                  </span>
+                </a>
 
-            <button
-              type="button"
-              className={`social-cta-btn social-cta-btn--secondary${
-                copiedKey === '__direct_email__' ? ' is-copied' : ''
-              }`}
-              onClick={() => handleCopy('__direct_email__', directEmail)}
-            >
-              <span className="social-cta-btn__inner">
-                {copiedKey === '__direct_email__' ? (
-                  <CheckIcon />
-                ) : (
-                  <CopyIcon />
+                <button
+                  type="button"
+                  className={`social-cta-btn social-cta-btn--secondary${
+                    copiedKey === '__direct_email__' ? ' is-copied' : ''
+                  }`}
+                  onClick={() => handleCopy('__direct_email__', directEmail)}
+                >
+                  <span className="social-cta-btn__inner">
+                    {copiedKey === '__direct_email__' ? (
+                      <CheckIcon />
+                    ) : (
+                      <CopyIcon />
+                    )}
+                    <span>
+                      {copiedKey === '__direct_email__'
+                        ? t.copiedBtn
+                        : t.ctaCopy}
+                    </span>
+                  </span>
+                </button>
+              </>
+            ) : (
+              <>
+                {linkedinSocial && (
+                  <a
+                    href={linkedinSocial.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-cta-btn social-cta-btn--primary"
+                  >
+                    <span className="social-cta-btn__inner">
+                      <PlatformIcon platform="linkedin" />
+                      <span>{t.ctaLinkedin}</span>
+                      <ArrowUpRightIcon />
+                    </span>
+                  </a>
                 )}
-                <span>
-                  {copiedKey === '__direct_email__' ? t.copiedBtn : t.ctaCopy}
-                </span>
-              </span>
-            </button>
+
+                {githubSocial && (
+                  <a
+                    href={githubSocial.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-cta-btn social-cta-btn--secondary"
+                  >
+                    <span className="social-cta-btn__inner">
+                      <PlatformIcon platform="github" />
+                      <span>{t.ctaGithub}</span>
+                      <ArrowUpRightIcon />
+                    </span>
+                  </a>
+                )}
+              </>
+            )}
           </div>
         </div>
 

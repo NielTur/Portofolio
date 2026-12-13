@@ -27,6 +27,14 @@ export interface PersonaStat {
   value: number;
 }
 
+export interface EducationItem {
+  institution: string;
+  degree: LocalizedText;
+  major: LocalizedText;
+  period: LocalizedText;
+  summary: LocalizedText;
+}
+
 export interface JourneyItem {
   period: string;
   role: LocalizedText;
@@ -40,14 +48,16 @@ export interface BioConfig {
   role: LocalizedText;
   location: string;
   availability: LocalizedText;
+  motto?: string;
   headline: LocalizedText;
   paragraphs: LocalizedText[];
   highlights: { label: LocalizedText; value: string }[];
   personaStats: PersonaStat[];
+  education: EducationItem[];
   journey: JourneyItem[];
 }
 
-export type SkillCategory = 'frontend' | 'backend' | 'tools' | 'design';
+export type SkillCategory = 'backend' | 'frontend' | 'mobile';
 
 export interface SkillItem {
   id: string;

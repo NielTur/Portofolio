@@ -127,25 +127,25 @@ function getFallbackReasonCopy(
   switch (reason) {
     case 'placeholder':
       return locale === 'id'
-        ? 'Menampilkan data demo kurasi. Ubah githubUsername di portfolio.config.ts atau coba username GitHub publik di atas.'
-        : 'Showing curated demo pushes. Set githubUsername in portfolio.config.ts or enter any public GitHub handle above.';
+        ? 'Menampilkan data demo kurasi. Masukkan username GitHub publik di atas untuk memuat aktivitas secara langsung.'
+        : 'Showing curated demo pushes. Enter any public GitHub handle above to fetch live push activity.';
     case 'rate-limit':
       return locale === 'id'
-        ? 'Batas permintaan GitHub API tercapai — menampilkan aktivitas fallback kurasi.'
-        : 'GitHub API rate limit reached — showing curated fallback activity.';
+        ? `Batas permintaan GitHub API tercapai — menampilkan snapshot aktivitas push lokal @${displayUser}.`
+        : `GitHub API rate limit reached — showing local push activity snapshot for @${displayUser}.`;
     case 'not-found':
       return locale === 'id'
-        ? `Akun GitHub @${displayUser} tidak ditemukan — menampilkan aktivitas fallback kurasi.`
-        : `GitHub user @${displayUser} was not found — showing curated fallback activity.`;
+        ? `Akun GitHub @${displayUser} tidak ditemukan — menampilkan snapshot aktivitas lokal.`
+        : `GitHub user @${displayUser} was not found — showing local activity snapshot.`;
     case 'empty':
       return locale === 'id'
-        ? `Tidak ada push publik terbaru untuk @${displayUser} — menampilkan aktivitas fallback kurasi.`
-        : `No recent public push events found for @${displayUser} — showing curated fallback activity.`;
+        ? `Belum ada event push publik terbaru untuk @${displayUser} — menampilkan snapshot aktivitas lokal.`
+        : `No recent public push events found for @${displayUser} — showing local activity snapshot.`;
     case 'network-error':
     default:
       return locale === 'id'
-        ? 'Tidak dapat terhubung ke GitHub API (offline/dibatasi) — menampilkan aktivitas fallback kurasi.'
-        : 'Unable to reach GitHub API (offline or restricted) — showing curated fallback activity.';
+        ? `Tidak dapat terhubung ke GitHub API untuk @${displayUser} (offline/dibatasi) — menampilkan snapshot aktivitas lokal.`
+        : `Unable to reach GitHub API for @${displayUser} (offline or restricted) — showing local activity snapshot.`;
   }
 }
 
@@ -442,10 +442,15 @@ export function GithubActivity({
               ) : (
                 <span className="gh-status-pill gh-status-pill--fallback">
                   <span className="gh-status-pill__diamond" aria-hidden="true" />
-                  {pick({
-                    en: 'DEMO / FALLBACK DATA',
-                    id: 'DATA DEMO / FALLBACK',
-                  })}
+                  {result?.reason === 'placeholder'
+                    ? pick({
+                        en: 'DEMO / FALLBACK DATA',
+                        id: 'DATA DEMO / FALLBACK',
+                      })
+                    : pick({
+                        en: `FALLBACK SNAPSHOT · @${activeDisplayUsername}`,
+                        id: `SNAPSHOT FALLBACK · @${activeDisplayUsername}`,
+                      })}
                 </span>
               )}
             </div>
@@ -468,7 +473,7 @@ export function GithubActivity({
                   className="gh-switcher__input"
                   value={inputHandle}
                   onChange={(e) => setInputHandle(e.target.value)}
-                  placeholder="octocat"
+                  placeholder={portfolioConfig.githubUsername}
                   autoComplete="off"
                   spellCheck={false}
                   aria-label={pick({

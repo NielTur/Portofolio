@@ -123,6 +123,57 @@ function CategorySealIcon({ category }: { category: CertCategory }) {
   );
 }
 
+function ComingSoonSealIcon() {
+  return (
+    <svg
+      className="certs-coming-soon__svg"
+      viewBox="0 0 88 88"
+      width="88"
+      height="88"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <polygon
+        points="44,3 53,13 67,10 70,24 83,31 77,44 83,57 70,64 67,78 53,75 44,85 35,75 21,78 18,64 5,57 11,44 5,31 18,24 21,10 35,13"
+        className="certs-coming-soon__seal-outer"
+      />
+      <polygon
+        points="44,11 73,27.5 73,60.5 44,77 15,60.5 15,27.5"
+        className="certs-coming-soon__seal-inner"
+      />
+      <polygon
+        points="44,16 68,29.5 68,58.5 44,72 20,58.5 20,29.5"
+        className="certs-coming-soon__seal-ring"
+      />
+      <path
+        d="M34 30h20M34 58h20M36 30v4c0 4.5 8 7 8 10s-8 5.5-8 10v4M52 30v4c0 4.5-8 7-8 10s8 5.5 8 10v4"
+        className="certs-coming-soon__seal-glyph"
+      />
+      <circle cx="44" cy="44" r="2.2" fill="#24e5ff" />
+    </svg>
+  );
+}
+
+function ArrowRightIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M3 8H13M13 8L9 4M13 8L9 12"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="square"
+      />
+    </svg>
+  );
+}
+
 function ExternalLinkIcon() {
   return (
     <svg
@@ -213,6 +264,13 @@ function CopyIcon() {
 export function CertificatesSection() {
   const { locale, pick } = useLanguage();
   const certificates = portfolioConfig.certificates;
+  const hasCertificates = certificates.length > 0;
+  const linkedinSocial = useMemo(
+    () =>
+      portfolioConfig.socials.find((item) => item.platform === 'linkedin') ??
+      null,
+    [],
+  );
 
   const [activeFilter, setActiveFilter] = useState<FilterValue>('all');
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(
@@ -327,11 +385,37 @@ export function CertificatesSection() {
       locale === 'id'
         ? 'Sertifikat & Kredensial'
         : 'Certificates & Credentials',
-    subtitle:
-      locale === 'id'
+    subtitle: hasCertificates
+      ? locale === 'id'
         ? 'Validasi keahlian teknis lintas cloud, rekayasa antarmuka, backend, keamanan, dan kecerdasan buatan.'
-        : 'Verified engineering credentials spanning cloud architecture, frontend craft, backend systems, AI, and security.',
+        : 'Verified engineering credentials spanning cloud architecture, frontend craft, backend systems, AI, and security.'
+      : locale === 'id'
+        ? 'Daftar sertifikat dan kredensial terverifikasi sedang dirapikan agar hanya dokumentasi resmi yang tampil di sini.'
+        : 'Verified credentials and certifications are currently being curated so only authentic documentation appears here.',
     verifiedLabel: locale === 'id' ? 'TERVERIFIKASI' : 'VERIFIED',
+    soonStatCode: locale === 'id' ? 'SEGERA' : 'SOON',
+    soonStatLabel: locale === 'id' ? 'DISIAPKAN' : 'UPDATING',
+    comingSoonRibbon:
+      locale === 'id' ? 'STATUS // SEDANG DISIAPKAN' : 'STATUS // ARCHIVE SYNC',
+    comingSoonBadge:
+      locale === 'id'
+        ? 'SEGERA HADIR // DALAM PENYIAPAN'
+        : 'COMING SOON // IN PROGRESS',
+    comingSoonTitle:
+      locale === 'id'
+        ? 'Sertifikat Sedang Disiapkan'
+        : 'Certificates Coming Soon',
+    comingSoonDesc:
+      locale === 'id'
+        ? 'Sertifikat resmi dan bukti kompetensi teknis sedang didata untuk ditambahkan ke bagian ini. Sementara itu, Anda dapat menelusuri proyek kode aktif di bagian Proyek atau terhubung melalui LinkedIn.'
+        : 'Official certifications and verified technical credentials are currently being compiled for this section. In the meantime, explore live repositories in Projects or connect directly on LinkedIn.',
+    comingSoonProjectsCta: locale === 'id' ? 'Lihat Proyek' : 'Explore Projects',
+    comingSoonLinkedinCta:
+      locale === 'id' ? 'Buka LinkedIn' : 'Visit LinkedIn',
+    comingSoonNote:
+      locale === 'id'
+        ? 'SIAP OTOMATIS // Filter kategori, kartu kredensial, dan modal detail aktif begitu data sertifikat ditambahkan.'
+        : 'AUTO-READY // Category filters, credential cards, and inspection modal activate automatically once certificates are added.',
     filterAria:
       locale === 'id'
         ? 'Filter kategori sertifikat'
@@ -419,147 +503,225 @@ export function CertificatesSection() {
             <p className="certs-subtitle">{t.subtitle}</p>
           </div>
 
-          <div className="certs-header-stat" aria-label={`${certificates.length} ${t.verifiedLabel}`}>
-            <div className="certs-stat-card">
+          <div
+            className="certs-header-stat"
+            aria-label={
+              hasCertificates
+                ? `${certificates.length} ${t.verifiedLabel}`
+                : `${t.soonStatCode} ${t.soonStatLabel}`
+            }
+          >
+            <div
+              className={`certs-stat-card${!hasCertificates ? ' certs-stat-card--soon' : ''}`}
+            >
               <span className="certs-stat-tri" aria-hidden="true" />
               <span className="certs-stat-number">
-                {String(certificates.length).padStart(2, '0')}
+                {hasCertificates
+                  ? String(certificates.length).padStart(2, '0')
+                  : t.soonStatCode}
               </span>
-              <span className="certs-stat-label">{t.verifiedLabel}</span>
+              <span className="certs-stat-label">
+                {hasCertificates ? t.verifiedLabel : t.soonStatLabel}
+              </span>
             </div>
           </div>
         </header>
 
-        {/* Category Filter Command Rail */}
-        <div className="certs-toolbar">
-          <div
-            className="certs-filter-group"
-            role="group"
-            aria-label={t.filterAria}
-          >
-            {availableCategories.map((cat) => {
-              const isActive = activeFilter === cat;
-              const label = pick(CATEGORY_LABELS[cat]);
-              const count = categoryCounts[cat] ?? 0;
+        {!hasCertificates ? (
+          /* Sleek Persona 3 Reload Empty / Coming Soon Card */
+          <div className="certs-coming-soon" role="region" aria-label={t.comingSoonTitle}>
+            <div className="certs-coming-soon__top">
+              <div className="certs-coming-soon__ribbon">
+                <span className="cert-card__index">05</span>
+                <span className="cert-card__issuer-name">
+                  {t.comingSoonRibbon}
+                </span>
+              </div>
+              <span className="certs-coming-soon__jp" lang="ja">
+                準備中
+              </span>
+            </div>
 
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  className={`certs-filter-pill${isActive ? ' is-active' : ''}`}
-                  aria-pressed={isActive}
-                  onClick={() => setActiveFilter(cat)}
-                >
-                  <span className="certs-filter-pill__inner">
-                    <span className="certs-filter-pill__label">{label}</span>
-                    <span className="certs-filter-pill__count">{count}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+            <div className="certs-coming-soon__body">
+              <div className="certs-coming-soon__emblem" aria-hidden="true">
+                <ComingSoonSealIcon />
+              </div>
 
-          <p className="certs-results-readout" aria-live="polite">
-            {t.showingPrefix}{' '}
-            <strong>{filteredCerts.length}</strong> {t.showingOf}{' '}
-            <strong>{certificates.length}</strong> {t.showingSuffix}
-          </p>
-        </div>
+              <div className="certs-coming-soon__content">
+                <span className="certs-coming-soon__badge">
+                  <span>{t.comingSoonBadge}</span>
+                </span>
+                <h3 className="certs-coming-soon__title">
+                  {t.comingSoonTitle}
+                </h3>
+                <p className="certs-coming-soon__desc">{t.comingSoonDesc}</p>
 
-        {/* High-Contrast Credential Cards Grid */}
-        {filteredCerts.length === 0 ? (
-          <div className="certs-empty" role="status">
-            <p>{t.emptyText}</p>
-          </div>
-        ) : (
-          <div className="certs-grid">
-            {filteredCerts.map((cert, index) => (
-              <article
-                key={cert.id}
-                className={`cert-card cert-card--${cert.category}`}
-              >
-                {/* Top Angled Issuer Ribbon + Date + SVG Seal */}
-                <div className="cert-card__top">
-                  <div className="cert-card__ribbon-wrap">
-                    <div className="cert-card__issuer-ribbon">
-                      <span className="cert-card__index">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <span className="cert-card__issuer-name">
-                        {cert.issuer}
-                      </span>
-                    </div>
-                    <div className="cert-card__meta-chips">
-                      <span className="cert-card__date">{cert.issueDate}</span>
-                      <span className="cert-card__cat-tag">
-                        {CATEGORY_CODES[cert.category]} //{' '}
-                        {pick(CATEGORY_LABELS[cert.category])}
-                      </span>
-                    </div>
-                  </div>
+                <div className="certs-coming-soon__actions">
+                  <a href="#projects" className="cert-btn cert-btn--primary">
+                    <span className="cert-btn__inner">
+                      <span>{t.comingSoonProjectsCta}</span>
+                      <ArrowRightIcon />
+                    </span>
+                  </a>
 
-                  <div className="cert-card__seal" aria-hidden="true">
-                    <CategorySealIcon category={cert.category} />
-                  </div>
-                </div>
-
-                {/* Title & Summary */}
-                <div className="cert-card__body">
-                  <h3 className="cert-card__title">{pick(cert.title)}</h3>
-                  <p className="cert-card__desc">{pick(cert.description)}</p>
-
-                  {/* Skill Tags */}
-                  {cert.skills.length > 0 && (
-                    <ul
-                      className="cert-card__skills"
-                      aria-label={t.skillsLabel}
-                    >
-                      {cert.skills.map((skill) => (
-                        <li key={skill} className="cert-card__skill-chip">
-                          {skill}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-
-                {/* Monospace Credential ID + Dual Action Footer */}
-                <div className="cert-card__footer">
-                  <div className="cert-card__cred-row">
-                    <span className="cert-card__cred-prefix">ID</span>
-                    <code className="cert-card__cred-id">
-                      {cert.credentialId}
-                    </code>
-                  </div>
-
-                  <div className="cert-card__actions">
-                    <button
-                      type="button"
-                      className="cert-btn cert-btn--primary"
-                      onClick={(e) => openModal(cert, e.currentTarget)}
-                    >
-                      <span className="cert-btn__inner">
-                        <InspectIcon />
-                        <span>{t.inspectBtn}</span>
-                      </span>
-                    </button>
-
+                  {linkedinSocial && (
                     <a
-                      href={cert.credentialUrl}
+                      href={linkedinSocial.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="cert-btn cert-btn--outline"
                     >
                       <span className="cert-btn__inner">
-                        <span>{t.verifyBtn}</span>
+                        <span>{t.comingSoonLinkedinCta}</span>
                         <ExternalLinkIcon />
                       </span>
                     </a>
-                  </div>
+                  )}
                 </div>
-              </article>
-            ))}
+              </div>
+            </div>
+
+            <div className="certs-coming-soon__footer">
+              <span className="certs-coming-soon__dot" aria-hidden="true" />
+              <span>{t.comingSoonNote}</span>
+            </div>
           </div>
+        ) : (
+          <>
+            {/* Category Filter Command Rail */}
+            <div className="certs-toolbar">
+              <div
+                className="certs-filter-group"
+                role="group"
+                aria-label={t.filterAria}
+              >
+                {availableCategories.map((cat) => {
+                  const isActive = activeFilter === cat;
+                  const label = pick(CATEGORY_LABELS[cat]);
+                  const count = categoryCounts[cat] ?? 0;
+
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      className={`certs-filter-pill${isActive ? ' is-active' : ''}`}
+                      aria-pressed={isActive}
+                      onClick={() => setActiveFilter(cat)}
+                    >
+                      <span className="certs-filter-pill__inner">
+                        <span className="certs-filter-pill__label">{label}</span>
+                        <span className="certs-filter-pill__count">{count}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p className="certs-results-readout" aria-live="polite">
+                {t.showingPrefix}{' '}
+                <strong>{filteredCerts.length}</strong> {t.showingOf}{' '}
+                <strong>{certificates.length}</strong> {t.showingSuffix}
+              </p>
+            </div>
+
+            {/* High-Contrast Credential Cards Grid */}
+            {filteredCerts.length === 0 ? (
+              <div className="certs-empty" role="status">
+                <p>{t.emptyText}</p>
+              </div>
+            ) : (
+              <div className="certs-grid">
+                {filteredCerts.map((cert, index) => (
+                  <article
+                    key={cert.id}
+                    className={`cert-card cert-card--${cert.category}`}
+                  >
+                    {/* Top Angled Issuer Ribbon + Date + SVG Seal */}
+                    <div className="cert-card__top">
+                      <div className="cert-card__ribbon-wrap">
+                        <div className="cert-card__issuer-ribbon">
+                          <span className="cert-card__index">
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                          <span className="cert-card__issuer-name">
+                            {cert.issuer}
+                          </span>
+                        </div>
+                        <div className="cert-card__meta-chips">
+                          <span className="cert-card__date">
+                            {cert.issueDate}
+                          </span>
+                          <span className="cert-card__cat-tag">
+                            {CATEGORY_CODES[cert.category]} //{' '}
+                            {pick(CATEGORY_LABELS[cert.category])}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="cert-card__seal" aria-hidden="true">
+                        <CategorySealIcon category={cert.category} />
+                      </div>
+                    </div>
+
+                    {/* Title & Summary */}
+                    <div className="cert-card__body">
+                      <h3 className="cert-card__title">{pick(cert.title)}</h3>
+                      <p className="cert-card__desc">{pick(cert.description)}</p>
+
+                      {/* Skill Tags */}
+                      {cert.skills.length > 0 && (
+                        <ul
+                          className="cert-card__skills"
+                          aria-label={t.skillsLabel}
+                        >
+                          {cert.skills.map((skill) => (
+                            <li key={skill} className="cert-card__skill-chip">
+                              {skill}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+
+                    {/* Monospace Credential ID + Dual Action Footer */}
+                    <div className="cert-card__footer">
+                      <div className="cert-card__cred-row">
+                        <span className="cert-card__cred-prefix">ID</span>
+                        <code className="cert-card__cred-id">
+                          {cert.credentialId}
+                        </code>
+                      </div>
+
+                      <div className="cert-card__actions">
+                        <button
+                          type="button"
+                          className="cert-btn cert-btn--primary"
+                          onClick={(e) => openModal(cert, e.currentTarget)}
+                        >
+                          <span className="cert-btn__inner">
+                            <InspectIcon />
+                            <span>{t.inspectBtn}</span>
+                          </span>
+                        </button>
+
+                        <a
+                          href={cert.credentialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="cert-btn cert-btn--outline"
+                        >
+                          <span className="cert-btn__inner">
+                            <span>{t.verifyBtn}</span>
+                            <ExternalLinkIcon />
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </>
         )}
       </div>
 

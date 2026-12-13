@@ -29,7 +29,7 @@ function readInitialLocale(): Locale {
   } catch {
     // Ignore storage access errors in private browsing or restricted contexts.
   }
-  return 'en';
+  return 'id';
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -49,7 +49,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleLocale = useCallback(() => {
-    setLocaleState((prev) => (prev === 'en' ? 'id' : 'en'));
+    setLocaleState((prev) => (prev === 'id' ? 'en' : 'id'));
   }, []);
 
   const pick = useCallback(
@@ -57,7 +57,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       if (typeof text === 'string') {
         return text;
       }
-      return text[locale] ?? text.en;
+      return text[locale] ?? text.id ?? text.en;
     },
     [locale],
   );

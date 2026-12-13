@@ -323,20 +323,6 @@ export async function fetchGithubProjects(
       return emptyResult;
     }
 
-    const topFeaturedIds = new Set(
-      [...chosenRepos]
-        .sort((a, b) => {
-          const starDiff = (b.stargazers_count ?? 0) - (a.stargazers_count ?? 0);
-          if (starDiff !== 0) return starDiff;
-          return (
-            new Date(b.updated_at ?? b.pushed_at ?? 0).getTime() -
-            new Date(a.updated_at ?? a.pushed_at ?? 0).getTime()
-          );
-        })
-        .slice(0, 2)
-        .map((repo) => repo.id),
-    );
-
     const mappedProjects: GithubProjectItem[] = chosenRepos.map((repo) => ({
       id: repo.id,
       name: repo.name,
@@ -353,7 +339,7 @@ export async function fetchGithubProjects(
       forksCount: repo.forks_count ?? 0,
       topics: Array.isArray(repo.topics) ? repo.topics.slice(0, 5) : [],
       updatedAt: repo.updated_at ?? repo.pushed_at ?? new Date().toISOString(),
-      featured: topFeaturedIds.has(repo.id),
+      featured: false,
     }));
 
     const liveResult: GithubFetchResult<GithubProjectItem> = {
