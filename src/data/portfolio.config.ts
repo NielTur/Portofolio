@@ -566,8 +566,8 @@ export const portfolioConfig: PortfolioConfig = {
       name: 'Instagram',
       arcana: 'THE STAR',
       rank: 'RANK 8',
-      handle: '@NielTur',
-      url: 'https://www.instagram.com/NielTur/',
+      handle: '@nieltur_',
+      url: 'https://www.instagram.com/nieltur_',
       description: {
         en: 'Daily highlights, creative visuals, and casual updates outside of coding sessions.',
         id: 'Aktivitas keseharian, visual kreatif, dan pembaruan santai di luar sesi ngoding.',
