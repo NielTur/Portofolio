@@ -19,7 +19,7 @@ export const portfolioConfig: PortfolioConfig = {
    * Public GitHub username used to fetch live push activity and repositories.
    */
   githubUsername: 'NielTur',
-  siteTitle: 'Dhaniel Faturahman // Blue Persona Portfolio',
+  siteTitle: 'Dhaniel Faturahman Portofolio',
   email: '',
 
   hero: {
