@@ -1,0 +1,37 @@
+:root {
+  /* Ryo Yamada Editorial Palette */
+  --ryo-bg: #ffffff;
+  --ryo-blue: #3b62ff;
+  --ryo-blue-deep: #2042d8;
+
+  /* Persona 3 Reload / Persona 5 Blue Graphic Palette */
+  --p3-navy: #040d26;
+  --p3-deep: #07194a;
+  --p3-cobalt: #0c33a8;
+  --p3-royal: #1d5cff;
+  --p3-electric: #00b8ff;
+  --p3-cyan: #24e5ff;
+  --p3-accent-pink: #ff1e6e;
+
+  /* Surfaces & Ink */
+  --surface-white: #ffffff;
+  --surface-ice: #f3f7ff;
+  --ink-dark: #0a1024;
+  --ink-muted: #4b587c;
+  --ink-light: #f4f8ff;
+
+  /* Typography */
+  --font-display: 'Bebas Neue', 'Anton', sans-serif;
+  --font-heading: 'Barlow Condensed', 'Space Grotesk', sans-serif;
+  --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-jp: 'Noto Sans JP', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & Motion Tokens */
+  --container-max: 1240px;
+  --nav-height: 72px;
+  --radius-card: 16px;
+  --shadow-editorial: 0 14px 36px rgba(10, 16, 36, 0.08), 0 2px 8px rgba(59, 98, 255, 0.06);
+  --shadow-persona: 8px 8px 0 rgba(4, 13, 38, 0.85);
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+}

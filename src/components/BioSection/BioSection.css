@@ -1,0 +1,1010 @@
+/* ==========================================================================
+   BioSection — Persona 3 Reload "STATUS / PROFILE" Blue & White Split
+   ========================================================================== */
+
+.bio-section {
+  position: relative;
+  overflow-x: clip;
+  padding: clamp(4.25rem, 7vw, 6.75rem) 0 clamp(4.75rem, 8vw, 7.25rem);
+  background: linear-gradient(180deg, var(--surface-white) 0%, var(--surface-ice) 100%);
+  color: var(--ink-dark);
+  isolation: isolate;
+}
+
+.bio-bg-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.bio-top-ribbon {
+  position: absolute;
+  top: 0;
+  right: -4%;
+  width: min(56%, 680px);
+  height: 10px;
+  background: linear-gradient(90deg, var(--p3-cyan), var(--ryo-blue), var(--p3-cobalt));
+  transform: skewX(-28deg);
+}
+
+.bio-shard {
+  position: absolute;
+  background: linear-gradient(145deg, rgba(36, 229, 255, 0.16), rgba(59, 98, 255, 0.08));
+  clip-path: polygon(50% 0%, 100% 62%, 14% 100%, 0% 34%);
+}
+
+.bio-shard--one {
+  width: 220px;
+  height: 220px;
+  top: 3rem;
+  right: 4%;
+  transform: rotate(18deg);
+}
+
+.bio-shard--two {
+  width: 140px;
+  height: 140px;
+  bottom: 4rem;
+  left: 3%;
+  transform: rotate(-26deg);
+}
+
+.bio-shard--three {
+  width: 96px;
+  height: 96px;
+  bottom: 8rem;
+  right: 12%;
+  background: linear-gradient(145deg, rgba(0, 184, 255, 0.14), rgba(12, 51, 168, 0.05));
+  transform: rotate(42deg);
+}
+
+.bio-container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+}
+
+/* ---------- Header ---------- */
+
+.bio-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 1.75rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.bio-header-main {
+  min-width: 0;
+}
+
+.bio-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.bio-section-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 1rem;
+  background: var(--p3-navy);
+  color: var(--p3-cyan);
+  border-left: 4px solid var(--p3-cyan);
+  transform: skewX(-14deg);
+  box-shadow: 4px 4px 0 var(--ryo-blue);
+}
+
+.bio-section-badge-inner {
+  display: inline-block;
+  transform: skewX(14deg);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.bio-jp-tag {
+  font-family: var(--font-jp);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--p3-cobalt);
+  padding: 0.2rem 0.6rem;
+  border-bottom: 2px solid var(--p3-electric);
+}
+
+.bio-title {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+  line-height: 0.96;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--p3-navy);
+}
+
+.bio-title-slash {
+  display: block;
+  width: min(100%, 240px);
+  height: 6px;
+  margin-top: 0.4rem;
+  background: linear-gradient(90deg, var(--ryo-blue) 0%, var(--p3-cyan) 78%, transparent 100%);
+  transform: skewX(-24deg);
+}
+
+/* Persona 3 Reload cyan date-pill motif */
+.bio-availability-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1.15rem;
+  background: var(--p3-cyan);
+  color: var(--p3-navy);
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  box-shadow: 0 8px 20px rgba(0, 184, 255, 0.28);
+  max-width: 100%;
+}
+
+.bio-availability-dot {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--p3-navy);
+  box-shadow: 0 0 0 3px rgba(4, 13, 38, 0.18);
+  animation: bio-pulse 2.2s ease-in-out infinite;
+}
+
+.bio-availability-text {
+  line-height: 1.25;
+}
+
+@keyframes bio-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.65;
+  }
+}
+
+/* ---------- Split Grid ---------- */
+
+.bio-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (min-width: 980px) {
+  .bio-split {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 2.25rem;
+    align-items: stretch;
+  }
+}
+
+/* ---------- Left Column: Deep Cobalt P3R Status Panel ---------- */
+
+.bio-status-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px 24px 18px 18px;
+  background: linear-gradient(
+    158deg,
+    var(--p3-royal) 0%,
+    var(--p3-cobalt) 28%,
+    var(--p3-deep) 66%,
+    var(--p3-navy) 100%
+  );
+  color: var(--ink-light);
+  border: 1px solid rgba(36, 229, 255, 0.34);
+  box-shadow:
+    0 22px 48px rgba(7, 25, 74, 0.28),
+    -6px 8px 0 var(--p3-cyan);
+  padding: clamp(1.35rem, 3vw, 2rem);
+}
+
+@media (min-width: 980px) {
+  .bio-status-panel {
+    border-radius: 18px 86px 24px 18px;
+  }
+}
+
+.bio-status-caustic {
+  position: absolute;
+  inset: -15% -10% auto -10%;
+  height: 240px;
+  background: radial-gradient(
+    ellipse at 72% 18%,
+    rgba(36, 229, 255, 0.38) 0%,
+    rgba(0, 184, 255, 0.16) 44%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+.bio-status-halftone {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 14px 14px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 60%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.bio-status-watermark {
+  position: absolute;
+  top: 0.25rem;
+  right: -0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 11vw, 7.2rem);
+  line-height: 0.85;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.06);
+  transform: skewX(-12deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+.bio-status-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  height: 100%;
+}
+
+.bio-identity-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.bio-codename-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.bio-codename-triangle {
+  width: 14px;
+  height: 14px;
+  background: var(--p3-accent-pink);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 82%);
+  flex-shrink: 0;
+}
+
+.bio-codename-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.9rem;
+  background: rgba(4, 13, 38, 0.68);
+  border: 1px solid rgba(36, 229, 255, 0.55);
+  transform: skewX(-12deg);
+}
+
+.bio-codename-prefix,
+.bio-codename-value {
+  display: inline-block;
+  transform: skewX(12deg);
+}
+
+.bio-codename-prefix {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: rgba(244, 248, 255, 0.72);
+}
+
+.bio-codename-value {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--p3-cyan);
+  text-transform: uppercase;
+}
+
+.bio-sync-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: rgba(244, 248, 255, 0.62);
+}
+
+.bio-identity-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.bio-fullname {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 2.8rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--surface-white);
+  text-shadow: 0 4px 18px rgba(4, 13, 38, 0.4);
+}
+
+.bio-role {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--p3-cyan);
+}
+
+.bio-location {
+  margin: 0.15rem 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: rgba(244, 248, 255, 0.84);
+}
+
+.bio-location-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--p3-cyan);
+  flex-shrink: 0;
+}
+
+/* ---------- Radar Frame & Pure SVG Radar ---------- */
+
+.bio-radar-frame {
+  background: rgba(4, 13, 38, 0.56);
+  border: 1px solid rgba(36, 229, 255, 0.28);
+  border-radius: 14px;
+  padding: 1rem 1rem 1.15rem;
+  backdrop-filter: blur(6px);
+}
+
+.bio-radar-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.bio-radar-title {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--surface-white);
+}
+
+.bio-radar-hint {
+  display: block;
+  font-size: 0.74rem;
+  color: rgba(244, 248, 255, 0.66);
+  margin-top: 0.12rem;
+}
+
+.bio-radar-jp {
+  font-family: var(--font-jp);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--p3-cyan);
+  white-space: nowrap;
+}
+
+.bio-radar-svg-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0.25rem 0 0.6rem;
+  overflow: hidden;
+}
+
+.bio-radar-svg {
+  width: 100%;
+  max-width: 410px;
+  height: auto;
+  overflow: visible;
+}
+
+.bio-radar-ring {
+  fill: none;
+  stroke: rgba(164, 218, 255, 0.18);
+  stroke-width: 1;
+}
+
+.bio-radar-ring--dashed {
+  stroke: rgba(36, 229, 255, 0.3);
+  stroke-dasharray: 4 3;
+}
+
+.bio-radar-ring--outer {
+  stroke: rgba(36, 229, 255, 0.58);
+  stroke-width: 1.5;
+}
+
+.bio-radar-spoke {
+  stroke: rgba(164, 218, 255, 0.22);
+  stroke-width: 1;
+  transition: stroke 180ms ease, stroke-width 180ms ease;
+}
+
+.bio-radar-spoke.is-active {
+  stroke: var(--p3-cyan);
+  stroke-width: 2;
+}
+
+.bio-radar-polygon {
+  transition: opacity 200ms ease;
+}
+
+.bio-radar-center {
+  fill: var(--surface-white);
+  stroke: var(--p3-cyan);
+  stroke-width: 1.4;
+}
+
+.bio-radar-node {
+  cursor: pointer;
+}
+
+.bio-radar-dot {
+  fill: var(--surface-white);
+  stroke: var(--p3-cyan);
+  stroke-width: 2.2;
+  transition: r 180ms ease, stroke 180ms ease, fill 180ms ease;
+}
+
+.bio-radar-dot.is-peak {
+  stroke: var(--p3-accent-pink);
+}
+
+.bio-radar-node.is-active .bio-radar-dot {
+  fill: var(--p3-cyan);
+  stroke: var(--surface-white);
+}
+
+.bio-radar-pulse-ring {
+  fill: rgba(36, 229, 255, 0.22);
+  stroke: var(--p3-cyan);
+  stroke-width: 1.4;
+}
+
+.bio-radar-axis-label {
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  fill: #e8f3ff;
+  transition: fill 180ms ease;
+}
+
+.bio-radar-axis-label.is-active {
+  fill: var(--surface-white);
+}
+
+.bio-radar-rank-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: var(--p3-cyan);
+  transition: fill 180ms ease;
+}
+
+.bio-radar-rank-label.is-peak {
+  fill: #ff7eb0;
+}
+
+.bio-radar-rank-label.is-active {
+  fill: var(--surface-white);
+}
+
+/* ---------- Numeric Stat Bars ---------- */
+
+.bio-stat-bars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+}
+
+.bio-stat-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+  width: 100%;
+  padding: 0.48rem 0.65rem;
+  border: 1px solid rgba(36, 229, 255, 0.14);
+  border-radius: 8px;
+  background: rgba(12, 51, 168, 0.22);
+  color: var(--ink-light);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.bio-stat-row:hover,
+.bio-stat-row.is-active {
+  background: rgba(29, 92, 255, 0.36);
+  border-color: var(--p3-cyan);
+  transform: translateX(3px);
+}
+
+.bio-stat-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.bio-stat-name {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--surface-white);
+}
+
+.bio-stat-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.bio-stat-rank {
+  padding: 0.08rem 0.42rem;
+  background: rgba(36, 229, 255, 0.16);
+  border: 1px solid rgba(36, 229, 255, 0.42);
+  color: var(--p3-cyan);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transform: skewX(-12deg);
+}
+
+.bio-stat-val {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: rgba(244, 248, 255, 0.88);
+  min-width: 2.3rem;
+  text-align: right;
+}
+
+.bio-stat-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 7px;
+  background: rgba(4, 13, 38, 0.75);
+  overflow: hidden;
+  transform: skewX(-18deg);
+}
+
+.bio-stat-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--p3-royal) 0%, var(--p3-electric) 55%, var(--p3-cyan) 100%);
+  box-shadow: 0 0 12px rgba(36, 229, 255, 0.55);
+  transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Highlights Strip ---------- */
+
+.bio-highlights {
+  margin: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 0.7rem;
+}
+
+.bio-highlight-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.72rem 0.8rem;
+  background: rgba(4, 13, 38, 0.54);
+  border-left: 3px solid var(--p3-cyan);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  min-width: 0;
+}
+
+.bio-highlight-value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.28rem, 2vw, 1.72rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--p3-cyan);
+  white-space: nowrap;
+}
+
+.bio-highlight-label {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(244, 248, 255, 0.85);
+}
+
+/* ---------- Right Column: Crisp White Editorial Persona Card ---------- */
+
+.bio-editorial-panel {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-white);
+  border: 2px solid rgba(12, 51, 168, 0.14);
+  border-radius: 18px;
+  box-shadow:
+    0 20px 44px rgba(12, 51, 168, 0.1),
+    8px 8px 0 var(--p3-cobalt);
+  display: flex;
+  flex-direction: column;
+}
+
+.bio-editorial-slash-bar {
+  position: relative;
+  height: 14px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--p3-navy) 0%,
+    var(--p3-navy) 18%,
+    var(--ryo-blue) 18%,
+    var(--ryo-blue) 68%,
+    var(--p3-cyan) 68%,
+    var(--p3-cyan) 92%,
+    var(--p3-accent-pink) 92%,
+    var(--p3-accent-pink) 100%
+  );
+}
+
+.bio-editorial-shards {
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: 220px;
+  height: 220px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bio-editorial-crystal {
+  position: absolute;
+  background: linear-gradient(135deg, rgba(36, 229, 255, 0.16), rgba(59, 98, 255, 0.07));
+  clip-path: polygon(50% 0%, 100% 58%, 22% 100%, 0% 35%);
+}
+
+.bio-editorial-crystal--a {
+  width: 140px;
+  height: 140px;
+  right: -24px;
+  bottom: -24px;
+  transform: rotate(15deg);
+}
+
+.bio-editorial-crystal--b {
+  width: 78px;
+  height: 78px;
+  right: 84px;
+  bottom: 24px;
+  transform: rotate(-30deg);
+}
+
+.bio-editorial-inner {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.5rem, 3.2vw, 2.35rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  height: 100%;
+}
+
+.bio-brief-tag {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ryo-blue);
+  text-transform: uppercase;
+}
+
+.bio-editorial-headline {
+  margin: -0.35rem 0 0;
+  padding-left: 1rem;
+  border-left: 5px solid var(--ryo-blue);
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--ink-dark);
+}
+
+.bio-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.bio-paragraph {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: #2b3859;
+}
+
+/* ---------- Journey Timeline ---------- */
+
+.bio-journey {
+  margin-top: 0.35rem;
+  padding-top: 1.35rem;
+  border-top: 1px dashed rgba(12, 51, 168, 0.22);
+}
+
+.bio-journey-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+  flex-wrap: wrap;
+}
+
+.bio-journey-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--p3-navy);
+}
+
+.bio-journey-jp {
+  font-family: var(--font-jp);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--p3-cobalt);
+}
+
+.bio-journey-list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.bio-journey-list::before {
+  content: '';
+  position: absolute;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  left: 6px;
+  width: 3px;
+  background: linear-gradient(180deg, var(--p3-cyan) 0%, var(--ryo-blue) 55%, rgba(12, 51, 168, 0.25) 100%);
+}
+
+.bio-journey-item {
+  position: relative;
+}
+
+.bio-journey-marker {
+  position: absolute;
+  top: 0.45rem;
+  left: -1.65rem;
+  width: 15px;
+  height: 15px;
+  background: var(--surface-white);
+  border: 3px solid var(--ryo-blue);
+  transform: rotate(45deg);
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+.bio-journey-item.is-current .bio-journey-marker {
+  background: var(--p3-cyan);
+  border-color: var(--p3-navy);
+  box-shadow: 0 0 0 4px rgba(36, 229, 255, 0.3);
+}
+
+.bio-journey-item:hover .bio-journey-marker {
+  transform: rotate(45deg) scale(1.16);
+}
+
+.bio-journey-card {
+  padding: 0.9rem 1.05rem;
+  background: var(--surface-ice);
+  border: 1px solid rgba(59, 98, 255, 0.16);
+  border-left: 3px solid var(--p3-cobalt);
+  border-radius: 10px;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.bio-journey-item.is-current .bio-journey-card {
+  border-left-color: var(--p3-electric);
+  background: linear-gradient(135deg, #eef6ff 0%, #f7faff 100%);
+}
+
+.bio-journey-item:hover .bio-journey-card {
+  border-color: rgba(59, 98, 255, 0.4);
+  transform: translateX(3px);
+  box-shadow: 0 8px 18px rgba(12, 51, 168, 0.08);
+}
+
+.bio-journey-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  margin-bottom: 0.38rem;
+}
+
+.bio-journey-period {
+  display: inline-block;
+  padding: 0.16rem 0.58rem;
+  background: var(--p3-navy);
+  color: var(--p3-cyan);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+}
+
+.bio-journey-org {
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--p3-cobalt);
+}
+
+.bio-journey-role {
+  margin: 0 0 0.28rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.bio-journey-summary {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.56;
+  color: var(--ink-muted);
+}
+
+/* ---------- Quick Jump CTA Links ---------- */
+
+.bio-actions {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.bio-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.78rem 1.45rem;
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.bio-cta--primary {
+  background: var(--p3-cobalt);
+  color: var(--surface-white);
+  box-shadow: 0 8px 20px rgba(12, 51, 168, 0.26);
+}
+
+.bio-cta--primary:hover {
+  background: var(--ryo-blue);
+  transform: translateY(-2px);
+}
+
+.bio-cta--secondary {
+  background: var(--surface-ice);
+  color: var(--p3-navy);
+  box-shadow: inset 0 0 0 2px var(--p3-cobalt);
+}
+
+.bio-cta--secondary:hover {
+  background: var(--p3-navy);
+  color: var(--p3-cyan);
+  transform: translateY(-2px);
+}
+
+.bio-cta-arrow {
+  width: 16px;
+  height: 16px;
+  transition: transform 180ms ease;
+}
+
+.bio-cta:hover .bio-cta-arrow {
+  transform: translateX(3px);
+}
+
+/* ---------- Mobile Refinements ---------- */
+
+@media (max-width: 520px) {
+  .bio-status-panel {
+    box-shadow:
+      0 16px 32px rgba(7, 25, 74, 0.24),
+      -4px 5px 0 var(--p3-cyan);
+  }
+
+  .bio-editorial-panel {
+    box-shadow:
+      0 14px 30px rgba(12, 51, 168, 0.1),
+      5px 5px 0 var(--p3-cobalt);
+  }
+
+  .bio-radar-frame {
+    padding: 0.85rem 0.7rem 0.95rem;
+  }
+
+  .bio-actions {
+    flex-direction: column;
+  }
+
+  .bio-cta {
+    width: 100%;
+  }
+}

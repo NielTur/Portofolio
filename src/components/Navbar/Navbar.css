@@ -1,0 +1,629 @@
+.p3-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--nav-height, 68px);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Editorial white blend while resting at top over Ryo hero */
+.p3-nav--editorial {
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(10, 16, 36, 0.09);
+  color: var(--ink-dark, #0a1024);
+}
+
+/* Persona 3 Reload deep cobalt/navy glass once scrolled */
+.p3-nav--scrolled {
+  background: linear-gradient(
+    90deg,
+    rgba(4, 13, 38, 0.94) 0%,
+    rgba(7, 25, 74, 0.92) 55%,
+    rgba(4, 13, 38, 0.95) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 2px solid var(--p3-electric, #00b8ff);
+  box-shadow: 0 10px 30px rgba(4, 13, 38, 0.45);
+  color: var(--ink-light, #f4f8ff);
+}
+
+.p3-nav--scrolled::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 240px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--p3-cyan, #24e5ff), var(--p3-royal, #1d5cff));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  pointer-events: none;
+}
+
+.p3-nav__inner {
+  max-width: 1240px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   BRAND MARK
+   ========================================================================== */
+.p3-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.p3-nav--scrolled .p3-nav__brand {
+  color: var(--ink-light, #f4f8ff);
+}
+
+.p3-nav__brand-slash {
+  display: inline-block;
+  width: 9px;
+  height: 24px;
+  background-color: var(--ryo-blue, #3b62ff);
+  transform: skewX(-16deg);
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.p3-nav--scrolled .p3-nav__brand-slash {
+  background-color: var(--p3-cyan, #24e5ff);
+}
+
+.p3-nav__brand:hover .p3-nav__brand-slash {
+  background-color: var(--p3-accent-pink, #ff1e6e);
+  transform: skewX(-16deg) scaleY(1.1);
+}
+
+.p3-nav__brand-name {
+  font-family: var(--font-heading, 'Barlow Condensed', sans-serif);
+  font-weight: 800;
+  font-size: 1.38rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.p3-nav__brand-tag {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+  background-color: rgba(59, 98, 255, 0.12);
+  color: var(--ryo-blue, #3b62ff);
+}
+
+.p3-nav--scrolled .p3-nav__brand-tag {
+  background-color: rgba(0, 184, 255, 0.16);
+  color: var(--p3-cyan, #24e5ff);
+}
+
+/* ==========================================================================
+   DESKTOP PERSONA COMMAND LINKS
+   ========================================================================== */
+.p3-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.p3-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  text-decoration: none;
+  color: inherit;
+  font-family: var(--font-heading, 'Barlow Condensed', sans-serif);
+  font-weight: 800;
+  font-size: 0.98rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  isolation: isolate;
+  transition: transform 0.16s ease;
+}
+
+/* Persona 3 Reload sharp angled slash plate behind link */
+.p3-nav__link-bg {
+  position: absolute;
+  inset: 1px 0;
+  z-index: -1;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  background-color: transparent;
+  transform: scaleX(0.92);
+  opacity: 0;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease;
+}
+
+/* Razor pink trailing edge on active / hover (Persona 3 Reload signature flash) */
+.p3-nav__link-bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 5px;
+  height: 100%;
+  background-color: var(--p3-accent-pink, #ff1e6e);
+  opacity: 0;
+}
+
+.p3-nav__link-label {
+  display: inline-block;
+  transform: skewX(-8deg);
+}
+
+/* Hover over editorial white navbar */
+.p3-nav--editorial .p3-nav__link:hover,
+.p3-nav--editorial .p3-nav__link:focus-visible {
+  color: var(--ryo-blue, #3b62ff);
+  transform: translateY(-1px);
+}
+
+.p3-nav--editorial .p3-nav__link:hover .p3-nav__link-bg,
+.p3-nav--editorial .p3-nav__link:focus-visible .p3-nav__link-bg {
+  opacity: 1;
+  transform: scaleX(1);
+  background-color: rgba(59, 98, 255, 0.1);
+}
+
+/* Active state over editorial white navbar */
+.p3-nav--editorial .p3-nav__link--active,
+.p3-nav--editorial .p3-nav__link--active:hover,
+.p3-nav--editorial .p3-nav__link--active:focus-visible {
+  color: #ffffff;
+}
+
+.p3-nav--editorial .p3-nav__link--active .p3-nav__link-bg {
+  opacity: 1;
+  transform: scaleX(1);
+  background-color: var(--ryo-blue, #3b62ff);
+}
+
+.p3-nav--editorial .p3-nav__link--active .p3-nav__link-bg::after {
+  opacity: 1;
+}
+
+/* Hover over scrolled Persona navy navbar */
+.p3-nav--scrolled .p3-nav__link {
+  color: rgba(244, 248, 255, 0.88);
+}
+
+.p3-nav--scrolled .p3-nav__link-bg {
+  background: rgba(0, 184, 255, 0.24);
+  transition: none;
+}
+
+.p3-nav--scrolled .p3-nav__link:hover,
+.p3-nav--scrolled .p3-nav__link:focus-visible {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.p3-nav--scrolled .p3-nav__link:hover .p3-nav__link-bg,
+.p3-nav--scrolled .p3-nav__link:focus-visible .p3-nav__link-bg {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.p3-nav--scrolled .p3-nav__link:hover .p3-nav__link-bg::after,
+.p3-nav--scrolled .p3-nav__link:focus-visible .p3-nav__link-bg::after {
+  opacity: 1;
+}
+
+/* Active state over scrolled Persona navy navbar */
+.p3-nav--scrolled .p3-nav__link--active,
+.p3-nav--scrolled .p3-nav__link--active:hover,
+.p3-nav--scrolled .p3-nav__link--active:focus-visible {
+  color: var(--p3-navy, #040d26);
+}
+
+.p3-nav--scrolled .p3-nav__link--active .p3-nav__link-bg {
+  opacity: 1;
+  transform: scaleX(1);
+  background: linear-gradient(95deg, var(--p3-cyan, #24e5ff) 0%, var(--p3-electric, #00b8ff) 100%);
+}
+
+.p3-nav--scrolled .p3-nav__link--active .p3-nav__link-bg::after {
+  opacity: 1;
+  width: 6px;
+}
+
+/* ==========================================================================
+   RIGHT CONTROLS: EN / ID TOGGLE + MOBILE HAMBURGER
+   ========================================================================== */
+.p3-nav__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.p3-nav__lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border: 1.5px solid var(--p3-cobalt, #0c33a8);
+  background-color: var(--surface-ice, #f3f7ff);
+  color: var(--ink-dark, #0a1024);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+}
+
+.p3-nav__lang-btn:hover,
+.p3-nav__lang-btn:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--p3-accent-pink, #ff1e6e);
+}
+
+.p3-nav--scrolled .p3-nav__lang-btn {
+  background-color: rgba(12, 51, 168, 0.48);
+  border-color: var(--p3-electric, #00b8ff);
+  color: rgba(244, 248, 255, 0.72);
+}
+
+.p3-nav__lang-seg {
+  padding: 2px 6px;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.p3-nav__lang-seg--active {
+  background-color: var(--ryo-blue, #3b62ff);
+  color: #ffffff;
+}
+
+.p3-nav--scrolled .p3-nav__lang-seg--active {
+  background-color: var(--p3-cyan, #24e5ff);
+  color: var(--p3-navy, #040d26);
+}
+
+.p3-nav__lang-sep {
+  opacity: 0.4;
+}
+
+/* Mobile Hamburger */
+.p3-nav__burger {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 36px;
+  padding: 0;
+  border: 1.5px solid var(--p3-cobalt, #0c33a8);
+  background-color: var(--p3-cobalt, #0c33a8);
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.p3-nav--scrolled .p3-nav__burger {
+  border-color: var(--p3-cyan, #24e5ff);
+  background-color: rgba(0, 184, 255, 0.16);
+}
+
+.p3-nav__burger-bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background-color: #ffffff;
+  transition: transform 0.22s ease, opacity 0.2s ease;
+}
+
+.p3-nav__burger--open .p3-nav__burger-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.p3-nav__burger--open .p3-nav__burger-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.p3-nav__burger--open .p3-nav__burger-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ==========================================================================
+   MOBILE PERSONA 3 RELOAD SLIDE-OUT COMMAND DRAWER
+   ========================================================================== */
+.p3-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background-color: rgba(4, 13, 38, 0.7);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.p3-drawer-backdrop--open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.p3-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 130;
+  width: min(86vw, 340px);
+  background: linear-gradient(
+    160deg,
+    var(--p3-cobalt, #0c33a8) 0%,
+    var(--p3-deep, #07194a) 50%,
+    var(--p3-navy, #040d26) 100%
+  );
+  color: var(--ink-light, #f4f8ff);
+  border-left: 3px solid var(--p3-cyan, #24e5ff);
+  box-shadow: -14px 0 40px rgba(4, 13, 38, 0.65);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 20px 26px;
+  overflow: hidden;
+  transform: translateX(104%);
+  visibility: hidden;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s;
+}
+
+.p3-drawer--open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* Luminous cyan aquatic light-shaft echoing Persona 3 Reload menu */
+.p3-drawer__bg-shaft {
+  position: absolute;
+  top: -10%;
+  right: -28%;
+  width: 220px;
+  height: 120%;
+  background: linear-gradient(180deg, rgba(36, 229, 255, 0.22), rgba(0, 184, 255, 0.02));
+  transform: rotate(14deg);
+  pointer-events: none;
+}
+
+.p3-drawer__header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(36, 229, 255, 0.3);
+}
+
+.p3-drawer__title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.p3-drawer__kicker {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--p3-cyan, #24e5ff);
+}
+
+.p3-drawer__brand {
+  font-family: var(--font-display, 'Bebas Neue', sans-serif);
+  font-size: 1.75rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.p3-drawer__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid rgba(36, 229, 255, 0.5);
+  background-color: rgba(4, 13, 38, 0.55);
+  color: #ffffff;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.p3-drawer__close:hover,
+.p3-drawer__close:focus-visible {
+  background-color: var(--p3-accent-pink, #ff1e6e);
+  border-color: #ffffff;
+}
+
+.p3-drawer__nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 18px 0;
+  overflow-y: auto;
+}
+
+.p3-drawer__link {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 16px;
+  text-decoration: none;
+  color: rgba(244, 248, 255, 0.88);
+  font-family: var(--font-heading, 'Barlow Condensed', sans-serif);
+  font-weight: 800;
+  font-size: 1.55rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-style: italic;
+  transform: translateX(18px) rotate(-2.5deg);
+  opacity: 0;
+  isolation: isolate;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease,
+    color 0.18s ease;
+}
+
+.p3-drawer--open .p3-drawer__link {
+  transform: translateX(0) rotate(-2.5deg);
+  opacity: 1;
+}
+
+.p3-drawer__link-slash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  background-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.p3-drawer__link:hover .p3-drawer__link-slash,
+.p3-drawer__link:focus-visible .p3-drawer__link-slash {
+  background-color: rgba(0, 184, 255, 0.22);
+}
+
+.p3-drawer__link--active {
+  color: #ffffff;
+  transform: translateX(6px) rotate(-2.5deg) !important;
+}
+
+.p3-drawer__link--active .p3-drawer__link-slash {
+  background: linear-gradient(
+    90deg,
+    var(--p3-accent-pink, #ff1e6e) 0%,
+    var(--p3-royal, #1d5cff) 85%,
+    var(--p3-cyan, #24e5ff) 100%
+  );
+}
+
+.p3-drawer__link-code {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-style: normal;
+  font-size: 0.72rem;
+  color: var(--p3-cyan, #24e5ff);
+  opacity: 0.9;
+}
+
+.p3-drawer__link--active .p3-drawer__link-code {
+  color: #ffffff;
+}
+
+.p3-drawer__footer {
+  position: relative;
+  z-index: 2;
+  padding-top: 14px;
+  border-top: 1px solid rgba(36, 229, 255, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.p3-drawer__lang-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border: 1.5px solid var(--p3-electric, #00b8ff);
+  background-color: rgba(4, 13, 38, 0.65);
+  color: #ffffff;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  cursor: pointer;
+}
+
+.p3-drawer__lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.p3-drawer__lang-pill .is-active {
+  color: var(--p3-navy, #040d26);
+  background-color: var(--p3-cyan, #24e5ff);
+  padding: 2px 7px;
+}
+
+.p3-drawer__hint {
+  margin: 0;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(244, 248, 255, 0.68);
+}
+
+.p3-drawer__hint span {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-right: 4px;
+  background-color: rgba(36, 229, 255, 0.16);
+  border: 1px solid rgba(36, 229, 255, 0.4);
+  color: var(--p3-cyan, #24e5ff);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINT (< 960px switches cleanly to mobile command drawer)
+   ========================================================================== */
+@media (max-width: 959px) {
+  .p3-nav__links {
+    display: none;
+  }
+
+  .p3-nav__burger {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 520px) {
+  .p3-nav {
+    height: 64px;
+  }
+
+  .p3-nav__brand-tag {
+    display: none;
+  }
+
+  .p3-nav__brand-name {
+    font-size: 1.2rem;
+  }
+
+  .p3-nav__lang-btn {
+    padding: 4px 9px;
+    font-size: 0.74rem;
+  }
+}

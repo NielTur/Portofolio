@@ -1,0 +1,830 @@
+.gh-projects {
+  position: relative;
+  padding: clamp(4.5rem, 8vw, 6.75rem) clamp(1rem, 4vw, 2.5rem);
+  background: var(--surface-ice);
+  color: var(--ink-dark);
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+/* Bold Diagonal Cobalt/Navy Top Slash */
+.gh-projects__top-slash {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 112px;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(
+    115deg,
+    var(--p3-navy) 0%,
+    var(--p3-cobalt) 55%,
+    var(--p3-royal) 100%
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 34%, 0 100%);
+  opacity: 0.08;
+}
+
+/* Persona 5 Halftone Dot Corner Accent */
+.gh-projects__halftone-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(380px, 55vw);
+  height: 260px;
+  pointer-events: none;
+  z-index: -1;
+  background-image: radial-gradient(
+    rgba(12, 51, 168, 0.2) 2px,
+    transparent 2.4px
+  );
+  background-size: 14px 14px;
+  mask-image: radial-gradient(
+    ellipse 85% 85% at 90% 10%,
+    #000 18%,
+    transparent 74%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 85% at 90% 10%,
+    #000 18%,
+    transparent 74%
+  );
+}
+
+.gh-projects__inner {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+.gh-projects__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.gh-projects__title-wrap {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.gh-projects__kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.gh-projects__index-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.9rem;
+  background: var(--p3-cobalt);
+  color: var(--surface-white);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transform: skewX(-12deg);
+  box-shadow: 3px 3px 0 var(--p3-cyan);
+}
+
+.gh-projects__index-tag > span {
+  transform: skewX(12deg);
+}
+
+.gh-projects__jp {
+  font-family: var(--font-jp);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--p3-cobalt);
+}
+
+.gh-projects__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.45rem);
+  line-height: 0.96;
+  letter-spacing: 0.03em;
+  color: var(--p3-navy);
+}
+
+.gh-projects__subtitle {
+  margin: 0.55rem 0 0;
+  max-width: 640px;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.gh-projects__status-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.gh-proj-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.gh-proj-pill--live {
+  background: var(--p3-navy);
+  color: #5ef8ff;
+  border: 1.5px solid var(--p3-cyan);
+  box-shadow: 0 0 18px rgba(36, 229, 255, 0.25);
+}
+
+.gh-proj-pill--loading {
+  background: rgba(29, 92, 255, 0.12);
+  color: var(--p3-cobalt);
+  border: 1.5px solid rgba(29, 92, 255, 0.35);
+}
+
+.gh-proj-pill--fallback {
+  background: var(--surface-white);
+  color: var(--p3-navy);
+  border: 1.5px solid var(--p3-royal);
+}
+
+.gh-proj-pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #2ef5b4;
+  box-shadow: 0 0 10px #2ef5b4;
+}
+
+.gh-proj-pill--loading .gh-proj-pill__dot {
+  background: var(--p3-royal);
+}
+
+.gh-proj-pill__diamond {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  background: var(--p3-accent-pink);
+  transform: rotate(45deg);
+}
+
+.gh-projects__profile-link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--p3-cobalt);
+  text-decoration: none;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.gh-projects__profile-link:hover {
+  color: var(--p3-royal);
+  border-bottom-color: var(--p3-royal);
+}
+
+/* Fallback Info Strip */
+.gh-projects__notice {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.68rem 1rem;
+  margin-bottom: 1.4rem;
+  background: var(--surface-white);
+  border: 1.5px solid rgba(12, 51, 168, 0.18);
+  border-left: 4px solid var(--p3-electric);
+  border-radius: 0 10px 10px 0;
+}
+
+.gh-projects__notice-badge {
+  flex-shrink: 0;
+  padding: 0.14rem 0.45rem;
+  background: var(--p3-navy);
+  color: var(--p3-cyan);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.gh-projects__notice-text {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.45;
+  color: var(--p3-deep);
+}
+
+/* ---------- Skewed Persona Language Filter Bar ---------- */
+.gh-lang-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.7rem;
+  margin-bottom: 2rem;
+  padding: 0.25rem 0.35rem;
+}
+
+.gh-lang-tab {
+  position: relative;
+  border: 2px solid var(--p3-navy);
+  background: var(--surface-white);
+  color: var(--p3-navy);
+  padding: 0.46rem 1.05rem;
+  cursor: pointer;
+  transform: skewX(-12deg);
+  box-shadow: 3px 3px 0 rgba(7, 25, 74, 0.2);
+  transition:
+    transform 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.gh-lang-tab:hover {
+  transform: skewX(-12deg) translate(-1px, -2px);
+  border-color: var(--p3-royal);
+  box-shadow: 4px 5px 0 rgba(29, 92, 255, 0.35);
+}
+
+.gh-lang-tab--active {
+  background: linear-gradient(115deg, var(--p3-navy) 0%, var(--p3-cobalt) 100%);
+  color: var(--surface-white);
+  border-color: var(--p3-navy);
+  box-shadow: 4px 4px 0 var(--p3-cyan);
+}
+
+.gh-lang-tab--active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--p3-cyan), var(--p3-accent-pink));
+}
+
+.gh-lang-tab__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transform: skewX(12deg);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.gh-lang-tab__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.gh-lang-tab__count {
+  padding: 0.05rem 0.38rem;
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  background: rgba(12, 51, 168, 0.1);
+  color: var(--p3-cobalt);
+}
+
+.gh-lang-tab--active .gh-lang-tab__count {
+  background: rgba(36, 229, 255, 0.22);
+  color: var(--p3-cyan);
+}
+
+/* ---------- Project Grids ---------- */
+.gh-projects__grids {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.gh-projects__featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 1.4rem;
+}
+
+.gh-projects__regular-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 1.25rem;
+}
+
+/* ---------- Mission Card (Standard A-RANK) ---------- */
+.gh-mission-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem 1.4rem 1.3rem;
+  background: var(--surface-white);
+  border: 2px solid rgba(7, 25, 74, 0.14);
+  border-left: 5px solid var(--p3-royal);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 rgba(12, 51, 168, 0.12);
+  color: var(--ink-dark);
+  min-width: 0;
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.gh-mission-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--p3-royal);
+  box-shadow: 8px 9px 0 rgba(29, 92, 255, 0.22);
+}
+
+/* ---------- Featured S-RANK Hero Card ---------- */
+.gh-mission-card--featured {
+  padding: 1.75rem 1.75rem 1.55rem;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(36, 229, 255, 0.24), transparent 44%),
+    linear-gradient(135deg, var(--p3-navy) 0%, var(--p3-deep) 46%, var(--p3-cobalt) 100%);
+  border: 2px solid rgba(36, 229, 255, 0.45);
+  border-left: 5px solid var(--p3-cyan);
+  border-radius: 16px;
+  color: var(--ink-light);
+  box-shadow:
+    0 20px 42px rgba(4, 13, 38, 0.24),
+    7px 7px 0 var(--p3-royal);
+  isolation: isolate;
+}
+
+.gh-mission-card--featured:hover {
+  border-color: var(--p3-cyan);
+  box-shadow:
+    0 24px 50px rgba(4, 13, 38, 0.3),
+    9px 9px 0 var(--p3-cyan);
+}
+
+/* Halftone Corner Texture inside Featured Card */
+.gh-mission-card__halftone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 190px;
+  height: 150px;
+  pointer-events: none;
+  z-index: -1;
+  background-image: radial-gradient(
+    rgba(36, 229, 255, 0.24) 1.8px,
+    transparent 2.2px
+  );
+  background-size: 11px 11px;
+  mask-image: linear-gradient(315deg, #000 20%, transparent 72%);
+  -webkit-mask-image: linear-gradient(315deg, #000 20%, transparent 72%);
+}
+
+/* Diagonal Cut Corner Accent on Featured Card */
+.gh-mission-card__corner-slash {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 74px;
+  height: 74px;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(
+    225deg,
+    var(--p3-cyan) 0%,
+    var(--p3-royal) 55%,
+    transparent 56%
+  );
+  opacity: 0.72;
+}
+
+/* Card Top Row */
+.gh-mission-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.gh-mission-rank {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transform: skewX(-12deg);
+}
+
+.gh-mission-rank > span {
+  transform: skewX(12deg);
+}
+
+.gh-mission-rank--s {
+  background: linear-gradient(90deg, var(--p3-cyan) 0%, #6cf6ff 100%);
+  color: var(--p3-navy);
+  box-shadow: 3px 3px 0 var(--p3-accent-pink);
+}
+
+.gh-mission-rank--a {
+  background: rgba(12, 51, 168, 0.1);
+  color: var(--p3-cobalt);
+  border: 1px solid rgba(12, 51, 168, 0.24);
+}
+
+.gh-mission-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.18rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(12, 51, 168, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--p3-navy);
+}
+
+.gh-mission-card--featured .gh-mission-lang {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(36, 229, 255, 0.35);
+  color: var(--surface-white);
+}
+
+.gh-mission-lang__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Repo Name */
+.gh-mission-card__name {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.gh-mission-card--featured .gh-mission-card__name {
+  font-size: clamp(1.45rem, 2.5vw, 1.8rem);
+}
+
+.gh-mission-card__title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+
+.gh-mission-card__title-link:hover {
+  color: var(--p3-royal);
+}
+
+.gh-mission-card--featured .gh-mission-card__title-link:hover {
+  color: var(--p3-cyan);
+}
+
+/* Description */
+.gh-mission-card__desc {
+  margin: 0 0 1rem;
+  font-family: var(--font-body);
+  font-size: 0.91rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  flex: 1;
+}
+
+.gh-mission-card--featured .gh-mission-card__desc {
+  color: rgba(244, 248, 255, 0.88);
+  font-size: 0.95rem;
+}
+
+/* Topic Tags */
+.gh-mission-topics {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1.1rem;
+  padding: 0;
+}
+
+.gh-mission-topic {
+  padding: 0.16rem 0.52rem;
+  border-radius: 5px;
+  background: var(--surface-ice);
+  border: 1px solid rgba(12, 51, 168, 0.18);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--p3-cobalt);
+}
+
+.gh-mission-card--featured .gh-mission-topic {
+  background: rgba(36, 229, 255, 0.14);
+  border-color: rgba(36, 229, 255, 0.34);
+  color: #a4f8ff;
+}
+
+/* Meta Row */
+.gh-mission-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  padding: 0.72rem 0;
+  border-top: 1px solid rgba(7, 25, 74, 0.1);
+  border-bottom: 1px solid rgba(7, 25, 74, 0.1);
+  margin-bottom: 1rem;
+}
+
+.gh-mission-card--featured .gh-mission-meta {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.gh-mission-counters {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.gh-mission-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--p3-navy);
+}
+
+.gh-mission-card--featured .gh-mission-counter {
+  color: var(--p3-cyan);
+}
+
+.gh-mission-counter__icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.gh-mission-updated {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.gh-mission-card--featured .gh-mission-updated {
+  color: rgba(244, 248, 255, 0.76);
+}
+
+/* Action Buttons */
+.gh-mission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.gh-mission-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.48rem 1rem;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transform: skewX(-10deg);
+  transition:
+    transform 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.gh-mission-btn > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transform: skewX(10deg);
+}
+
+.gh-mission-btn__icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.gh-mission-btn--repo {
+  background: var(--p3-navy);
+  color: var(--surface-white);
+  border-color: var(--p3-navy);
+  box-shadow: 3px 3px 0 var(--p3-royal);
+}
+
+.gh-mission-btn--repo:hover {
+  background: var(--p3-royal);
+  border-color: var(--p3-royal);
+  transform: skewX(-10deg) translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--p3-navy);
+}
+
+.gh-mission-card--featured .gh-mission-btn--repo {
+  background: var(--p3-cyan);
+  color: var(--p3-navy);
+  border-color: var(--p3-cyan);
+  box-shadow: 3px 3px 0 rgba(4, 13, 38, 0.65);
+}
+
+.gh-mission-card--featured .gh-mission-btn--repo:hover {
+  background: var(--surface-white);
+  border-color: var(--surface-white);
+  color: var(--p3-navy);
+}
+
+.gh-mission-btn--demo {
+  background: var(--surface-white);
+  color: var(--p3-cobalt);
+  border-color: var(--p3-cobalt);
+  box-shadow: 3px 3px 0 rgba(12, 51, 168, 0.22);
+}
+
+.gh-mission-btn--demo:hover {
+  background: var(--p3-accent-pink);
+  border-color: var(--p3-accent-pink);
+  color: var(--surface-white);
+  box-shadow: 4px 4px 0 var(--p3-navy);
+}
+
+.gh-mission-card--featured .gh-mission-btn--demo {
+  background: transparent;
+  color: var(--surface-white);
+  border-color: rgba(255, 255, 255, 0.68);
+  box-shadow: 3px 3px 0 var(--p3-accent-pink);
+}
+
+.gh-mission-card--featured .gh-mission-btn--demo:hover {
+  background: var(--p3-accent-pink);
+  border-color: var(--p3-accent-pink);
+  color: var(--surface-white);
+}
+
+/* ---------- Loading Skeletons ---------- */
+.gh-projects__skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 1.25rem;
+}
+
+.gh-proj-skeleton {
+  padding: 1.5rem;
+  border-radius: 14px;
+  background: var(--surface-white);
+  border: 2px solid rgba(7, 25, 74, 0.08);
+}
+
+.gh-proj-skeleton--featured {
+  background: rgba(7, 25, 74, 0.08);
+}
+
+.gh-proj-skeleton__pill,
+.gh-proj-skeleton__title,
+.gh-proj-skeleton__text {
+  border-radius: 6px;
+  background: linear-gradient(90deg, #dbe7ff 25%, #eff5ff 50%, #dbe7ff 75%);
+  background-size: 200% 100%;
+  animation: ghProjShimmer 1.3s ease-in-out infinite;
+}
+
+.gh-proj-skeleton__pill {
+  width: 120px;
+  height: 22px;
+  margin-bottom: 1rem;
+}
+
+.gh-proj-skeleton__title {
+  width: 68%;
+  height: 26px;
+  margin-bottom: 0.8rem;
+}
+
+.gh-proj-skeleton__text {
+  width: 100%;
+  height: 14px;
+  margin-bottom: 0.5rem;
+}
+
+.gh-proj-skeleton__text--short {
+  width: 74%;
+}
+
+@keyframes ghProjShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Empty State */
+.gh-projects__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 3rem 1.25rem;
+  text-align: center;
+  background: var(--surface-white);
+  border: 2px dashed rgba(12, 51, 168, 0.25);
+  border-radius: 16px;
+}
+
+.gh-projects__empty-text {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.gh-projects__reset-filter {
+  padding: 0.5rem 1.15rem;
+  border: 2px solid var(--p3-navy);
+  background: var(--p3-royal);
+  color: var(--surface-white);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.gh-projects__reset-filter:hover {
+  background: var(--p3-navy);
+  color: var(--p3-cyan);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .gh-projects__status-col {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .gh-projects {
+    padding: 3.5rem 0.9rem;
+  }
+
+  .gh-lang-bar {
+    gap: 0.5rem;
+    padding: 0.15rem 0.15rem;
+  }
+
+  .gh-lang-tab {
+    padding: 0.38rem 0.8rem;
+  }
+
+  .gh-lang-tab__inner {
+    font-size: 0.82rem;
+  }
+
+  .gh-mission-card,
+  .gh-mission-card--featured {
+    padding: 1.2rem 1.1rem 1.15rem;
+  }
+
+  .gh-mission-btn {
+    padding: 0.44rem 0.85rem;
+    font-size: 0.82rem;
+  }
+}
