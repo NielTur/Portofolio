@@ -1,0 +1,828 @@
+{
+  "siteTitle": "Dhaniel Faturahman | Personal & Developer Portfolio",
+  "siteDescription": "Personal and developer portfolio of Dhaniel Faturahman (Niel) — Information Systems student at UBSI and aspiring backend developer building web applications with Laravel, PHP, and MySQL.",
+  "email": "dhanielfaturahman87@gmail.com",
+  "githubUsername": "NielTur",
+  "cvUrl": "cv/Dhaniel-Faturahman-CV-EN-ATS.pdf",
+  "cvFilename": "Dhaniel-Faturahman-CV-EN-ATS.pdf",
+  "cvUrlId": "cv/Dhaniel-Faturahman-CV-ID-ATS.pdf",
+  "cvFilenameId": "Dhaniel-Faturahman-CV-ID-ATS.pdf",
+  "excludedRepos": [
+    "tokoweb",
+    "EA"
+  ],
+  "hero": {
+    "topLabel": "Dhaniel Faturahman",
+    "creatorBadgePrefix": {
+      "en": "Portfolio of",
+      "id": "Portofolio"
+    },
+    "creatorHandle": "Niel",
+    "eyebrowTagline": {
+      "en": "Personal & Developer Portfolio",
+      "id": "Portofolio Pribadi & Developer"
+    },
+    "japaneseTagline": "ソフトウェア開発者",
+    "secondaryTagline": {
+      "en": "Information Systems Student | Aspiring Backend Developer",
+      "id": "Mahasiswa Sistem Informasi | Calon Backend Developer"
+    },
+    "giantBackdropWord": "NIEL",
+    "portraitImage": "images/hero-portrait.png",
+    "portraitAlt": {
+      "en": "Stylized blue-toned editorial portrait illustration representing Dhaniel Faturahman (Niel)",
+      "id": "Ilustrasi potret editorial bernuansa biru untuk Dhaniel Faturahman (Niel)"
+    },
+    "cardName": "Dhaniel Faturahman",
+    "cardDescription": {
+      "en": "Information Systems student at UBSI focused on backend development, building practical web applications with PHP, Laravel, and MySQL.",
+      "id": "Mahasiswa Sistem Informasi UBSI yang berfokus pada pengembangan backend dan membangun aplikasi web praktis dengan PHP, Laravel, dan MySQL."
+    },
+    "ctaPrimary": {
+      "en": "View Projects",
+      "id": "Lihat Proyek"
+    },
+    "ctaCv": {
+      "en": "Download CV",
+      "id": "Unduh CV"
+    },
+    "ctaCvUnavailable": {
+      "en": "CV on Request",
+      "id": "CV via Permintaan"
+    },
+    "ctaSecondary": {
+      "en": "Contact Me",
+      "id": "Hubungi Saya"
+    }
+  },
+  "bio": {
+    "preferredName": "Niel",
+    "fullName": "Dhaniel Faturahman",
+    "role": {
+      "en": "Information Systems Student",
+      "id": "Mahasiswa Sistem Informasi"
+    },
+    "location": "Bekasi, Indonesia",
+    "availability": {
+      "en": "Open to Work & Internship",
+      "id": "Terbuka untuk Kerja & Magang"
+    },
+    "headline": {
+      "en": "Focused on reliable backend systems and practical software development.",
+      "id": "Berfokus pada sistem backend yang andal dan pengembangan perangkat lunak praktis."
+    },
+    "motto": "Always learning, building, and improving.",
+    "personalTitle": {
+      "en": "Background",
+      "id": "Latar Belakang"
+    },
+    "personalParagraphs": [],
+    "professionalTitle": {
+      "en": "About Me",
+      "id": "Tentang Saya"
+    },
+    "professionalParagraphs": [
+      {
+        "en": "I am an undergraduate Information Systems student at Universitas Bina Sarana Informatika (UBSI, 2024 – Present), with a vocational background in Computer and Network Engineering (TKJ) from SMKN 1 Tarumajaya (2021 – 2024).",
+        "id": "Saya mahasiswa S1 Sistem Informasi di Universitas Bina Sarana Informatika (UBSI, 2024 – Sekarang), dengan latar belakang vokasi Teknik Komputer dan Jaringan (TKJ) dari SMKN 1 Tarumajaya (2021 – 2024)."
+      },
+      {
+        "en": "Focused on backend development and software development internships, I build practical applications using PHP, Laravel, and MySQL — including INAPIN (a multi-role villa reservation web platform as primary developer) and KlikBeres (a home-services marketplace built from scratch using Laravel and Flutter as sole application developer).",
+        "id": "Berfokus pada pengembangan backend dan peluang magang software development, saya membangun aplikasi praktis menggunakan PHP, Laravel, dan MySQL — termasuk INAPIN (platform web reservasi vila multi-peran sebagai pengembang utama) dan KlikBeres (marketplace jasa rumahan yang dibangun dari nol dengan Laravel dan Flutter sebagai pengembang tunggal aplikasi)."
+      }
+    ],
+    "highlights": [],
+    "coreFocus": [],
+    "education": [
+      {
+        "institution": "Universitas Bina Sarana Informatika (UBSI)",
+        "degree": {
+          "en": "Undergraduate Student",
+          "id": "Mahasiswa S1"
+        },
+        "major": {
+          "en": "Information Systems",
+          "id": "Sistem Informasi"
+        },
+        "period": {
+          "en": "2024 – Present (Expected 2028)",
+          "id": "2024 – Sekarang (Target 2028)"
+        },
+        "summary": {
+          "en": "Systems analysis, relational database design, and software engineering fundamentals.",
+          "id": "Analisis sistem, perancangan basis data relasional, dan dasar rekayasa perangkat lunak."
+        }
+      },
+      {
+        "institution": "SMKN 1 Tarumajaya",
+        "degree": {
+          "en": "Vocational High School (SMK)",
+          "id": "SMK"
+        },
+        "major": {
+          "en": "Computer and Network Engineering (TKJ)",
+          "id": "Teknik Komputer dan Jaringan (TKJ)"
+        },
+        "period": {
+          "en": "2021 – 2024",
+          "id": "2021 – 2024"
+        },
+        "summary": {
+          "en": "Foundations in computer hardware, operating systems, networking, and troubleshooting.",
+          "id": "Fondasi perangkat keras komputer, sistem operasi, jaringan, dan pemecahan masalah teknis."
+        }
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "php",
+      "name": "PHP",
+      "category": "languages",
+      "proficiency": "practical",
+      "summary": {
+        "en": "Server-side logic, OOP controllers, validation, and transactional workflows.",
+        "id": "Logika sisi server, controller OOP, validasi, dan alur transaksional."
+      },
+      "iconKey": "php",
+      "projects": [
+        {
+          "label": "INAPIN",
+          "to": "/projects/inapin"
+        },
+        {
+          "label": "KlikBeres",
+          "to": "/projects/klikberes"
+        }
+      ]
+    },
+    {
+      "id": "laravel",
+      "name": "Laravel",
+      "category": "frameworks",
+      "proficiency": "practical",
+      "summary": {
+        "en": "Multi-guard auth, Eloquent ORM, REST APIs, migrations, and schedulers.",
+        "id": "Autentikasi multi-guard, Eloquent ORM, REST API, migrasi, dan scheduler."
+      },
+      "iconKey": "laravel",
+      "projects": [
+        {
+          "label": "INAPIN",
+          "to": "/projects/inapin"
+        },
+        {
+          "label": "KlikBeres",
+          "to": "/projects/klikberes"
+        }
+      ]
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "category": "database",
+      "proficiency": "practical",
+      "summary": {
+        "en": "Relational schemas, foreign keys, availability queries, and migrations.",
+        "id": "Skema relasional, foreign key, kueri ketersediaan, dan migrasi data."
+      },
+      "iconKey": "mysql",
+      "projects": [
+        {
+          "label": "INAPIN",
+          "to": "/projects/inapin"
+        },
+        {
+          "label": "KlikBeres",
+          "to": "/projects/klikberes"
+        }
+      ]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "languages",
+      "proficiency": "practical",
+      "summary": {
+        "en": "Client-side interactivity, async requests, and UI integrations like Leaflet.",
+        "id": "Interaktivitas klien, permintaan asinkron, dan integrasi UI seperti Leaflet."
+      },
+      "iconKey": "javascript",
+      "projects": [
+        {
+          "label": "INAPIN",
+          "to": "/projects/inapin"
+        },
+        {
+          "label": "Portfolio",
+          "to": "https://niel-porto.vercel.app",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "tools",
+      "proficiency": "practical",
+      "summary": {
+        "en": "Version control, branching, commit history, and GitHub collaboration.",
+        "id": "Kontrol versi, manajemen branch, riwayat commit, dan kolaborasi GitHub."
+      },
+      "iconKey": "git",
+      "projects": [
+        {
+          "label": "INAPIN",
+          "to": "/projects/inapin"
+        },
+        {
+          "label": "KlikBeres",
+          "to": "/projects/klikberes"
+        }
+      ]
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "category": "languages",
+      "proficiency": "practical",
+      "summary": {
+        "en": "Semantic markup, accessible forms, and structured Laravel Blade templates.",
+        "id": "Markup semantik, formulir aksesibel, dan template Laravel Blade terstruktur."
+      },
+      "iconKey": "html",
+      "projects": [
+        {
+          "label": "INAPIN",
+          "to": "/projects/inapin"
+        },
+        {
+          "label": "Portfolio",
+          "to": "https://niel-porto.vercel.app",
+          "external": true
+        }
+      ]
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "category": "frameworks",
+      "proficiency": "working",
+      "summary": {
+        "en": "Cross-platform mobile UI screens and reusable widgets in multi-app builds.",
+        "id": "Layar antarmuka mobile lintas platform dan widget reusable di proyek multi-app."
+      },
+      "iconKey": "flutter",
+      "projects": [
+        {
+          "label": "KlikBeres",
+          "to": "/projects/klikberes"
+        }
+      ]
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "category": "languages",
+      "proficiency": "working",
+      "summary": {
+        "en": "Strongly typed logic, async flows, and modular data models for Flutter.",
+        "id": "Logika bertipe kuat, alur asinkron, dan model data modular untuk Flutter."
+      },
+      "iconKey": "dart",
+      "projects": [
+        {
+          "label": "KlikBeres",
+          "to": "/projects/klikberes"
+        }
+      ]
+    },
+    {
+      "id": "vscode",
+      "name": "Visual Studio Code",
+      "category": "tools",
+      "proficiency": "practical",
+      "summary": {
+        "en": "Daily editor for PHP/Laravel, TypeScript, Blade, SQL, and Git workflows.",
+        "id": "Editor harian untuk PHP/Laravel, TypeScript, Blade, SQL, dan alur Git."
+      },
+      "iconKey": "vscode",
+      "projects": [
+        {
+          "label": "INAPIN",
+          "to": "/projects/inapin"
+        },
+        {
+          "label": "KlikBeres",
+          "to": "/projects/klikberes"
+        }
+      ]
+    },
+    {
+      "id": "google-antigravity",
+      "name": "Google Antigravity",
+      "category": "tools",
+      "proficiency": "working",
+      "summary": {
+        "en": "Agentic development environment for planning, exploration, and iteration.",
+        "id": "Lingkungan pengembangan agentic untuk perencanaan, eksplorasi, dan iterasi."
+      },
+      "iconKey": "antigravity",
+      "projects": [
+        {
+          "label": "Portfolio",
+          "to": "https://niel-porto.vercel.app",
+          "external": true
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "ukm-jurnalistik-ubsi",
+      "type": "organization",
+      "role": {
+        "en": "Article Writer & Pre-Publication Reviewer",
+        "id": "Penulis Artikel & Peninjau Pra-Publikasi"
+      },
+      "organization": "UKM Jurnalistik UBSI — Redaksi Division",
+      "period": {
+        "en": "2025 – 2026",
+        "id": "2025 – 2026"
+      },
+      "summary": {
+        "en": "",
+        "id": ""
+      },
+      "responsibilities": [
+        {
+          "en": "Drafted articles covering campus activities and student-focused topics.",
+          "id": "Menulis artikel mengenai kegiatan kampus dan topik relevan bagi mahasiswa."
+        },
+        {
+          "en": "Reviewed and proofread peer drafts for clarity, accuracy, and consistency before publication.",
+          "id": "Meninjau draf artikel rekan tim dari segi kejelasan, ketepatan, dan konsistensi sebelum terbit."
+        },
+        {
+          "en": "Coordinated with the Redaksi team to meet scheduled publication deadlines.",
+          "id": "Berkoordinasi dengan tim Redaksi untuk memenuhi tenggat publikasi."
+        }
+      ]
+    },
+    {
+      "id": "pt-bimaruna-jaya",
+      "type": "internship",
+      "role": {
+        "en": "Administration & Documentation Intern",
+        "id": "Magang Administrasi & Dokumentasi"
+      },
+      "organization": "PT Bimaruna Jaya",
+      "period": {
+        "en": "December 2022 – March 2023",
+        "id": "Desember 2022 – Maret 2023"
+      },
+      "summary": {
+        "en": "",
+        "id": ""
+      },
+      "responsibilities": [
+        {
+          "en": "Handled container entry and exit documentation for daily operational records.",
+          "id": "Menangani dokumen keluar-masuk kontainer untuk pencatatan operasional harian."
+        },
+        {
+          "en": "Managed incoming and outgoing correspondence documents and filing.",
+          "id": "Mengelola dokumen surat-menyurat masuk dan keluar beserta pengarsipannya."
+        },
+        {
+          "en": "Distributed documents between internal divisions (non-software vocational internship).",
+          "id": "Mendistribusikan dokumen antar divisi internal (magang SMK non-perangkat lunak)."
+        }
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "id": "phpid-ubsi-database",
+      "title": {
+        "id": "Uji Kompetensi Berbasis Industri — Sistem Basis Data (LULUS)",
+        "en": "Industry-Based Competency Exam — Database Systems (PASSED)"
+      },
+      "issuer": "PHP Indonesia (PHPID) × Universitas BSI",
+      "issueDate": "2025-07",
+      "credentialId": "PHPID-UBSI-DB-2025",
+      "documentUrl": "certificates/phpid-ubsi-sistem-basis-data-2025.pdf",
+      "category": "backend",
+      "skills": [
+        "Database Systems",
+        "MySQL",
+        "PHP",
+        "Relational Modeling"
+      ],
+      "description": {
+        "id": "Lulus Uji Kompetensi Berbasis Industri bidang Sistem Basis Data oleh PHP Indonesia × Universitas BSI (Ujian 15 Jul 2025, terbit 21 Jul 2025).",
+        "en": "Passed the industry-based Database Systems competency exam organized by PHP Indonesia × Universitas BSI (Exam 15 Jul 2025, issued 21 Jul 2025)."
+      }
+    },
+    {
+      "id": "hki-titip-krl",
+      "title": {
+        "id": "Surat Pencatatan Ciptaan (HKI) — Program Komputer \"TITIP-KRL\"",
+        "en": "Intellectual Property Copyright (HKI) — \"TITIP-KRL\" Computer Program"
+      },
+      "issuer": "Kementerian Hukum RI (DJKI) · UBSI",
+      "issueDate": "2026-08",
+      "credentialId": "001401188",
+      "credentialUrl": "",
+      "category": "hki",
+      "skills": [
+        "HKI / Copyright",
+        "Computer Program",
+        "Software Engineering"
+      ],
+      "description": {
+        "id": "Pencatatan resmi Hak Cipta Indonesia (Permohonan EC002026136555, Pencatatan 001401188, tercatat 7 Agu 2026; pemegang UBSI, salah satu pencipta Dhaniel Faturahman). Dokumen PDF mentah disimpan privat untuk melindungi data alamat para pencipta.",
+        "en": "Official Indonesian Copyright registration (Application EC002026136555, Registration 001401188, registered 7 Aug 2026; holder UBSI, co-creator Dhaniel Faturahman). The raw PDF document is kept private to protect co-creators’ residential address data."
+      }
+    },
+    {
+      "id": "ubsi-bssn-bootcamp",
+      "title": {
+        "id": "Bootcamp IT — Pembicara BSSN",
+        "en": "IT Bootcamp — Featuring BSSN Speaker"
+      },
+      "issuer": "Universitas Bina Sarana Informatika × BSSN",
+      "issueDate": "2026-07",
+      "credentialId": "UBSI-BOOTCAMP-IT-2026",
+      "documentUrl": "certificates/ubsi-bssn-bootcamp-it-2026.pdf",
+      "category": "security",
+      "skills": [
+        "Cybersecurity",
+        "IT Bootcamp",
+        "Information Systems"
+      ],
+      "description": {
+        "id": "Bootcamp IT intensif Prodi Sistem Informasi (2–3 Jul 2026, Asyana Hotel Sentul) bersama pembicara Fauzan Azhimaa Sya'ban, S.Kom dari BSSN.",
+        "en": "Intensive Information Systems IT Bootcamp (2–3 Jul 2026, Asyana Hotel Sentul) featuring speaker Fauzan Azhimaa Sya'ban, S.Kom from BSSN."
+      }
+    },
+    {
+      "id": "ibm-credly-ai-agent",
+      "title": {
+        "id": "Build an AI Agent (Credly Digital Badge)",
+        "en": "Build an AI Agent (Credly Digital Badge)"
+      },
+      "issuer": "IBM SkillsBuild · Credly",
+      "issueDate": "2026-12",
+      "credentialId": "CREDLY-pNFj5lPJ",
+      "credentialUrl": "https://www.credly.com/go/pNFj5lPJ",
+      "documentUrl": "certificates/ibm-build-ai-agent-credly-2026.pdf",
+      "category": "ai",
+      "skills": [
+        "AI Agents",
+        "IBM SkillsBuild",
+        "LLM"
+      ],
+      "description": {
+        "id": "Lencana digital resmi IBM SkillsBuild terverifikasi di Credly (12 Des 2026) atas pencapaian merancang dan membangun AI agent secara terstruktur.",
+        "en": "Official IBM SkillsBuild digital badge verified on Credly (12 Dec 2026) for designing and building AI agents."
+      }
+    },
+    {
+      "id": "asean-ai-ready",
+      "title": {
+        "id": "AI Ready ASEAN — 15 Modul Pembelajaran AI (12 Jam)",
+        "en": "AI Ready ASEAN — 15 AI Learning Modules (12 Hours)"
+      },
+      "issuer": "ASEAN Foundation · Google.org",
+      "issueDate": "2026-07",
+      "credentialId": "AICLASS-ASEAN-2026",
+      "documentUrl": "certificates/asean-ai-ready-2026.pdf",
+      "category": "ai",
+      "skills": [
+        "Generative AI",
+        "AI Prompts",
+        "AI Ethics & Safety",
+        "AI Tools"
+      ],
+      "description": {
+        "id": "Menyelesaikan seluruh 15 bab (12 jam pembelajaran) di AIClassASEAN.org yang didukung oleh Google.org (30 Jul 2026), mencakup Generative AI, Prompt Engineering, Privasi Data & Keamanan AI, serta pembuatan perkakas berbasis AI sederhana.",
+        "en": "Completed all 15 chapters (12 learning hours) on AIClassASEAN.org supported by Google.org (30 Jul 2026), covering Generative AI, Prompt Engineering, Data Privacy & AI Safety, and building simple AI-based tools."
+      }
+    },
+    {
+      "id": "ibm-intelligent-ai-agent",
+      "title": {
+        "id": "Intelligent by Design: Build an AI Agent",
+        "en": "Intelligent by Design: Build an AI Agent"
+      },
+      "issuer": "IBM SkillsBuild",
+      "issueDate": "2026-12",
+      "credentialId": "ALM-COURSE_3946359",
+      "documentUrl": "certificates/ibm-intelligent-by-design-ai-agent-2026.pdf",
+      "category": "ai",
+      "skills": [
+        "AI Agent Design",
+        "Agentic Architecture",
+        "3h 30m"
+      ],
+      "description": {
+        "id": "Sertifikat penyelesaian IBM SkillsBuild (12 Des 2026, durasi 3 jam 30 menit) yang membahas prinsip terstruktur untuk merancang dan membangun AI agent.",
+        "en": "IBM SkillsBuild completion certificate (12 Dec 2026, 3 hrs 30 mins) covering structured principles for designing and building AI agents."
+      }
+    },
+    {
+      "id": "ibm-intro-llm",
+      "title": {
+        "id": "Introduction to Large Language Models",
+        "en": "Introduction to Large Language Models"
+      },
+      "issuer": "IBM SkillsBuild",
+      "issueDate": "2026-12",
+      "credentialId": "ALM-COURSE_4058915",
+      "documentUrl": "certificates/ibm-intro-llm-2026.pdf",
+      "category": "ai",
+      "skills": [
+        "Large Language Models",
+        "NLP",
+        "Generative AI"
+      ],
+      "description": {
+        "id": "Sertifikat penyelesaian IBM SkillsBuild (11 Des 2026, durasi 1 jam 30 menit) yang membahas konsep fundamental dan penerapan Large Language Models.",
+        "en": "IBM SkillsBuild completion certificate (11 Dec 2026, 1 hr 30 mins) covering foundational concepts and applications of Large Language Models."
+      }
+    },
+    {
+      "id": "ibm-ai-agent-bob",
+      "title": {
+        "id": "Build an AI Agent Using IBM Bob",
+        "en": "Build an AI Agent Using IBM Bob"
+      },
+      "issuer": "IBM SkillsBuild",
+      "issueDate": "2026-12",
+      "credentialId": "ALM-COURSE_4089710",
+      "documentUrl": "certificates/ibm-build-ai-agent-bob-2026.pdf",
+      "category": "ai",
+      "skills": [
+        "IBM Bob",
+        "AI Agents",
+        "AI Dev Workflow"
+      ],
+      "description": {
+        "id": "Kursus praktik IBM SkillsBuild (12 Des 2026, durasi 25 menit) membangun AI agent yang berfungsi menggunakan IBM Bob.",
+        "en": "Hands-on IBM SkillsBuild course (12 Dec 2026, 25 mins) building a working AI agent with IBM Bob."
+      }
+    },
+    {
+      "id": "ibm-lab-troubleshoot-bob",
+      "title": {
+        "id": "Lab: Troubleshoot Your Code Using IBM Bob",
+        "en": "Lab: Troubleshoot Your Code Using IBM Bob"
+      },
+      "issuer": "IBM SkillsBuild",
+      "issueDate": "2026-12",
+      "credentialId": "ALM-COURSE_4071307",
+      "documentUrl": "certificates/ibm-lab-troubleshoot-bob-2026.pdf",
+      "category": "ai",
+      "skills": [
+        "AI Debugging",
+        "Code Troubleshooting",
+        "IBM Bob"
+      ],
+      "description": {
+        "id": "Laboratorium praktik IBM SkillsBuild (11 Des 2026, durasi 30 menit) yang berfokus pada analisis masalah dan debugging kode berbantuan AI menggunakan IBM Bob.",
+        "en": "Hands-on IBM SkillsBuild lab (11 Dec 2026, 30 mins) focused on AI-assisted code troubleshooting and debugging using IBM Bob."
+      }
+    },
+    {
+      "id": "ubsi-brin-research",
+      "title": {
+        "id": "Kunjungan Peneliti Muda — BRIN Kawasan Sains & Teknologi Samaun Samadikun",
+        "en": "Young Researcher Visit — BRIN Samaun Samadikun Science & Tech Park"
+      },
+      "issuer": "Universitas Bina Sarana Informatika (FTI)",
+      "issueDate": "2025-12",
+      "credentialId": "UBSI-BRIN-2025",
+      "documentUrl": "certificates/ubsi-brin-peneliti-muda-2025.pdf",
+      "category": "seminar",
+      "skills": [
+        "Applied Research",
+        "BRIN",
+        "Science & Technology"
+      ],
+      "description": {
+        "id": "Kunjungan akademik Peneliti Muda ke BRIN Kawasan Sains & Teknologi Samaun Samadikun pada 14 Des 2025 yang diselenggarakan oleh Fakultas Teknik & Informatika UBSI.",
+        "en": "Young Researcher academic visit to BRIN Kawasan Sains & Teknologi Samaun Samadikun on 14 Dec 2025 organized by Faculty of Engineering & Informatics, UBSI."
+      }
+    },
+    {
+      "id": "tempo-journalist",
+      "title": {
+        "id": "News Coverage and Journalist Class",
+        "en": "News Coverage and Journalist Class"
+      },
+      "issuer": "KLIK TEMPO · Tempo",
+      "issueDate": "2025-10",
+      "credentialId": "TEMPO-KLIK-2025",
+      "documentUrl": "certificates/tempo-news-coverage-journalist-2025.png",
+      "category": "seminar",
+      "skills": [
+        "Communication",
+        "Media Literacy",
+        "Editorial Writing"
+      ],
+      "description": {
+        "id": "Sertifikat penyelesaian dari KLIK TEMPO (20 Okt 2025) untuk kelas News Coverage and Journalist Class guna memperkuat keterampilan penulisan terstruktur dan komunikasi.",
+        "en": "Certificate of Completion from KLIK TEMPO (20 Oct 2025) for News Coverage and Journalist Class, strengthening structured writing and communication skills."
+      }
+    },
+    {
+      "id": "ubsi-digital-transformation",
+      "title": {
+        "id": "Seminar \"Akselerasi Transformasi Digital Mewujudkan Indonesia Baru Yang Maju & Mandiri\"",
+        "en": "Seminar: Accelerating Digital Transformation for an Advanced Indonesia"
+      },
+      "issuer": "Universitas Bina Sarana Informatika (FTI)",
+      "issueDate": "2024-12",
+      "credentialId": "UBSI-DIGITAL-2024",
+      "documentUrl": "certificates/ubsi-transformasi-digital-2024.pdf",
+      "category": "seminar",
+      "skills": [
+        "Digital Transformation",
+        "IT Ecosystem",
+        "Seminar"
+      ],
+      "description": {
+        "id": "Seminar teknologi pada 11 Des 2024 di Aula UBSI Kampus Kaliabang bersama pembicara Tejo Nugroho mengenai akselerasi transformasi digital nasional.",
+        "en": "Tech seminar held on 11 Dec 2024 at Aula UBSI Kampus Kaliabang with speaker Tejo Nugroho on accelerating national digital transformation."
+      }
+    },
+    {
+      "id": "ubsi-capital-market",
+      "title": {
+        "id": "Webinar Edukasi & Inklusi Pasar Modal",
+        "en": "Capital Market Education & Inclusion Webinar"
+      },
+      "issuer": "Universitas Bina Sarana Informatika (FTI)",
+      "issueDate": "2024-10",
+      "credentialId": "UBSI-PASARMODAL-2024",
+      "documentUrl": "certificates/ubsi-edukasi-pasar-modal-2024.pdf",
+      "category": "seminar",
+      "skills": [
+        "Financial Literacy",
+        "Capital Market",
+        "Webinar"
+      ],
+      "description": {
+        "id": "Webinar edukasi pasar modal dan inklusi keuangan yang diselenggarakan oleh Fakultas Teknik & Informatika UBSI pada 25 Okt 2024.",
+        "en": "Capital market education and financial inclusion webinar organized by FTI UBSI on 25 Oct 2024."
+      }
+    },
+    {
+      "id": "ubsi-entrepreneur",
+      "title": {
+        "id": "Seminar Wajib Entrepreneur — \"Wiramuda Bangkit, Merubah Peluang menjadi Uang\"",
+        "en": "Entrepreneurship Seminar — Turning Opportunities into Value"
+      },
+      "issuer": "BSI Entrepreneur Center · UBSI",
+      "issueDate": "2024-10",
+      "credentialId": "BEC-SWE-2024",
+      "documentUrl": "certificates/ubsi-seminar-entrepreneur-2024.pdf",
+      "category": "seminar",
+      "skills": [
+        "Entrepreneurship",
+        "Business Mindset",
+        "Product Thinking"
+      ],
+      "description": {
+        "id": "Seminar Wajib Entrepreneur yang diselenggarakan oleh Inkubator Bisnis / BSI Entrepreneur Center UBSI Bekasi pada 24 Okt 2024.",
+        "en": "Compulsory entrepreneurship seminar organized by Inkubator Bisnis / BSI Entrepreneur Center UBSI Bekasi on 24 Oct 2024."
+      }
+    }
+  ],
+  "socials": [
+    {
+      "id": "social-email",
+      "platform": "email",
+      "name": "Email",
+      "tag": {
+        "en": "Direct Inbox",
+        "id": "Email Langsung"
+      },
+      "roleLabel": {
+        "en": "Direct",
+        "id": "Langsung"
+      },
+      "handle": "dhanielfaturahman87@gmail.com",
+      "url": "mailto:dhanielfaturahman87@gmail.com",
+      "copyValue": "dhanielfaturahman87@gmail.com",
+      "description": {
+        "en": "Internship inquiries, CV requests, or collaboration.",
+        "id": "Informasi magang, permintaan CV, atau kolaborasi."
+      }
+    },
+    {
+      "id": "social-github",
+      "platform": "github",
+      "name": "GitHub",
+      "tag": {
+        "en": "Code & Repos",
+        "id": "Kode & Repo"
+      },
+      "roleLabel": {
+        "en": "Primary",
+        "id": "Utama"
+      },
+      "handle": "@NielTur",
+      "url": "https://github.com/NielTur",
+      "description": {
+        "en": "Public repositories, source code, and commit history.",
+        "id": "Repositori publik, kode sumber, dan riwayat commit."
+      }
+    },
+    {
+      "id": "social-linkedin",
+      "platform": "linkedin",
+      "name": "LinkedIn",
+      "tag": {
+        "en": "Professional",
+        "id": "Profesional"
+      },
+      "roleLabel": {
+        "en": "Network",
+        "id": "Jejaring"
+      },
+      "handle": "in/dhaniel-faturahman",
+      "url": "https://www.linkedin.com/in/dhaniel-faturahman/",
+      "description": {
+        "en": "Education, credentials, and professional profile.",
+        "id": "Pendidikan, kredensial, dan profil profesional."
+      }
+    },
+    {
+      "id": "social-instagram",
+      "platform": "instagram",
+      "name": "Instagram",
+      "tag": {
+        "en": "Personal",
+        "id": "Pribadi"
+      },
+      "roleLabel": {
+        "en": "Social",
+        "id": "Sosial"
+      },
+      "handle": "@nieltur_",
+      "url": "https://www.instagram.com/nieltur_",
+      "description": {
+        "en": "Personal updates outside software development.",
+        "id": "Pembaruan pribadi di luar pengembangan perangkat lunak."
+      }
+    }
+  ],
+  "otherProjects": [
+    {
+      "id": "jasa-rumahan",
+      "name": "KlikBeres (jasa-rumahan)",
+      "category": {
+        "en": "Home-Services Marketplace · Laravel & Flutter",
+        "id": "Marketplace Jasa Rumahan · Laravel & Flutter"
+      },
+      "status": {
+        "en": "Completed — Local Development",
+        "id": "Selesai — Pengembangan Lokal"
+      },
+      "description": {
+        "en": "A home-services marketplace uniting Customer and Mitra (partner) mobile apps with a Web Admin dashboard inside one Laravel 10, MySQL, and Flutter monorepo.",
+        "id": "Marketplace jasa rumahan yang menyatukan aplikasi mobile Customer dan Mitra dengan dasbor Admin Web dalam satu monorepo Laravel 10, MySQL, dan Flutter."
+      },
+      "technologies": [
+        "Laravel 10",
+        "PHP",
+        "MySQL",
+        "Flutter",
+        "Dart",
+        "Midtrans"
+      ],
+      "highlights": [
+        {
+          "en": "Pay-first Midtrans checkout, 10-state order lifecycle, and automated Mitra matching (up to 3 attempts).",
+          "id": "Checkout Midtrans bayar di muka, siklus pesanan 10 status, dan pencocokan Mitra otomatis (maks. 3 percobaan)."
+        },
+        {
+          "en": "Dedicated Mitra app with Online toggle, timed incoming offers, job status updates, and completion photo proof.",
+          "id": "Aplikasi Mitra dengan toggle Online, tawaran pesanan berbatas waktu, pembaruan status, dan bukti foto selesai."
+        },
+        {
+          "en": "Web Admin dashboard with KPI cards, trend charts, Excel (.xlsx) export, Mitra verification, and pricing CRUD.",
+          "id": "Dasbor Admin Web dengan kartu KPI, grafik tren, ekspor Excel (.xlsx), verifikasi Mitra, dan CRUD harga."
+        }
+      ],
+      "contribution": {
+        "en": "Sole Application Developer — built the entire application from scratch for a 5-member UBSI academic project (presented with no revisions requested).",
+        "id": "Pengembang Tunggal Aplikasi — membangun seluruh aplikasi dari nol untuk proyek akademik UBSI beranggotakan 5 orang (dipresentasikan tanpa revisi)."
+      },
+      "repositoryUrl": "https://github.com/NielTur/jasa-rumahan",
+      "caseStudyRoute": "/projects/klikberes"
+    }
+  ]
+}

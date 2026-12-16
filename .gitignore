@@ -20,3 +20,8 @@ npm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Private CV exports (never commit PDFs with personal phone numbers)
+public/cv/*-private*.pdf
+public/cv/*-Private*.pdf
+cv-exports/

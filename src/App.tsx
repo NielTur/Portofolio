@@ -22,6 +22,11 @@ const KlikBeresCaseStudyPage = lazy(
   () => import('./pages/KlikBeresCaseStudy/KlikBeresCaseStudyPage'),
 );
 
+// Dev-only local Admin panel — Vite statically strips this chunk from `dist/` during `vite build`.
+const AdminPage = import.meta.env.DEV
+  ? lazy(() => import('./pages/Admin/AdminPage'))
+  : null;
+
 function setMetaTag(selector: string, attribute: string, value: string): void {
   const el = document.querySelector<HTMLMetaElement | HTMLLinkElement>(selector);
   if (el) {
@@ -97,6 +102,7 @@ function PortfolioShell() {
   const isHome = normalizedPath === '/';
   const isInapin = normalizedPath === '/projects/inapin';
   const isKlikBeres = normalizedPath === '/projects/klikberes';
+  const isAdmin = Boolean(AdminPage) && normalizedPath === '/admin';
 
   useEffect(() => {
     const curtain = document.getElementById('app-boot-curtain');
@@ -144,7 +150,9 @@ function PortfolioShell() {
 
   useEffect(() => {
     const baseUrl = portfolioConfig.siteUrl.replace(/\/+$/, '');
-    const title = isInapin
+    const title = isAdmin
+      ? 'Local Admin | Dhaniel Faturahman'
+      : isInapin
       ? 'INAPIN Case Study | Dhaniel Faturahman'
       : isKlikBeres
         ? 'KlikBeres Case Study | Dhaniel Faturahman'
@@ -172,7 +180,15 @@ function PortfolioShell() {
     setMetaTag('meta[name="twitter:title"]', 'content', title);
     setMetaTag('meta[name="twitter:description"]', 'content', description);
     setMetaTag('link[rel="canonical"]', 'href', canonicalUrl);
-  }, [isHome, isInapin, isKlikBeres]);
+  }, [isHome, isInapin, isKlikBeres, isAdmin]);
+
+  if (isAdmin && AdminPage) {
+    return (
+      <Suspense fallback={<RouteLoadingSkeleton label="Memuat panel admin lokal…" />}>
+        <AdminPage />
+      </Suspense>
+    );
+  }
 
   return (
     <>

@@ -1,0 +1,218 @@
+{
+  "fullName": "Dhaniel Faturahman",
+  "headline": {
+    "en": "Information Systems Student | Aspiring Backend & Software Developer",
+    "id": "Mahasiswa Sistem Informasi | Calon Backend & Software Developer"
+  },
+  "location": "Bekasi, Indonesia",
+  "email": "dhanielfaturahman87@gmail.com",
+  "portfolioUrl": "https://niel-porto.vercel.app",
+  "portfolioLabel": "niel-porto.vercel.app",
+  "linkedinUrl": "https://www.linkedin.com/in/dhaniel-faturahman/",
+  "linkedinLabel": "linkedin.com/in/dhaniel-faturahman",
+  "githubUrl": "https://github.com/NielTur",
+  "githubLabel": "github.com/NielTur",
+  "photoUrl": "",
+  "summary": {
+    "en": "Undergraduate Information Systems student at Universitas Bina Sarana Informatika (GPA 3.84) with a vocational background in Computer and Network Engineering (TKJ). Focused on backend and software development using PHP, Laravel, and MySQL, with hands-on experience designing relational databases, multi-role authentication, payment gateway integrations, and full-stack academic applications.",
+    "id": "Mahasiswa S1 Sistem Informasi Universitas Bina Sarana Informatika (IPK 3.84) dengan latar belakang vokasi Teknik Komputer dan Jaringan (TKJ). Berfokus pada pengembangan backend dan perangkat lunak menggunakan PHP, Laravel, dan MySQL, berpengalaman merancang basis data relasional, autentikasi multi-peran, integrasi payment gateway, serta membangun aplikasi akademik secara menyeluruh."
+  },
+  "skillGroups": [
+    {
+      "label": {
+        "en": "Backend & Languages",
+        "id": "Backend & Bahasa"
+      },
+      "items": "PHP, Laravel 10, JavaScript, HTML, Dart"
+    },
+    {
+      "label": {
+        "en": "Database & APIs",
+        "id": "Basis Data & API"
+      },
+      "items": "MySQL, Relational Schema Design, Eloquent ORM, REST APIs, Midtrans Snap (Sandbox)"
+    },
+    {
+      "label": {
+        "en": "Mobile & Frontend",
+        "id": "Mobile & Frontend"
+      },
+      "items": "Flutter, Laravel Blade, Bootstrap 5, Leaflet Maps"
+    },
+    {
+      "label": {
+        "en": "Tools & Workflow",
+        "id": "Perkakas & Alur Kerja"
+      },
+      "items": "Git, GitHub, Visual Studio Code, Composer, Artisan Scheduler, Google Antigravity"
+    }
+  ],
+  "projects": [
+    {
+      "name": "INAPIN — Villa Reservation Management System",
+      "role": {
+        "en": "Primary Developer (4-member team)",
+        "id": "Pengembang Utama (tim 4 orang)"
+      },
+      "period": {
+        "en": "2026 · Completed (Local Development)",
+        "id": "2026 · Selesai (Pengembangan Lokal)"
+      },
+      "stack": "Laravel 10, PHP, MySQL, Midtrans Snap, Leaflet, Blade",
+      "repoLabel": "github.com/NielTur/Inapin",
+      "bullets": {
+        "en": [
+          "Built core backend and web features (excluding initial Admin UI) across 3 isolated authentication guards (Customer, Owner, Admin), 9 domain models/tables, and 18 controllers.",
+          "Implemented date-overlap booking validation, villa catalog search with Leaflet maps, walk-in and online reservation flows, and Midtrans Snap sandbox payment integration.",
+          "Added scheduled Artisan automation (pemesanan:auto-update) to expire unpaid bookings after 30 minutes and update stay statuses; passed 28/28 Black Box test cases with 2 SQA members."
+        ],
+        "id": [
+          "Membangun fitur backend dan web inti (kecuali UI Admin awal) mencakup 3 guard autentikasi terpisah (Customer, Owner, Admin), 9 model/tabel domain, dan 18 controller.",
+          "Mengimplementasikan validasi tumpang tindih tanggal booking, pencarian katalog vila dengan peta Leaflet, alur reservasi online/walk-in, serta pembayaran Midtrans Snap sandbox.",
+          "Menambahkan penjadwal Artisan otomatis (pemesanan:auto-update) untuk kedaluwarsa pesanan belum dibayar dalam 30 menit; lulus 28/28 skenario Black Box Testing bersama 2 penguji SQA."
+        ]
+      }
+    },
+    {
+      "name": "KlikBeres (jasa-rumahan) — Home-Services Marketplace",
+      "role": {
+        "en": "Sole Application Developer (5-member UBSI project)",
+        "id": "Pengembang Tunggal Aplikasi (proyek UBSI 5 orang)"
+      },
+      "period": {
+        "en": "2026 · Completed (Local Development)",
+        "id": "2026 · Selesai (Pengembangan Lokal)"
+      },
+      "stack": "Laravel 10, PHP, MySQL, Flutter, Dart, Midtrans",
+      "repoLabel": "github.com/NielTur/jasa-rumahan",
+      "bullets": {
+        "en": [
+          "Independently built the entire monorepo application from scratch: Laravel backend (20 domain tables, 19 models, 23 services, 52 API routes), Customer & Mitra Flutter apps, and Web Admin.",
+          "Engineered a pay-first Midtrans checkout flow, 10-state order lifecycle, sequential timed Mitra matching (up to 3 attempts), live status tracking, and mandatory completion photo proof.",
+          "Developed a Web Admin dashboard featuring KPI cards, trend charts, Excel (.xlsx) export, Mitra verification, and pricing CRUD; presented with no lecturer revisions requested."
+        ],
+        "id": [
+          "Membangun seluruh aplikasi monorepo secara mandiri dari nol: backend Laravel (20 tabel domain, 19 model, 23 service, 52 rute API), aplikasi Flutter Customer & Mitra, serta Admin Web.",
+          "Merancang alur checkout Midtrans bayar di muka, siklus pesanan 10 status, pencocokan Mitra berbatas waktu (maks. 3 percobaan), pelacakan status, dan bukti foto penyelesaian wajib.",
+          "Mengembangkan dasbor Admin Web dengan kartu KPI, grafik tren, ekspor Excel (.xlsx), verifikasi Mitra, dan CRUD harga; dipresentasikan tanpa permintaan revisi dosen."
+        ]
+      }
+    }
+  ],
+  "experience": [
+    {
+      "role": {
+        "en": "Article Writer & Pre-Publication Reviewer",
+        "id": "Penulis Artikel & Peninjau Pra-Publikasi"
+      },
+      "organization": "UKM Jurnalistik UBSI — Redaksi Division",
+      "period": {
+        "en": "2025 – 2026",
+        "id": "2025 – 2026"
+      },
+      "bullets": {
+        "en": [
+          "Drafted structured articles covering campus activities and student-relevant topics.",
+          "Reviewed and proofread peer drafts for clarity, accuracy, and consistency prior to publication, coordinating with the Redaksi team to meet deadlines."
+        ],
+        "id": [
+          "Menulis artikel terstruktur mengenai kegiatan kampus dan topik relevan bagi mahasiswa.",
+          "Meninjau dan menyunting draf artikel rekan tim demi kejelasan, ketepatan, dan konsistensi sebelum terbit serta berkoordinasi memenuhi tenggat publikasi."
+        ]
+      }
+    },
+    {
+      "role": {
+        "en": "Administration & Documentation Intern (Vocational / Non-Software)",
+        "id": "Magang Administrasi & Dokumentasi (PKL SMK / Non-Perangkat Lunak)"
+      },
+      "organization": "PT Bimaruna Jaya",
+      "period": {
+        "en": "December 2022 – March 2023",
+        "id": "Desember 2022 – Maret 2023"
+      },
+      "bullets": {
+        "en": [
+          "Handled container entry and exit documentation accurately for daily operational records.",
+          "Managed incoming/outgoing correspondence filing and distributed documents between internal divisions."
+        ],
+        "id": [
+          "Menangani dokumen keluar-masuk kontainer secara teliti untuk pencatatan operasional harian.",
+          "Mengelola surat-menyurat masuk dan keluar, pengarsipan, serta distribusi dokumen antar divisi internal."
+        ]
+      }
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universitas Bina Sarana Informatika (UBSI)",
+      "degree": {
+        "en": "Bachelor's Student in Information Systems",
+        "id": "S1 Sistem Informasi"
+      },
+      "period": {
+        "en": "2024 – Present (Expected 2028)",
+        "id": "2024 – Sekarang (Target 2028)"
+      },
+      "gpa": "3.84",
+      "notes": {
+        "en": "Relevant focus: Systems Analysis, Relational Database Design, Software Engineering, Web & Mobile Application Development.",
+        "id": "Fokus relevan: Analisis Sistem, Perancangan Basis Data Relasional, Rekayasa Perangkat Lunak, Pengembangan Aplikasi Web & Mobile."
+      }
+    },
+    {
+      "institution": "SMKN 1 Tarumajaya",
+      "degree": {
+        "en": "Vocational High School — Computer and Network Engineering (TKJ)",
+        "id": "SMK — Teknik Komputer dan Jaringan (TKJ)"
+      },
+      "period": {
+        "en": "2021 – 2024",
+        "id": "2021 – 2024"
+      },
+      "gpa": "",
+      "notes": {
+        "en": "Foundations in computer hardware, operating systems, networking fundamentals, and technical troubleshooting.",
+        "id": "Fondasi perangkat keras komputer, sistem operasi, dasar jaringan komputer, dan pemecahan masalah teknis."
+      }
+    }
+  ],
+  "certifications": [
+    {
+      "title": {
+        "en": "Industry-Based Competency Exam — Database Systems (PASSED)",
+        "id": "Uji Kompetensi Berbasis Industri — Sistem Basis Data (LULUS)"
+      },
+      "issuer": "PHP Indonesia (PHPID) × Universitas BSI",
+      "date": "Jul 2025",
+      "credentialId": "PHPID-UBSI-DB-2025"
+    },
+    {
+      "title": {
+        "en": "Intellectual Property Copyright (HKI) — \"TITIP-KRL\" Computer Program (Co-Creator)",
+        "id": "Surat Pencatatan Ciptaan (HKI) — Program Komputer \"TITIP-KRL\" (Salah Satu Pencipta)"
+      },
+      "issuer": "DJKI Kementerian Hukum RI · UBSI",
+      "date": "Aug 2026",
+      "credentialId": "001401188"
+    },
+    {
+      "title": {
+        "en": "IT Bootcamp — Featuring BSSN Speaker",
+        "id": "Bootcamp IT — Pembicara BSSN"
+      },
+      "issuer": "Universitas Bina Sarana Informatika × BSSN",
+      "date": "Jul 2026",
+      "credentialId": "UBSI-BOOTCAMP-IT-2026"
+    },
+    {
+      "title": {
+        "en": "Build an AI Agent (Verified Credly Digital Badge)",
+        "id": "Build an AI Agent (Lencana Digital Credly Terverifikasi)"
+      },
+      "issuer": "IBM SkillsBuild · Credly",
+      "date": "Dec 2026",
+      "credentialId": "CREDLY-pNFj5lPJ"
+    }
+  ]
+}

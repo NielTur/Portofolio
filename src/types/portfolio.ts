@@ -337,6 +337,8 @@ export interface PortfolioConfig {
   email: string;
   cvUrl?: string;
   cvFilename: string;
+  cvUrlId?: string;
+  cvFilenameId?: string;
   excludedRepos: string[];
   repoHomepageOverrides: Record<string, string>;
   hero: HeroConfig;

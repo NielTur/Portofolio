@@ -14,7 +14,7 @@ function isModifiedClick(event: MouseEvent<HTMLAnchorElement>): boolean {
 export function HeroRyo() {
   const { locale, pick } = useLanguage();
   const { navigateToSection } = useRouter();
-  const { hero, bio, cvUrl, cvFilename } = portfolioConfig;
+  const { hero, bio, cvUrl, cvFilename, cvUrlId, cvFilenameId } = portfolioConfig;
 
   const [portraitFailed, setPortraitFailed] = useState(false);
 
@@ -24,7 +24,10 @@ export function HeroRyo() {
 
   const activePortraitSrc = !portraitFailed ? hero.portraitImage?.trim() || '' : '';
   const hasPhotoPortrait = Boolean(activePortraitSrc);
-  const resolvedCvHref = cvUrl?.trim() ? assetUrl(cvUrl.trim()) : '';
+  const activeCvUrl = locale === 'id' && cvUrlId?.trim() ? cvUrlId.trim() : cvUrl?.trim() || '';
+  const activeCvFilename =
+    locale === 'id' && cvUrlId?.trim() && cvFilenameId?.trim() ? cvFilenameId.trim() : cvFilename;
+  const resolvedCvHref = activeCvUrl ? assetUrl(activeCvUrl) : '';
 
   const backdropWord = hero.giantBackdropWord.trim() || 'NIEL';
   const narrowCount = (backdropWord.match(/[IJL1!|]/gi) ?? []).length;
@@ -170,7 +173,7 @@ export function HeroRyo() {
             {resolvedCvHref && (
               <a
                 href={resolvedCvHref}
-                download={cvFilename}
+                download={activeCvFilename}
                 className="hero-ryo__cta hero-ryo__cta--cv"
               >
                 <DownloadIcon size={15} />
