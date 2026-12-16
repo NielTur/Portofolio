@@ -271,6 +271,7 @@ export interface GithubPushCommit {
   sha: string;
   message: string;
   url: string;
+  committedAt?: string;
 }
 
 export interface GithubPushActivityItem {
