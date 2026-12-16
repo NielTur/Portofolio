@@ -672,13 +672,13 @@ export function GithubActivity({ username }: GithubActivityProps) {
                       aria-pressed={isSelected}
                       aria-label={
                         locale === 'id'
-                          ? `${day} ${MONTH_NAMES.id[viewMonth]}: ${pushCount} event push`
-                          : `${MONTH_NAMES.en[viewMonth]} ${day}: ${pushCount} push ${pushCount === 1 ? 'event' : 'events'}`
+                          ? `${day} ${MONTH_NAMES.id[viewMonth]}: ${pushCount} event push${isPeak ? ' (hari teraktif)' : ''}`
+                          : `${MONTH_NAMES.en[viewMonth]} ${day}: ${pushCount} push ${pushCount === 1 ? 'event' : 'events'}${isPeak ? ' (most active day)' : ''}`
                       }
                       title={
                         locale === 'id'
-                          ? `${pushCount} event push`
-                          : `${pushCount} push ${pushCount === 1 ? 'event' : 'events'}`
+                          ? `${pushCount} event push${isPeak ? ' · Hari teraktif' : ''}`
+                          : `${pushCount} push ${pushCount === 1 ? 'event' : 'events'}${isPeak ? ' · Most active day' : ''}`
                       }
                     >
                       <span className="ga-cal-day__badge" aria-hidden="true" />
@@ -731,27 +731,30 @@ export function GithubActivity({ username }: GithubActivityProps) {
               </div>
 
               <div className="ga-cal-stats">
-                <div className="ga-cal-stat">
+                <div className="ga-cal-stat ga-cal-stat--events">
                   <span className="ga-cal-stat__value">
                     {result?.source === 'live' ? stats.pushEvents : '—'}
                   </span>
                   <span className="ga-cal-stat__label">
+                    <span className="ga-cal-stat__dot" aria-hidden="true" />
                     {pick({ en: 'Push Events', id: 'Event Push' })}
                   </span>
                 </div>
-                <div className="ga-cal-stat">
+                <div className="ga-cal-stat ga-cal-stat--days">
                   <span className="ga-cal-stat__value">
                     {result?.source === 'live' ? stats.activeDays : '—'}
                   </span>
                   <span className="ga-cal-stat__label">
+                    <span className="ga-cal-stat__dot" aria-hidden="true" />
                     {pick({ en: 'Active Days', id: 'Hari Aktif' })}
                   </span>
                 </div>
-                <div className="ga-cal-stat">
+                <div className="ga-cal-stat ga-cal-stat--repos">
                   <span className="ga-cal-stat__value">
                     {result?.source === 'live' ? stats.activeRepos : '—'}
                   </span>
                   <span className="ga-cal-stat__label">
+                    <span className="ga-cal-stat__dot" aria-hidden="true" />
                     {pick({ en: 'Active Repos', id: 'Repo Aktif' })}
                   </span>
                 </div>
@@ -774,7 +777,11 @@ export function GithubActivity({ username }: GithubActivityProps) {
               </div>
 
               <div className="ga-feed-filter-bar">
-                <span className="ga-feed-date-pill">
+                <span
+                  className={`ga-feed-date-pill${
+                    selectedDateKey ? ' ga-feed-date-pill--active' : ''
+                  }`}
+                >
                   {selectedDateKey
                     ? formatSelectedPill(selectedDateKey, locale)
                     : pick({
@@ -876,8 +883,19 @@ export function GithubActivity({ username }: GithubActivityProps) {
                     : item.commits.slice(0, 2);
                   const hiddenCount = Math.max(0, item.commits.length - 2);
 
+                  const itemDate = parseIsoDate(item.createdAt);
+                  const isPeakDay =
+                    Boolean(peakDateKeyInMonth) &&
+                    itemDate !== null &&
+                    toLocalDateKey(itemDate) === peakDateKeyInMonth;
+
                   return (
-                    <article key={item.id} className="ga-push-card">
+                    <article
+                      key={item.id}
+                      className={`ga-push-card${
+                        isPeakDay ? ' ga-push-card--peak' : ''
+                      }`}
+                    >
                       <header className="ga-push-card__head">
                         <div className="ga-push-card__repo-wrap">
                           <RepoIcon />
@@ -918,12 +936,19 @@ export function GithubActivity({ username }: GithubActivityProps) {
 
                       <div className="ga-push-card__body">
                         <div className="ga-push-card__subrow">
-                          <time
-                            className="ga-push-card__time"
-                            dateTime={item.createdAt}
-                          >
-                            {formatDateTime(item.createdAt, locale)}
-                          </time>
+                          <div className="ga-push-card__time-wrap">
+                            <time
+                              className="ga-push-card__time"
+                              dateTime={item.createdAt}
+                            >
+                              {formatDateTime(item.createdAt, locale)}
+                            </time>
+                            {isPeakDay && (
+                              <span className="ga-peak-pill">
+                                ★ {pick({ en: 'Peak Day', id: 'Teraktif' })}
+                              </span>
+                            )}
+                          </div>
 
                           {safeCompareUrl && (
                             <a
@@ -1022,8 +1047,8 @@ export function GithubActivity({ username }: GithubActivityProps) {
               <span className="ga-feed-guide__line" />
               <span className="ga-feed-guide__hint">
                 {pick({
-                  en: 'Click highlighted dates to filter push events · Counts reflect live public GitHub events only',
-                  id: 'Klik tanggal bercahaya untuk memfilter event push · Data hanya berasal dari GitHub API publik',
+                  en: 'Click marked dates (green/gold) to filter push events · Counts reflect live public GitHub events only',
+                  id: 'Klik tanggal bertanda (hijau/emas) untuk memfilter event push · Data hanya berasal dari GitHub API publik',
                 })}
               </span>
             </div>
