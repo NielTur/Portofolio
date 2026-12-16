@@ -246,8 +246,8 @@ export const portfolioConfig: PortfolioConfig = {
       id: 'software-project-development',
       type: 'project',
       role: {
-        en: 'Primary Developer — INAPIN & Software Projects',
-        id: 'Pengembang Utama — INAPIN & Proyek Perangkat Lunak',
+        en: 'Primary & Sole Developer — INAPIN, KlikBeres & Projects',
+        id: 'Pengembang Utama & Tunggal — INAPIN, KlikBeres & Proyek',
       },
       organization: 'Academic & Independent Development',
       period: {
@@ -255,8 +255,8 @@ export const portfolioConfig: PortfolioConfig = {
         id: '2025 – Sekarang',
       },
       summary: {
-        en: 'Led implementation of the INAPIN villa reservation platform while actively developing and maintaining additional full-stack and web projects on GitHub.',
-        id: 'Memimpin implementasi platform reservasi vila INAPIN sekaligus aktif mengembangkan dan memelihara proyek full-stack serta web lainnya di GitHub.',
+        en: 'Built the INAPIN villa reservation platform (as primary developer) and the KlikBeres home-services marketplace from scratch (as sole application developer), alongside maintaining web projects on GitHub.',
+        id: 'Membangun platform reservasi vila INAPIN (sebagai pengembang utama) serta marketplace jasa rumahan KlikBeres dari nol (sebagai pengembang tunggal aplikasi), sekaligus memelihara proyek web lainnya di GitHub.',
       },
       responsibilities: [
         {
@@ -268,8 +268,8 @@ export const portfolioConfig: PortfolioConfig = {
           id: 'Mengimplementasikan validasi tumpang tindih tanggal booking, pembayaran Midtrans Snap sandbox, integrasi peta Leaflet, dan pembaruan status reservasi otomatis.',
         },
         {
-          en: 'Published and maintained public repositories including Portofolio and the KlikBeres (jasa-rumahan) full-stack monorepo.',
-          id: 'Memublikasikan dan mengelola repositori publik termasuk Portofolio serta monorepo full-stack KlikBeres (jasa-rumahan).',
+          en: 'Independently built the entire KlikBeres (jasa-rumahan) application from scratch — Laravel backend, Customer and Mitra Flutter apps, and Web Admin — for a 5-member UBSI academic project (presented with no revisions requested), alongside maintaining this portfolio.',
+          id: 'Membangun seluruh aplikasi KlikBeres (jasa-rumahan) secara mandiri dari nol — backend Laravel, aplikasi Flutter Customer dan Mitra, serta Admin Web — untuk proyek akademik UBSI beranggotakan 5 orang (dipresentasikan tanpa permintaan revisi dosen), sekaligus memelihara situs portofolio ini.',
         },
       ],
       link: {
@@ -1008,8 +1008,8 @@ export const portfolioConfig: PortfolioConfig = {
         },
       ],
       contribution: {
-        en: 'Built and presented as part of a 5-member UBSI academic team (no revisions requested); public monorepo hosted under github.com/NielTur (local development, not publicly deployed).',
-        id: 'Dibangun dan dipresentasikan sebagai bagian dari tim akademik UBSI beranggotakan 5 orang (tanpa permintaan revisi dari dosen); monorepo publik tersedia di github.com/NielTur (pengembangan lokal, belum dideploy publik).',
+        en: 'Sole Application Developer — built the entire KlikBeres application from scratch (Laravel backend, Customer & Mitra Flutter apps, and Web Admin) for a 5-member UBSI academic project, presented with no revisions requested (local development, not publicly deployed).',
+        id: 'Pengembang Tunggal Aplikasi (Sole Developer) — membangun seluruh aplikasi KlikBeres dari nol (backend Laravel, aplikasi Flutter Customer & Mitra, serta Admin Web) untuk proyek akademik UBSI beranggotakan 5 orang, dipresentasikan tanpa permintaan revisi dosen (pengembangan lokal, belum dideploy publik).',
       },
       repositoryUrl: 'https://github.com/NielTur/jasa-rumahan',
       screenshots: [
