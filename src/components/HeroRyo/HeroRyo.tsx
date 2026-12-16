@@ -2,8 +2,7 @@ import { useEffect, useState, type CSSProperties, type MouseEvent } from 'react'
 import { portfolioConfig } from '../../data/portfolio.config';
 import { useLanguage } from '../../context/LanguageContext';
 import { useRouter } from '../../context/RouterContext';
-import { assetUrl } from '../../utils/assets';
-import { ArrowRightIcon, ChevronDownIcon, DownloadIcon } from '../Icons/Icons';
+import { ArrowRightIcon, ChevronDownIcon } from '../Icons/Icons';
 import { RyoArtwork, RyoCardEmblem, RyoGhostSilhouette } from './RyoArtwork';
 import './HeroRyo.css';
 
@@ -14,7 +13,7 @@ function isModifiedClick(event: MouseEvent<HTMLAnchorElement>): boolean {
 export function HeroRyo() {
   const { locale, pick } = useLanguage();
   const { navigateToSection } = useRouter();
-  const { hero, bio, cvUrl, cvFilename, cvUrlId, cvFilenameId } = portfolioConfig;
+  const { hero, bio } = portfolioConfig;
 
   const [portraitFailed, setPortraitFailed] = useState(false);
 
@@ -24,10 +23,6 @@ export function HeroRyo() {
 
   const activePortraitSrc = !portraitFailed ? hero.portraitImage?.trim() || '' : '';
   const hasPhotoPortrait = Boolean(activePortraitSrc);
-  const activeCvUrl = locale === 'id' && cvUrlId?.trim() ? cvUrlId.trim() : cvUrl?.trim() || '';
-  const activeCvFilename =
-    locale === 'id' && cvUrlId?.trim() && cvFilenameId?.trim() ? cvFilenameId.trim() : cvFilename;
-  const resolvedCvHref = activeCvUrl ? assetUrl(activeCvUrl) : '';
 
   const backdropWord = hero.giantBackdropWord.trim() || 'NIEL';
   const narrowCount = (backdropWord.match(/[IJL1!|]/gi) ?? []).length;
@@ -158,9 +153,7 @@ export function HeroRyo() {
             </a>
           </div>
 
-          <div
-            className={`hero-ryo__cta-group${resolvedCvHref ? ' hero-ryo__cta-group--three' : ''}`}
-          >
+          <div className="hero-ryo__cta-group">
             <a
               href="#projects"
               className="hero-ryo__cta hero-ryo__cta--primary"
@@ -168,25 +161,6 @@ export function HeroRyo() {
             >
               <span className="hero-ryo__cta-text">{pick(hero.ctaPrimary)}</span>
               <ArrowRightIcon size={15} />
-            </a>
-
-            {resolvedCvHref && (
-              <a
-                href={resolvedCvHref}
-                download={activeCvFilename}
-                className="hero-ryo__cta hero-ryo__cta--cv"
-              >
-                <DownloadIcon size={15} />
-                <span className="hero-ryo__cta-text">{pick(hero.ctaCv)}</span>
-              </a>
-            )}
-
-            <a
-              href="#contact"
-              className="hero-ryo__cta hero-ryo__cta--secondary"
-              onClick={(event) => handleSectionLink(event, 'contact')}
-            >
-              <span className="hero-ryo__cta-text">{pick(hero.ctaSecondary)}</span>
             </a>
           </div>
         </div>

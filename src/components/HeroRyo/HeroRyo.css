@@ -927,12 +927,8 @@
 
   .hero-ryo__cta-group {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 10px;
-  }
-
-  .hero-ryo__cta-group--three {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .hero-ryo__cta {
@@ -1001,11 +997,7 @@
   }
 
   .hero-ryo__cta-group {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .hero-ryo__cta-group--three .hero-ryo__cta--primary {
-    grid-column: 1 / -1;
+    grid-template-columns: 1fr;
   }
 
   .hero-ryo__cta {

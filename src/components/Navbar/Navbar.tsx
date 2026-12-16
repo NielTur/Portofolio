@@ -3,7 +3,8 @@ import { portfolioConfig } from '../../data/portfolio.config';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
 import { RouteLink, useRouter } from '../../context/RouterContext';
-import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from '../Icons/Icons';
+import { assetUrl } from '../../utils/assets';
+import { CloseIcon, DownloadIcon, MailIcon, MenuIcon, MoonIcon, SunIcon } from '../Icons/Icons';
 import type { LocalizedText } from '../../types/portfolio';
 import './Navbar.css';
 
@@ -26,7 +27,7 @@ const NAV_SECTIONS: NavSectionItem[] = [
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-const DESKTOP_BREAKPOINT = 960;
+const DESKTOP_BREAKPOINT = 1180;
 
 function isModifiedClick(event: MouseEvent<HTMLAnchorElement>): boolean {
   return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
@@ -252,7 +253,15 @@ export function Navbar() {
       ? 'Ganti ke Mode Gelap'
       : 'Switch to Dark Mode';
 
-  const brandHandle = portfolioConfig.hero.creatorHandle.trim() || 'NIEL';
+  const { hero, cvUrl, cvFilename, cvUrlId, cvFilenameId } = portfolioConfig;
+  const brandHandle = hero.creatorHandle.trim() || 'NIEL';
+  const activeCvUrl = locale === 'id' && cvUrlId?.trim() ? cvUrlId.trim() : cvUrl?.trim() || '';
+  const activeCvFilename =
+    locale === 'id' && cvUrlId?.trim() && cvFilenameId?.trim() ? cvFilenameId.trim() : cvFilename;
+  const resolvedCvHref = activeCvUrl ? assetUrl(activeCvUrl) : '';
+  const cvLabel = pick(hero.ctaCv);
+  const contactLabel = pick(hero.ctaSecondary);
+  const desktopNavSections = NAV_SECTIONS.filter((item) => item.id !== 'contact');
 
   return (
     <>
@@ -270,7 +279,7 @@ export function Navbar() {
             className="p3-nav__links"
             aria-label={locale === 'id' ? 'Navigasi Utama' : 'Primary Navigation'}
           >
-            {NAV_SECTIONS.map((item) => {
+            {desktopNavSections.map((item) => {
               const isActive = activeId === item.id;
               return (
                 <a
@@ -287,8 +296,40 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right Controls: Theme Toggle + EN/ID Toggle + Mobile Menu Button */}
+          {/* Right Controls: Sticky CV & Contact CTAs + Theme + EN/ID + Burger */}
           <div className="p3-nav__controls">
+            {resolvedCvHref && (
+              <a
+                href={resolvedCvHref}
+                download={activeCvFilename}
+                className="p3-nav__cta p3-nav__cta--cv"
+                aria-label={cvLabel}
+                title={cvLabel}
+              >
+                <span className="p3-nav__cta-inner">
+                  <DownloadIcon size={14} />
+                  <span className="p3-nav__cta-text">{cvLabel}</span>
+                  <span className="p3-nav__cta-short" aria-hidden="true">CV</span>
+                </span>
+              </a>
+            )}
+
+            <a
+              href={getSectionHref('contact')}
+              className={`p3-nav__cta p3-nav__cta--contact${
+                activeId === 'contact' ? ' p3-nav__cta--active' : ''
+              }`}
+              aria-current={activeId === 'contact' ? 'page' : undefined}
+              aria-label={contactLabel}
+              title={contactLabel}
+              onClick={(event) => handleSectionClick(event, 'contact')}
+            >
+              <span className="p3-nav__cta-inner">
+                <MailIcon size={14} className="p3-nav__cta-mail" />
+                <span className="p3-nav__cta-text">{contactLabel}</span>
+              </span>
+            </a>
+
             <button
               type="button"
               className="p3-nav__theme-btn"
@@ -408,6 +449,29 @@ export function Navbar() {
         </nav>
 
         <div className="p3-drawer__footer">
+          <div className="p3-drawer__ctas">
+            {resolvedCvHref && (
+              <a
+                href={resolvedCvHref}
+                download={activeCvFilename}
+                className="p3-drawer__cta p3-drawer__cta--cv"
+                tabIndex={drawerOpen ? 0 : -1}
+              >
+                <DownloadIcon size={15} />
+                <span>{cvLabel}</span>
+              </a>
+            )}
+            <a
+              href={getSectionHref('contact')}
+              className="p3-drawer__cta p3-drawer__cta--contact"
+              tabIndex={drawerOpen ? 0 : -1}
+              onClick={(event) => handleSectionClick(event, 'contact')}
+            >
+              <MailIcon size={15} />
+              <span>{contactLabel}</span>
+            </a>
+          </div>
+
           <button
             type="button"
             className="p3-drawer__theme-btn"
