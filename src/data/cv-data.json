@@ -1,8 +1,8 @@
 {
   "fullName": "Dhaniel Faturahman",
   "headline": {
-    "en": "Information Systems Student | Aspiring Backend & Software Developer",
-    "id": "Mahasiswa Sistem Informasi | Calon Backend & Software Developer"
+    "en": "Information Systems Student | Backend & Software Developer",
+    "id": "Mahasiswa Sistem Informasi | Backend & Software Developer"
   },
   "location": "Bekasi, Indonesia",
   "email": "dhanielfaturahman87@gmail.com",
@@ -12,10 +12,10 @@
   "linkedinLabel": "linkedin.com/in/dhaniel-faturahman",
   "githubUrl": "https://github.com/NielTur",
   "githubLabel": "github.com/NielTur",
-  "photoUrl": "",
+  "photoUrl": "cv/cv-photo.jpg",
   "summary": {
-    "en": "Undergraduate Information Systems student at Universitas Bina Sarana Informatika (GPA 3.84) with a vocational background in Computer and Network Engineering (TKJ). Focused on backend and software development using PHP, Laravel, and MySQL, with hands-on experience designing relational databases, multi-role authentication, payment gateway integrations, and full-stack academic applications.",
-    "id": "Mahasiswa S1 Sistem Informasi Universitas Bina Sarana Informatika (IPK 3.84) dengan latar belakang vokasi Teknik Komputer dan Jaringan (TKJ). Berfokus pada pengembangan backend dan perangkat lunak menggunakan PHP, Laravel, dan MySQL, berpengalaman merancang basis data relasional, autentikasi multi-peran, integrasi payment gateway, serta membangun aplikasi akademik secara menyeluruh."
+    "en": "Undergraduate Information Systems student at Universitas Bina Sarana Informatika with background in Computer and Network Engineering (TKJ). Focused on backend and software development using PHP, Laravel, and MySQL, with hands-on experience designing relational databases, multi-role authentication, payment gateway integrations, and full-stack academic applications.",
+    "id": "Mahasiswa S1 Sistem Informasi Universitas Bina Sarana Informatika dengan latar belakang Teknik Komputer dan Jaringan (TKJ). Berfokus pada pengembangan backend dan perangkat lunak menggunakan PHP, Laravel, dan MySQL, berpengalaman merancang basis data relasional, autentikasi multi-peran, integrasi payment gateway, serta membangun aplikasi akademik secara menyeluruh."
   },
   "skillGroups": [
     {
@@ -76,7 +76,7 @@
     {
       "name": "KlikBeres (jasa-rumahan) — Home-Services Marketplace",
       "role": {
-        "en": "Sole Application Developer (5-member UBSI project)",
+        "en": "Sole Application Developer (5-person UBSI project)",
         "id": "Pengembang Tunggal Aplikasi (proyek UBSI 5 orang)"
       },
       "period": {
