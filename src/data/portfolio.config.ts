@@ -1,62 +1,70 @@
 import type { PortfolioConfig } from '../types/portfolio';
 
-/**
- * Generates an ISO timestamp strictly in the past relative to the current date
- * so the fallback P3R GitHub Activity calendar always highlights recent dates.
- */
-function recentIsoDate(daysAgo: number, hour: number, minute: number): string {
-  const date = new Date();
-  date.setDate(date.getDate() - daysAgo);
-  date.setHours(hour, minute, 0, 0);
-  if (date.getTime() > Date.now()) {
-    return new Date(Date.now() - 10 * 60 * 1000).toISOString();
-  }
-  return date.toISOString();
-}
-
 export const portfolioConfig: PortfolioConfig = {
-  /**
-   * Public GitHub username used to fetch live push activity and repositories.
-   */
   githubUsername: 'NielTur',
-  siteTitle: 'Dhaniel Faturahman Portofolio',
-  email: '',
+  siteUrl: 'https://niel-porto.vercel.app',
+  siteTitle: 'Dhaniel Faturahman | Personal & Developer Portfolio',
+  siteDescription:
+    'Personal and developer portfolio of Dhaniel Faturahman (Niel) — Information Systems student at UBSI and aspiring backend developer building web applications with Laravel, PHP, and MySQL.',
+  email: 'dhanielfaturahman87@gmail.com',
+  /**
+   * Place the real CV PDF in `public/cv/Dhaniel-Faturahman-CV.pdf` and set
+   * `cvUrl: 'cv/Dhaniel-Faturahman-CV.pdf'` to enable direct downloads.
+   */
+  cvUrl: '',
+  cvFilename: 'Dhaniel-Faturahman-CV.pdf',
+  excludedRepos: ['tokoweb', 'EA'],
+  repoHomepageOverrides: {
+    Portofolio: 'https://niel-porto.vercel.app',
+  },
 
   hero: {
     topLabel: 'Dhaniel Faturahman',
     creatorBadgePrefix: {
-      en: 'Created by',
-      id: 'Dibuat oleh',
+      en: 'Portfolio of',
+      id: 'Portofolio',
     },
     creatorHandle: 'Niel',
+    eyebrowTagline: {
+      en: 'Personal & Developer Portfolio',
+      id: 'Portofolio Pribadi & Developer',
+    },
     japaneseTagline: 'ソフトウェア開発者',
     secondaryTagline: {
-      en: 'Information Systems Student · Software & Backend Developer',
-      id: 'Mahasiswa Sistem Informasi · Software & Backend Developer',
+      en: 'Information Systems Student | Aspiring Backend Developer',
+      id: 'Mahasiswa Sistem Informasi | Calon Backend Developer',
     },
     giantBackdropWord: 'NIEL',
-    portraitImage: './images/hero-portrait.png',
+    portraitImage: 'images/hero-portrait.png',
     portraitAlt: {
-      en: 'Blue editorial anime character portrait for Dhaniel Faturahman (Niel)',
-      id: 'Potret karakter editorial anime bernuansa biru untuk Dhaniel Faturahman (Niel)',
+      en: 'Stylized blue-toned editorial portrait illustration representing Dhaniel Faturahman (Niel)',
+      id: 'Ilustrasi potret editorial bernuansa biru untuk Dhaniel Faturahman (Niel)',
     },
     cardName: 'Dhaniel Faturahman',
     cardDescription: {
-      en: 'Information Systems student at UBSI building structured backend and web/mobile applications with Laravel, PHP, MySQL, JavaScript, and Flutter.',
-      id: 'Mahasiswa Sistem Informasi UBSI yang membangun aplikasi backend serta web/mobile terstruktur menggunakan Laravel, PHP, MySQL, JavaScript, dan Flutter.',
+      en: 'Information Systems student at UBSI building structured backend web systems with Laravel, PHP, and MySQL, alongside hands-on mobile exploration in Flutter.',
+      id: 'Mahasiswa Sistem Informasi UBSI yang membangun sistem backend web terstruktur dengan Laravel, PHP, dan MySQL, serta eksplorasi aplikasi mobile dengan Flutter.',
     },
     ctaPrimary: {
       en: 'Explore Projects',
       id: 'Lihat Proyek',
     },
+    ctaCv: {
+      en: 'Download CV',
+      id: 'Unduh CV',
+    },
+    ctaCvUnavailable: {
+      en: 'CV on Request',
+      id: 'CV via Permintaan',
+    },
     ctaSecondary: {
-      en: 'Social Links',
-      id: 'Sosial Media',
+      en: 'Contact',
+      id: 'Kontak',
     },
   },
 
   bio: {
-    codename: 'NIEL',
+    preferredName: 'Niel',
     fullName: 'Dhaniel Faturahman',
     role: {
       en: 'Information Systems Student',
@@ -67,31 +75,41 @@ export const portfolioConfig: PortfolioConfig = {
       en: 'Open to Work',
       id: 'Terbuka untuk Bekerja',
     },
-    motto: 'Always learning, building, and improving.',
     headline: {
-      en: 'Information Systems student focused on clean software engineering and reliable backend development.',
-      id: 'Mahasiswa Sistem Informasi yang berfokus pada rekayasa perangkat lunak bersih dan pengembangan backend yang andal.',
+      en: 'Building structured, reliable backend systems while growing through real projects.',
+      id: 'Membangun sistem backend yang terstruktur dan andal sambil terus bertumbuh lewat proyek nyata.',
     },
-    paragraphs: [
+    motto: 'Always learning, building, and improving.',
+    personalTitle: {
+      en: 'Personal Side',
+      id: 'Sisi Pribadi',
+    },
+    personalParagraphs: [
       {
-        en: 'I am Dhaniel Faturahman (Niel), an Information Systems student at Universitas Bina Sarana Informatika (UBSI) with a strong passion for software development and backend systems.',
-        id: 'Saya Dhaniel Faturahman (Niel), mahasiswa program studi Sistem Informasi di Universitas Bina Sarana Informatika (UBSI) yang memiliki minat besar dalam pengembangan perangkat lunak dan sistem backend.',
+        en: 'Hi, I am Dhaniel Faturahman — usually called Niel. Outside writing code, I enjoy clear visual presentation, structured storytelling, and exploring how modern AI tools can assist research and everyday problem solving.',
+        id: 'Halo, saya Dhaniel Faturahman — akrab disapa Niel. Di luar menulis kode, saya menyukai penyajian visual yang rapi, penulisan yang terstruktur, serta mengeksplorasi bagaimana perkakas AI modern dapat membantu riset dan pemecahan masalah sehari-hari.',
       },
       {
-        en: 'My primary technical stack centers around PHP, Laravel, MySQL, JavaScript, and HTML for web development, along with Dart and Flutter for building responsive mobile applications.',
-        id: 'Keahlian teknis utama saya berfokus pada PHP, Laravel, MySQL, JavaScript, dan HTML untuk pengembangan web, serta Dart dan Flutter untuk membangun aplikasi mobile yang responsif.',
+        en: 'My time as an article writer and pre-publication reviewer in UKM Jurnalistik UBSI sharpened how I communicate technical ideas clearly, check details carefully, and collaborate smoothly inside a team.',
+        id: 'Pengalaman saya sebagai penulis artikel dan peninjau pra-publikasi di UKM Jurnalistik UBSI mengasah cara saya menyampaikan ide teknis secara jelas, memeriksa detail dengan teliti, dan berkolaborasi secara efektif di dalam tim.',
+      },
+    ],
+    professionalTitle: {
+      en: 'Professional Focus',
+      id: 'Fokus Profesional',
+    },
+    professionalParagraphs: [
+      {
+        en: 'I am an undergraduate Information Systems student at Universitas Bina Sarana Informatika (UBSI, 2024 – Present) with a prior vocational foundation in Computer and Network Engineering (TKJ) from SMKN 1 Tarumajaya.',
+        id: 'Saya adalah mahasiswa S1 Sistem Informasi di Universitas Bina Sarana Informatika (UBSI, 2024 – Sekarang) dengan latar belakang vokasi Teknik Komputer dan Jaringan (TKJ) dari SMKN 1 Tarumajaya.',
       },
       {
-        en: 'One of the key projects I built is Inapin, a villa reservation web application powered by Laravel and MySQL covering user authentication, structured data management, booking workflows, and transaction handling.',
-        id: 'Salah satu proyek utama yang saya bangun adalah Inapin, aplikasi web reservasi vila berbasis Laravel dan MySQL yang mencakup autentikasi pengguna, pengelolaan data, alur pemesanan, hingga manajemen transaksi.',
+        en: 'My primary career interest is Backend Development. I work most closely with PHP, Laravel, and MySQL to build authentication flows, relational schemas, booking logic, and transactional web backends, while also using JavaScript, HTML, Dart, and Flutter across supporting web and mobile interfaces.',
+        id: 'Minat karier utama saya adalah Backend Development. Saya paling intensif menggunakan PHP, Laravel, dan MySQL untuk membangun alur autentikasi, skema basis data relasional, logika reservasi, dan backend web transaksional, serta menggunakan JavaScript, HTML, Dart, dan Flutter untuk antarmuka web dan mobile pendukung.',
       },
       {
-        en: 'Alongside traditional web and mobile engineering, I actively explore modern AI workflows to accelerate research, problem solving, and day-to-day software development.',
-        id: 'Selain pengembangan web dan mobile, saya juga aktif mengeksplorasi alur kerja AI modern untuk membantu mempercepat riset, pemecahan masalah, dan produktivitas pengembangan perangkat lunak.',
-      },
-      {
-        en: 'My goal is to keep growing in software engineering and backend development by shipping clean, maintainable systems that solve practical real-world needs.',
-        id: 'Fokus saya ke depan adalah terus berkembang di bidang software engineering dan backend development dengan membangun sistem yang bersih, mudah dirawat, dan berdampak nyata.',
+        en: 'As the main developer behind INAPIN — a multi-role Laravel 10 and MySQL villa reservation platform with Midtrans Snap payment integration — I focus on turning practical business workflows into clean, maintainable software.',
+        id: 'Sebagai pengembang utama di balik INAPIN — platform reservasi vila multi-peran berbasis Laravel 10 dan MySQL dengan integrasi pembayaran Midtrans Snap — saya berfokus menerjemahkan alur bisnis nyata menjadi perangkat lunak yang bersih dan mudah dirawat.',
       },
     ],
     highlights: [
@@ -100,190 +118,827 @@ export const portfolioConfig: PortfolioConfig = {
         value: 'UBSI · SI',
       },
       {
-        label: { en: 'Focus', id: 'Fokus' },
+        label: { en: 'Career Focus', id: 'Fokus Karier' },
         value: 'BACKEND',
       },
       {
-        label: { en: 'Stack', id: 'Stack' },
-        value: '7 TECH',
+        label: { en: 'Verified Certs', id: 'Sertifikat' },
+        value: '14',
       },
       {
         label: { en: 'Status', id: 'Status' },
         value: 'OPEN',
       },
     ],
-    personaStats: [
+    coreFocus: [
       {
-        key: 'backend',
-        label: { en: 'Backend Dev', id: 'Backend Dev' },
-        rank: 5,
-        value: 92,
+        id: 'backend-dev',
+        title: { en: 'Backend Development', id: 'Pengembangan Backend' },
+        description: {
+          en: 'Multi-role authentication, MVC controllers, request validation, and scheduled lifecycle workflows in Laravel and PHP.',
+          id: 'Autentikasi multi-peran, controller MVC, validasi input, dan alur kerja terjadwal menggunakan Laravel dan PHP.',
+        },
+        tag: { en: 'Laravel · PHP', id: 'Laravel · PHP' },
       },
       {
-        key: 'database',
-        label: { en: 'Database', id: 'Database' },
-        rank: 4,
-        value: 87,
+        id: 'database-design',
+        title: { en: 'Database Design', id: 'Perancangan Basis Data' },
+        description: {
+          en: 'Normalized MySQL schemas, foreign-key relations, migrations, and query integrity for reservation and transaction systems.',
+          id: 'Skema MySQL ternormalisasi, relasi foreign key, migrasi, dan integritas kueri untuk sistem reservasi serta transaksi.',
+        },
+        tag: { en: 'MySQL · SQL', id: 'MySQL · SQL' },
       },
       {
-        key: 'web',
-        label: { en: 'Web Dev', id: 'Web Dev' },
-        rank: 4,
-        value: 85,
+        id: 'web-mobile',
+        title: { en: 'Web & Mobile Learning', id: 'Pembelajaran Web & Mobile' },
+        description: {
+          en: 'Supporting interactive Blade/JavaScript interfaces and cross-platform Flutter exploration connected to structured backends.',
+          id: 'Mendukung antarmuka interaktif Blade/JavaScript serta eksplorasi Flutter lintas platform yang terhubung ke backend terstruktur.',
+        },
+        tag: { en: 'JS · HTML · Flutter', id: 'JS · HTML · Flutter' },
       },
       {
-        key: 'mobile',
-        label: { en: 'Mobile Dev', id: 'Mobile Dev' },
-        rank: 4,
-        value: 80,
-      },
-      {
-        key: 'ai',
-        label: { en: 'AI Workflow', id: 'AI Workflow' },
-        rank: 4,
-        value: 84,
+        id: 'ai-workflow',
+        title: { en: 'AI-Assisted Workflows', id: 'Alur Kerja Berbantuan AI' },
+        description: {
+          en: 'Applying AI agent fundamentals and modern developer tools responsibly for debugging, documentation, and faster learning.',
+          id: 'Menerapkan dasar AI agent dan perkakas developer modern secara bertanggung jawab untuk debugging, dokumentasi, dan percepatan belajar.',
+        },
+        tag: { en: 'IBM SkillsBuild · Tooling', id: 'IBM SkillsBuild · Tooling' },
       },
     ],
     education: [
       {
         institution: 'Universitas Bina Sarana Informatika (UBSI)',
         degree: {
-          en: 'Undergraduate Student (Current)',
-          id: 'Mahasiswa (Saat Ini)',
+          en: 'Undergraduate Student',
+          id: 'Mahasiswa S1',
         },
         major: {
           en: 'Information Systems',
           id: 'Sistem Informasi',
         },
         period: {
-          en: 'Current',
-          id: 'Saat Ini',
+          en: '2024 – Present (Expected 2028)',
+          id: '2024 – Sekarang (Target 2028)',
         },
         summary: {
-          en: 'Focused on information systems architecture, relational database modeling, software engineering, and practical web and mobile application development.',
-          id: 'Berfokus pada arsitektur sistem informasi, pemodelan basis data relasional, rekayasa perangkat lunak, serta pengembangan aplikasi web dan mobile.',
-        },
-      },
-    ],
-    journey: [
-      {
-        period: 'PROJECT · LARAVEL & MYSQL',
-        role: {
-          en: 'Inapin — Villa Reservation Web App',
-          id: 'Inapin — Aplikasi Web Reservasi Vila',
-        },
-        org: 'Laravel · PHP · MySQL',
-        summary: {
-          en: 'Designed and built a full villa booking web application using Laravel and MySQL with authentication, listing & customer data management, booking flows, and transaction management.',
-          id: 'Merancang dan membangun aplikasi web reservasi vila menggunakan Laravel dan MySQL yang mencakup autentikasi, pengelolaan data vila & pelanggan, alur booking, serta manajemen transaksi.',
+          en: 'Studying information systems analysis, relational database design, software engineering fundamentals, and practical web application development. Passed the PHPID × UBSI Database Systems competency exam and co-created the HKI-registered TITIP-KRL program.',
+          id: 'Mempelajari analisis sistem informasi, perancangan basis data relasional, fondasi rekayasa perangkat lunak, serta pengembangan aplikasi web praktis. Lulus uji kompetensi Sistem Basis Data PHPID × UBSI dan turut menciptakan program komputer TITIP-KRL yang tercatat HKI.',
         },
       },
       {
-        period: 'ACTIVE · GITHUB',
-        role: {
-          en: 'GitHub Software Projects',
-          id: 'Proyek Perangkat Lunak GitHub',
+        institution: 'SMKN 1 Tarumajaya',
+        degree: {
+          en: 'Vocational High School (SMK)',
+          id: 'Sekolah Menengah Kejuruan (SMK)',
         },
-        org: 'github.com/NielTur',
+        major: {
+          en: 'Computer and Network Engineering (TKJ)',
+          id: 'Teknik Komputer dan Jaringan (TKJ)',
+        },
+        period: {
+          en: '2021 – 2024',
+          id: '2021 – 2024',
+        },
         summary: {
-          en: 'Actively building and publishing web and mobile software projects including Inapin, jasa-rumahan, tokoweb, EA, and Portofolio.',
-          id: 'Aktif membangun dan memublikasikan proyek aplikasi web serta mobile termasuk Inapin, jasa-rumahan, tokoweb, EA, dan Portofolio.',
+          en: 'Built foundational knowledge in computer hardware, operating systems, networking fundamentals, and technical troubleshooting prior to specializing in software and backend development.',
+          id: 'Membangun fondasi pengetahuan pada perangkat keras komputer, sistem operasi, dasar jaringan komputer, dan pemecahan masalah teknis sebelum mendalami pengembangan perangkat lunak dan backend.',
         },
       },
     ],
   },
 
-  skills: [
+  experience: [
     {
-      id: 'laravel',
-      name: 'Laravel',
-      category: 'backend',
-      level: 92,
-      rankLabel: 'MAX',
-      years: 'Backend',
-      summary: {
-        en: 'MVC architecture, authentication, Eloquent ORM, booking workflows, and transactional web backends.',
-        id: 'Arsitektur MVC, autentikasi, Eloquent ORM, alur reservasi, dan backend web transaksional.',
+      id: 'ukm-jurnalistik-ubsi',
+      type: 'organization',
+      role: {
+        en: 'Article Writer & Pre-Publication Reviewer',
+        id: 'Penulis Artikel & Peninjau Pra-Publikasi',
       },
-      iconKey: 'laravel',
+      organization: 'UKM Jurnalistik UBSI — Redaksi Division',
+      period: {
+        en: '2025 – 2026',
+        id: '2025 – 2026',
+      },
+      summary: {
+        en: 'Contributed to the campus editorial division by drafting articles and reviewing peer submissions for clarity, factual accuracy, and readability prior to publication.',
+        id: 'Berkontribusi pada divisi redaksi kampus dengan menulis artikel serta meninjau naskah rekan tim dari sisi kejelasan, ketepatan fakta, dan keterbacaan sebelum dipublikasikan.',
+      },
+      responsibilities: [
+        {
+          en: 'Drafted structured articles covering campus activities and student-relevant topics.',
+          id: 'Menulis artikel terstruktur mengenai kegiatan kampus dan topik yang relevan bagi mahasiswa.',
+        },
+        {
+          en: 'Reviewed and proofread draft articles for grammar, tone, and consistency before publication.',
+          id: 'Meninjau dan menyunting draf artikel dari segi tata bahasa, nada penulisan, dan konsistensi sebelum terbit.',
+        },
+        {
+          en: 'Coordinated with fellow Redaksi members to meet scheduled publication deadlines.',
+          id: 'Berkoordinasi dengan anggota divisi Redaksi lainnya untuk memenuhi tenggat waktu publikasi.',
+        },
+      ],
     },
+    {
+      id: 'software-project-development',
+      type: 'project',
+      role: {
+        en: 'Primary Developer — INAPIN & Software Projects',
+        id: 'Pengembang Utama — INAPIN & Proyek Perangkat Lunak',
+      },
+      organization: 'Academic & Independent Development',
+      period: {
+        en: '2025 – Present',
+        id: '2025 – Sekarang',
+      },
+      summary: {
+        en: 'Led implementation of the INAPIN villa reservation platform while actively developing and maintaining additional full-stack and web projects on GitHub.',
+        id: 'Memimpin implementasi platform reservasi vila INAPIN sekaligus aktif mengembangkan dan memelihara proyek full-stack serta web lainnya di GitHub.',
+      },
+      responsibilities: [
+        {
+          en: 'Built core Laravel 10 and MySQL architecture for INAPIN across Customer, Owner, and Admin workflows alongside 2 QA testers and 1 documentation writer.',
+          id: 'Membangun arsitektur inti Laravel 10 dan MySQL untuk INAPIN mencakup alur Customer, Owner, dan Admin bersama 2 penguji QA dan 1 penulis dokumentasi.',
+        },
+        {
+          en: 'Implemented date-overlap booking validation, Midtrans Snap sandbox checkout, Leaflet map integration, and automated reservation status expiry.',
+          id: 'Mengimplementasikan validasi tumpang tindih tanggal booking, pembayaran Midtrans Snap sandbox, integrasi peta Leaflet, dan pembaruan status reservasi otomatis.',
+        },
+        {
+          en: 'Published and iterated on public repositories including Portofolio and ongoing full-stack work in jasa-rumahan.',
+          id: 'Memublikasikan dan mengembangkan repositori publik termasuk Portofolio serta pengembangan aktif jasa-rumahan.',
+        },
+      ],
+      link: {
+        label: { en: 'Read INAPIN Case Study', id: 'Baca Studi Kasus INAPIN' },
+        to: '/projects/inapin',
+      },
+    },
+    {
+      id: 'pt-bimaruna-jaya',
+      type: 'internship',
+      role: {
+        en: 'Administration & Documentation Intern',
+        id: 'Magang Administrasi & Dokumentasi',
+      },
+      organization: 'PT Bimaruna Jaya',
+      period: {
+        en: 'December 2022 – March 2023',
+        id: 'Desember 2022 – Maret 2023',
+      },
+      summary: {
+        en: 'Completed a vocational school internship focused on operational administration and logistics document handling (non-software role), strengthening workplace discipline and record accuracy.',
+        id: 'Menjalani praktik kerja lapangan SMK yang berfokus pada administrasi operasional dan pengelolaan dokumen logistik (peran non-perangkat lunak), memperkuat disiplin kerja dan ketelitian pencatatan.',
+      },
+      responsibilities: [
+        {
+          en: 'Handled container entry and exit documentation accurately for daily operational records.',
+          id: 'Menangani dokumen keluar-masuk kontainer secara teliti untuk pencatatan operasional harian.',
+        },
+        {
+          en: 'Managed incoming and outgoing administrative correspondence and filing.',
+          id: 'Mengelola surat-menyurat administrasi masuk dan keluar beserta pengarsipannya.',
+        },
+        {
+          en: 'Distributed physical documents reliably between internal divisions.',
+          id: 'Mendistribusikan dokumen secara tepat waktu antar divisi internal perusahaan.',
+        },
+      ],
+    },
+  ],
+
+  skills: [
     {
       id: 'php',
       name: 'PHP',
-      category: 'backend',
-      level: 90,
-      rankLabel: 'LV.9',
-      years: 'Backend',
+      category: 'languages',
+      proficiency: 'practical',
       summary: {
-        en: 'Server-side business logic, structured object-oriented code, form validation, and web application APIs.',
-        id: 'Logika bisnis sisi server, kode berorientasi objek yang terstruktur, validasi data, dan API aplikasi web.',
+        en: 'Server-side business logic, object-oriented controllers and models, validation, and transactional web application workflows.',
+        id: 'Logika bisnis sisi server, controller dan model berorientasi objek, validasi, serta alur aplikasi web transaksional.',
       },
       iconKey: 'php',
-    },
-    {
-      id: 'mysql',
-      name: 'MySQL',
-      category: 'backend',
-      level: 88,
-      rankLabel: 'LV.9',
-      years: 'Database',
-      summary: {
-        en: 'Relational schema design, normalized tables, query optimization, and booking/transaction data integrity.',
-        id: 'Perancangan skema relasional, normalisasi tabel, optimasi kueri, serta integritas data booking dan transaksi.',
-      },
-      iconKey: 'mysql',
+      projects: [
+        { label: 'INAPIN', to: '/projects/inapin' },
+        { label: 'jasa-rumahan', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
+      ],
     },
     {
       id: 'javascript',
       name: 'JavaScript',
-      category: 'frontend',
-      level: 86,
-      rankLabel: 'LV.8',
-      years: 'Web',
+      category: 'languages',
+      proficiency: 'practical',
       summary: {
-        en: 'Interactive client-side behavior, DOM workflows, dynamic state updates, and web storefront features.',
-        id: 'Interaktivitas sisi klien, pengelolaan DOM, pembaruan state dinamis, dan fitur aplikasi web.',
+        en: 'Client-side interactivity, DOM updates, asynchronous requests, and third-party browser integrations such as Leaflet and Flatpickr.',
+        id: 'Interaktivitas sisi klien, pembaruan DOM, permintaan asinkron, serta integrasi pustaka browser seperti Leaflet dan Flatpickr.',
       },
       iconKey: 'javascript',
+      projects: [
+        { label: 'INAPIN', to: '/projects/inapin' },
+        { label: 'Portfolio', to: 'https://github.com/NielTur/Portofolio', external: true },
+      ],
     },
     {
       id: 'html',
       name: 'HTML',
-      category: 'frontend',
-      level: 90,
-      rankLabel: 'LV.9',
-      years: 'Web',
+      category: 'languages',
+      proficiency: 'practical',
       summary: {
-        en: 'Semantic document structure, accessible form markup, and clean Blade/web view templates.',
-        id: 'Struktur dokumen semantik, markup formulir yang aksesibel, serta template tampilan web dan Blade yang rapi.',
+        en: 'Semantic page markup, accessible forms, and structured Laravel Blade templates for responsive web interfaces.',
+        id: 'Markup halaman semantik, formulir yang aksesibel, serta template Laravel Blade terstruktur untuk antarmuka web responsif.',
       },
       iconKey: 'html',
+      projects: [
+        { label: 'INAPIN', to: '/projects/inapin' },
+        { label: 'Portfolio', to: 'https://github.com/NielTur/Portofolio', external: true },
+      ],
     },
     {
       id: 'dart',
       name: 'Dart',
-      category: 'mobile',
-      level: 82,
-      rankLabel: 'LV.8',
-      years: 'Mobile',
+      category: 'languages',
+      proficiency: 'working',
       summary: {
-        en: 'Strongly typed application logic, asynchronous flows, and clean state architecture for mobile apps.',
-        id: 'Logika aplikasi bertipe kuat, pemrograman asinkron, dan struktur kode bersih untuk aplikasi mobile.',
+        en: 'Strongly typed application logic, asynchronous flows, and modular data models for Flutter mobile apps.',
+        id: 'Logika aplikasi bertipe kuat, pemrograman asinkron, dan model data modular untuk aplikasi mobile Flutter.',
       },
       iconKey: 'dart',
+      projects: [
+        { label: 'jasa-rumahan', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
+      ],
+    },
+    {
+      id: 'laravel',
+      name: 'Laravel',
+      category: 'frameworks',
+      proficiency: 'practical',
+      summary: {
+        en: 'Primary backend framework: multi-guard session auth, Eloquent ORM relationships, migrations, Artisan schedulers, and Midtrans integration.',
+        id: 'Framework backend utama: autentikasi multi-guard, relasi Eloquent ORM, migrasi, penjadwal Artisan, dan integrasi Midtrans.',
+      },
+      iconKey: 'laravel',
+      projects: [
+        { label: 'INAPIN', to: '/projects/inapin' },
+        { label: 'jasa-rumahan', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
+      ],
     },
     {
       id: 'flutter',
       name: 'Flutter',
-      category: 'mobile',
-      level: 82,
-      rankLabel: 'LV.8',
-      years: 'Mobile',
+      category: 'frameworks',
+      proficiency: 'working',
       summary: {
-        en: 'Cross-platform mobile UI components, responsive screens, and service apps such as jasa-rumahan.',
-        id: 'Komponen antarmuka mobile lintas platform, tampilan responsif, dan aplikasi layanan seperti jasa-rumahan.',
+        en: 'Cross-platform mobile UI screens and reusable widget structures used in multi-app monorepo development.',
+        id: 'Layar antarmuka mobile lintas platform dan struktur widget reusable dalam pengembangan monorepo multi-aplikasi.',
       },
       iconKey: 'flutter',
+      projects: [
+        { label: 'jasa-rumahan', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
+      ],
+    },
+    {
+      id: 'mysql',
+      name: 'MySQL',
+      category: 'database',
+      proficiency: 'practical',
+      summary: {
+        en: 'Relational schema modeling, foreign-key constraints, migrations, date-range availability queries, and transactional record management.',
+        id: 'Pemodelan skema relasional, constraint foreign key, migrasi, kueri ketersediaan rentang tanggal, dan pengelolaan data transaksi.',
+      },
+      iconKey: 'mysql',
+      projects: [
+        { label: 'INAPIN', to: '/projects/inapin' },
+        { label: 'jasa-rumahan', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
+      ],
+    },
+    {
+      id: 'github',
+      name: 'GitHub',
+      category: 'tools',
+      proficiency: 'practical',
+      summary: {
+        en: 'Version control workflows, branching, commit tracking, issue coordination, and public repository publishing.',
+        id: 'Alur kontrol versi, manajemen branch, pelacakan commit, koordinasi proyek, dan publikasi repositori.',
+      },
+      iconKey: 'github',
+      projects: [
+        { label: 'INAPIN', to: '/projects/inapin' },
+        { label: 'jasa-rumahan', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
+        { label: 'Portfolio', to: 'https://github.com/NielTur/Portofolio', external: true },
+      ],
+    },
+    {
+      id: 'vscode',
+      name: 'Visual Studio Code',
+      category: 'tools',
+      proficiency: 'practical',
+      summary: {
+        en: 'Daily code editor for PHP/Laravel, TypeScript, Blade, SQL inspection, and integrated Git and terminal workflows.',
+        id: 'Editor kode harian untuk PHP/Laravel, TypeScript, Blade, pemeriksaan SQL, serta alur Git dan terminal terintegrasi.',
+      },
+      iconKey: 'vscode',
+      projects: [
+        { label: 'INAPIN', to: '/projects/inapin' },
+        { label: 'jasa-rumahan', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
+        { label: 'Portfolio', to: 'https://github.com/NielTur/Portofolio', external: true },
+      ],
+    },
+    {
+      id: 'google-antigravity',
+      name: 'Google Antigravity',
+      category: 'tools',
+      proficiency: 'working',
+      summary: {
+        en: 'Agentic development environment used to accelerate architecture planning, codebase exploration, and portfolio iteration.',
+        id: 'Lingkungan pengembangan agentic yang digunakan untuk mempercepat perencanaan arsitektur, eksplorasi basis kode, dan iterasi portofolio.',
+      },
+      iconKey: 'antigravity',
+      projects: [
+        { label: 'Portfolio', to: 'https://github.com/NielTur/Portofolio', external: true },
+      ],
+    },
+  ],
+
+  inapinCaseStudy: {
+    slug: 'inapin',
+    title: 'INAPIN',
+    subtitle: {
+      en: 'Multi-Role Villa Reservation & Payment Web Platform',
+      id: 'Platform Web Reservasi Vila & Pembayaran Multi-Peran',
+    },
+    status: {
+      en: 'Completed — Local Development',
+      id: 'Selesai — Pengembangan Lokal',
+    },
+    category: {
+      en: 'Featured Case Study · Backend & Full-Stack Web',
+      id: 'Studi Kasus Utama · Backend & Full-Stack Web',
+    },
+    repositoryUrl: 'https://github.com/NielTur/Inapin',
+    period: {
+      en: 'Semester 4 Project · 2026',
+      id: 'Proyek Semester 4 · 2026',
+    },
+    role: {
+      en: 'Primary Developer',
+      id: 'Pengembang Utama',
+    },
+    teamSize: 4,
+    summary: {
+      en: 'A Laravel 10 and MySQL villa booking system built around three isolated authentication guards (Customer, Owner, Admin), date-overlap availability validation, Leaflet map search, Midtrans Snap sandbox payments, and automated reservation lifecycle transitions.',
+      id: 'Sistem reservasi vila berbasis Laravel 10 dan MySQL dengan tiga guard autentikasi terpisah (Customer, Owner, Admin), validasi ketersediaan anti-bentrok tanggal, peta Leaflet, pembayaran Midtrans Snap sandbox, dan transisi status reservasi otomatis.',
+    },
+    overview: [
+      {
+        en: 'INAPIN connects villa seekers, villa owners, and platform administrators inside one structured web application. Customers can browse approved listings, inspect locations and facilities, pick non-overlapping stay dates, pay through Midtrans Snap (sandbox), and leave verified reviews after checkout.',
+        id: 'INAPIN menghubungkan pencari vila, pemilik vila, dan administrator platform dalam satu aplikasi web terstruktur. Customer dapat menelusuri vila yang disetujui, memeriksa lokasi dan fasilitas, memilih tanggal menginap tanpa bentrok, membayar melalui Midtrans Snap (sandbox), dan memberi ulasan terverifikasi setelah checkout.',
+      },
+      {
+        en: 'Owners manage their own property catalog, photos, online reservations, walk-in bookings (cash or Midtrans), and check-in/check-out transitions, while Administrators moderate villa listings, manage user accounts, and monitor platform-wide orders.',
+        id: 'Owner mengelola katalog properti, foto, reservasi online, pemesanan walk-in (tunai atau Midtrans), serta proses check-in/check-out, sementara Admin memoderasi pengajuan vila, mengelola akun pengguna, dan memantau seluruh pesanan platform.',
+      },
+    ],
+    background: [
+      {
+        en: 'Built as a Semester 4 Information Systems project, INAPIN modeled the real operational rules of villa rentals: keeping unapproved listings off the public catalog, preventing double-booked date ranges, expiring unpaid reservations within 30 minutes, and keeping Customer, Owner, and Admin permissions strictly separated.',
+        id: 'Dibangun sebagai proyek Semester 4 Sistem Informasi, INAPIN memodelkan aturan operasional nyata penyewaan vila: menyembunyikan vila yang belum disetujui dari katalog publik, mencegah bentrok tanggal pemesanan, membatalkan reservasi belum dibayar dalam 30 menit, serta memisahkan hak akses Customer, Owner, dan Admin.',
+      },
+      {
+        en: 'The application is currently completed for local development and evaluation using Midtrans sandbox mode — no public production deployment is active yet.',
+        id: 'Aplikasi ini telah selesai pada tahap pengembangan dan evaluasi lokal menggunakan mode sandbox Midtrans — belum ada deployment produksi publik yang aktif saat ini.',
+      },
+    ],
+    stack: [
+      {
+        group: { en: 'Backend', id: 'Backend' },
+        items: ['PHP 8.1+', 'Laravel 10', 'Laravel Sanctum 3.3', 'GuzzleHTTP 7', 'MySQL'],
+      },
+      {
+        group: { en: 'Frontend', id: 'Frontend' },
+        items: ['Blade Templates', 'Bootstrap 5', 'HTML / CSS / JS', 'Axios'],
+      },
+      {
+        group: { en: 'Payments & Maps', id: 'Pembayaran & Peta' },
+        items: ['Midtrans PHP SDK 2.6', 'Midtrans Snap (Sandbox)', 'Leaflet 1.9 + OSM Nominatim', 'Flatpickr'],
+      },
+      {
+        group: { en: 'Tooling', id: 'Perkakas' },
+        items: ['Vite 5', 'Composer', 'Artisan Scheduler (pemesanan:auto-update)', 'Git & GitHub'],
+      },
+    ],
+    features: [
+      {
+        title: { en: 'Multi-Guard Role Authentication', id: 'Autentikasi Multi-Guard Berbasis Peran' },
+        description: {
+          en: 'Three dedicated session guards (web for Customer, owner for Owner, admin for Admin without self-registration) isolate routes, dashboards, and account controls.',
+          id: 'Tiga session guard terpisah (web untuk Customer, owner untuk Owner, admin untuk Admin tanpa registrasi mandiri) memisahkan rute, dasbor, dan kontrol akun.',
+        },
+        roleScope: { en: 'Customer · Owner · Admin', id: 'Customer · Owner · Admin' },
+      },
+      {
+        title: { en: 'Villa Search, Filtering & Maps', id: 'Pencarian, Filter & Peta Vila' },
+        description: {
+          en: 'Public catalog supports filtering by available dates, city/name/address, sub-district (kecamatan), price range, guest capacity, bedrooms, and rating, paired with Leaflet 1.9 and OSM Nominatim geocoding.',
+          id: 'Katalog publik mendukung filter tanggal tersedia, kota/nama/alamat, kecamatan, rentang harga, kapasitas tamu, jumlah kamar, dan rating, dipadukan dengan Leaflet 1.9 dan geocoding OSM Nominatim.',
+        },
+        roleScope: { en: 'Public · Customer', id: 'Publik · Customer' },
+      },
+      {
+        title: { en: 'Overlap-Checked Booking Flow', id: 'Alur Booking Anti-Bentrok Tanggal' },
+        description: {
+          en: 'Flatpickr blocks already-booked dates on the client while Villa::isBookedBetween() validates date overlaps server-side and sets a 30-minute expires_at window for pending payments.',
+          id: 'Flatpickr memblokir tanggal yang sudah dipesan di sisi klien, sementara Villa::isBookedBetween() memvalidasi tumpang tindih tanggal di sisi server dan menetapkan batas expires_at 30 menit untuk pembayaran tertunda.',
+        },
+        roleScope: { en: 'Customer · Owner', id: 'Customer · Owner' },
+      },
+      {
+        title: { en: 'Midtrans Snap Payment & Callback', id: 'Pembayaran Midtrans Snap & Callback' },
+        description: {
+          en: 'Generates Midtrans Snap tokens for sandbox checkout and handles CSRF-exempt POST /pembayaran/callback notifications verified with SHA-512 signature checks.',
+          id: 'Membuat token Midtrans Snap untuk checkout sandbox dan menangani notifikasi POST /pembayaran/callback bebas CSRF dengan pemeriksaan tanda tangan SHA-512.',
+        },
+        roleScope: { en: 'Customer · System', id: 'Customer · Sistem' },
+      },
+      {
+        title: { en: 'Owner Operations & Walk-In Orders', id: 'Operasional Owner & Pesanan Walk-In' },
+        description: {
+          en: 'Owners can create/edit villas, remove individual gallery documents, record walk-in bookings (cash or Midtrans), cancel bookings, and toggle check-in/check-out states.',
+          id: 'Owner dapat menambah/mengubah vila, menghapus foto dokumen galeri, mencatat pesanan walk-in (tunai atau Midtrans), membatalkan pesanan, serta mengubah status check-in/check-out.',
+        },
+        roleScope: { en: 'Owner', id: 'Owner' },
+      },
+      {
+        title: { en: 'Admin Moderation & Verified Reviews', id: 'Moderasi Admin & Ulasan Terverifikasi' },
+        description: {
+          en: 'Admins approve, reject, deactivate, or reactivate submitted villas with notes. Customers may submit one review per villa only after a checked_out stay, automatically recalculating villa.ulasan.',
+          id: 'Admin menyetujui, menolak, menonaktifkan, atau mengaktifkan kembali vila dengan catatan. Customer hanya dapat mengirim satu ulasan per vila setelah status checked_out, yang otomatis memperbarui rata-rata villa.ulasan.',
+        },
+        roleScope: { en: 'Admin · Customer', id: 'Admin · Customer' },
+      },
+    ],
+    contribution: {
+      summary: {
+        en: 'Served as the Primary Developer in a 4-person academic team, designing and implementing the Laravel backend architecture, MySQL schema, payment and map integrations, and core customer/owner Blade interfaces.',
+        id: 'Berperan sebagai Pengembang Utama dalam tim akademik beranggotakan 4 orang, merancang dan mengimplementasikan arsitektur backend Laravel, skema MySQL, integrasi pembayaran dan peta, serta antarmuka Blade inti customer/owner.',
+      },
+      highlights: [
+        {
+          en: 'Architected 3 separate authentication guards, 9 domain Eloquent models, and 18 controllers across Admin, Owner, and Frontend namespaces.',
+          id: 'Merancang 3 guard autentikasi terpisah, 9 model Eloquent domain, dan 18 controller pada namespace Admin, Owner, dan Frontend.',
+        },
+        {
+          en: 'Implemented booking overlap validation, Midtrans Snap sandbox checkout & webhook handling, and the every-minute pemesanan:auto-update scheduler command.',
+          id: 'Mengimplementasikan validasi tumpang tindih booking, checkout & webhook Midtrans Snap sandbox, serta perintah scheduler pemesanan:auto-update yang berjalan setiap menit.',
+        },
+        {
+          en: 'Integrated Flatpickr date-range locking, Leaflet 1.9 map pins with Nominatim geocoding, and Bootstrap 5 responsive Blade layouts for customer and owner flows.',
+          id: 'Mengintegrasikan penguncian tanggal Flatpickr, peta Leaflet 1.9 dengan geocoding Nominatim, serta tata letak Blade responsif Bootstrap 5 untuk alur customer dan owner.',
+        },
+      ],
+      excludedScope: {
+        en: 'Excludes the initial Admin UI implementation (handled separately), manual QA testing (2 QA testers), and formal project documentation & reports (1 documentation writer).',
+        id: 'Tidak mencakup implementasi awal UI Admin (ditangani terpisah), pengujian QA manual (2 penguji QA), serta penyusunan dokumentasi & laporan proyek formal (1 penulis dokumentasi).',
+      },
+    },
+    team: [
+      {
+        role: { en: 'Main Developer (Dhaniel)', id: 'Pengembang Utama (Dhaniel)' },
+        count: 1,
+        focus: {
+          en: 'Backend architecture, MySQL schema, Midtrans & map integrations, and core Blade implementation (excluding initial Admin UI).',
+          id: 'Arsitektur backend, skema MySQL, integrasi Midtrans & peta, serta implementasi Blade inti (di luar UI Admin awal).',
+        },
+      },
+      {
+        role: { en: 'QA Testers', id: 'Penguji QA' },
+        count: 2,
+        focus: {
+          en: 'Manual workflow verification, edge-case testing across user roles, and defect reporting.',
+          id: 'Verifikasi alur kerja manual, pengujian kasus tepi lintas peran, dan pelaporan temuan bug.',
+        },
+      },
+      {
+        role: { en: 'Documentation & Report Writer', id: 'Penulis Dokumentasi & Laporan' },
+        count: 1,
+        focus: {
+          en: 'Academic project reports, feature documentation, and user flow guides.',
+          id: 'Laporan proyek akademik, dokumentasi fitur, dan panduan alur pengguna.',
+        },
+      },
+    ],
+    architectureStats: [
+      { label: { en: 'Auth Guards', id: 'Guard Auth' }, value: '3' },
+      { label: { en: 'Domain Models', id: 'Model Domain' }, value: '9' },
+      { label: { en: 'Domain Tables', id: 'Tabel Domain' }, value: '9' },
+      { label: { en: 'Controllers', id: 'Controller' }, value: '18' },
+      { label: { en: 'Cron Scheduler', id: 'Scheduler Cron' }, value: '1' },
+      { label: { en: 'Payment Window', id: 'Batas Bayar' }, value: '30m' },
+    ],
+    technicalHighlights: [
+      {
+        en: 'Automated lifecycle command (pemesanan:auto-update) scheduled every minute in Kernel.php: cancels overdue menunggu bookings, marks paid H+1 no-shows as checked_out, and auto-checks out stays past checkout date.',
+        id: 'Perintah siklus hidup otomatis (pemesanan:auto-update) dijadwalkan tiap menit di Kernel.php: membatalkan pesanan menunggu yang kedaluwarsa, menandai pesanan dibayar yang tidak hadir H+1 sebagai checked_out, dan melakukan checkout otomatis setelah tanggal selesai.',
+      },
+      {
+        en: 'Server-side reservation enforcement via Villa::isBookedBetween() and Villa::getBookedDates(), paired with Eloquent scopes (aktif, expired) on Pemesanan.',
+        id: 'Validasi reservasi sisi server melalui Villa::isBookedBetween() dan Villa::getBookedDates(), dipadukan dengan Eloquent scope (aktif, expired) pada model Pemesanan.',
+      },
+      {
+        en: 'Verified-stay reviews enforced via checked_out status check and composite uniqueness UQ(id_villa, id_customer), updating villa.ulasan averages with updateOrCreate().',
+        id: 'Ulasan terverifikasi ditegakkan lewat pengecekan status checked_out dan keunikan komposit UQ(id_villa, id_customer), memperbarui rata-rata villa.ulasan dengan updateOrCreate().',
+      },
+      {
+        en: 'Asia/Jakarta timezone configured cleanly so booking dates, payment deadlines, and scheduler transitions stay consistent for Indonesian stays.',
+        id: 'Zona waktu Asia/Jakarta dikonfigurasi konsisten agar tanggal pemesanan, batas waktu pembayaran, dan transisi scheduler selaras untuk penginapan di Indonesia.',
+      },
+    ],
+    engineeringReflections: [
+      {
+        en: 'Concurrency safety: Wrap booking overlap checks and record inserts inside DB::transaction() with row-level lockForUpdate() to prevent race-condition double bookings.',
+        id: 'Keamanan konkurensi: Bungkus pengecekan bentrok tanggal dan penyimpanan reservasi dalam DB::transaction() dengan lockForUpdate() untuk mencegah double booking saat permintaan bersamaan.',
+      },
+      {
+        en: 'Webhook & config hardening: Use constant-time hash_equals() for Midtrans SHA-512 signature checks, move direct env() reads into dedicated config/ files, and document payment keys in .env.example with a config-driven isProduction flag.',
+        id: 'Penguatan webhook & konfigurasi: Gunakan hash_equals() untuk verifikasi tanda tangan SHA-512 Midtrans, pindahkan pembacaan env() ke file config/, dan dokumentasikan kunci pembayaran di .env.example dengan flag isProduction berbasis config.',
+      },
+      {
+        en: 'Strict schema parity: Add explicit database-level foreign keys (e.g., villa.id_owner, ulasan.id_customer) and a UNIQUE index on detail_pemesanan.id_pemesanan so DB constraints always match Eloquent relationships, keeping migrations as the single source of truth.',
+        id: 'Konsistensi skema ketat: Tambahkan foreign key eksplisit di level basis data (seperti villa.id_owner, ulasan.id_customer) serta indeks UNIQUE pada detail_pemesanan.id_pemesanan agar constraint DB selalu selaras dengan relasi Eloquent.',
+      },
+      {
+        en: 'Linux deployment parity & automated tests: Standardize lowercase Blade filenames (e.g., owner login view) for case-sensitive Linux servers, add explicit /admin* redirect handling in Authenticate middleware, and expand automated tests beyond default ExampleTest.',
+        id: 'Kesiapan server Linux & pengujian otomatis: Standarkan penamaan huruf kecil pada file Blade untuk server Linux yang case-sensitive, tambahkan pengalihan /admin* pada middleware Authenticate, dan tambah pengujian otomatis melampaui ExampleTest bawaan.',
+      },
+    ],
+    erdTables: [
+      {
+        name: 'admin',
+        role: { en: 'Platform moderators', id: 'Moderator platform' },
+        columns: [
+          { name: 'id_admin', type: 'BIGINT', key: 'PK' },
+          { name: 'nama', type: 'VARCHAR' },
+          { name: 'email', type: 'VARCHAR', key: 'UK' },
+          { name: 'password', type: 'VARCHAR' },
+          { name: 'remember_token', type: 'VARCHAR' },
+        ],
+      },
+      {
+        name: 'owner',
+        role: { en: 'Villa property owners', id: 'Pemilik properti vila' },
+        columns: [
+          { name: 'id_owner', type: 'BIGINT', key: 'PK' },
+          { name: 'nama', type: 'VARCHAR' },
+          { name: 'email', type: 'VARCHAR', key: 'UK' },
+          { name: 'phone', type: 'VARCHAR' },
+          { name: 'nik', type: 'CHAR(16)' },
+          { name: 'alamat / foto', type: 'VARCHAR', note: 'migration' },
+        ],
+      },
+      {
+        name: 'customer',
+        role: { en: 'Registered villa guests', id: 'Tamu terdaftar' },
+        columns: [
+          { name: 'id_customer', type: 'BIGINT', key: 'PK' },
+          { name: 'nama', type: 'VARCHAR' },
+          { name: 'email', type: 'VARCHAR', key: 'UK' },
+          { name: 'phone', type: 'VARCHAR' },
+          { name: 'tanggal_lahir', type: 'DATE' },
+          { name: 'foto', type: 'VARCHAR' },
+        ],
+      },
+      {
+        name: 'villa',
+        role: { en: 'Property catalog & coordinates', id: 'Katalog properti & koordinat' },
+        columns: [
+          { name: 'id_villa', type: 'BIGINT', key: 'PK' },
+          { name: 'id_owner', type: 'BIGINT', key: 'LFK', note: 'nullable, logical' },
+          { name: 'nama_villa', type: 'VARCHAR' },
+          { name: 'kota / kecamatan', type: 'VARCHAR' },
+          { name: 'latitude / longitude', type: 'DECIMAL' },
+          { name: 'harga / kapasitas', type: 'INT' },
+          { name: 'status', type: 'ENUM', note: 'pending|disetujui|ditolak|nonaktif' },
+          { name: 'ulasan / tersedia', type: 'DECIMAL / BOOL' },
+        ],
+      },
+      {
+        name: 'fasilitas_villa',
+        role: { en: 'Villa amenities list', id: 'Daftar fasilitas vila' },
+        columns: [
+          { name: 'id_fasilitas', type: 'BIGINT', key: 'PK' },
+          { name: 'id_villa', type: 'BIGINT', key: 'FK', note: 'CASCADE' },
+          { name: 'fasilitas', type: 'VARCHAR' },
+        ],
+      },
+      {
+        name: 'dokumen_villa',
+        role: { en: 'Photos & verification files', id: 'Foto & berkas verifikasi' },
+        columns: [
+          { name: 'id_dokumen_villa', type: 'BIGINT', key: 'PK' },
+          { name: 'id_villa', type: 'BIGINT', key: 'FK', note: 'CASCADE' },
+          { name: 'id_owner', type: 'BIGINT', key: 'LFK', note: 'nullable' },
+          { name: 'file_path', type: 'VARCHAR' },
+          { name: 'status', type: 'ENUM', note: 'pending|disetujui|ditolak' },
+        ],
+      },
+      {
+        name: 'pemesanan',
+        role: { en: 'Reservation header & status', id: 'Header reservasi & status' },
+        columns: [
+          { name: 'id_pemesanan', type: 'BIGINT', key: 'PK' },
+          { name: 'id_villa', type: 'BIGINT', key: 'FK', note: 'CASCADE' },
+          { name: 'id_customer', type: 'BIGINT', key: 'FK', note: 'CASCADE' },
+          { name: 'metode_pembayaran', type: 'VARCHAR', note: 'tunai / midtrans' },
+          { name: 'status', type: 'ENUM', note: 'menunggu|dibayar|checked_in|checked_out|dibatalkan' },
+          { name: 'expires_at', type: 'TIMESTAMP', note: '+30m window' },
+        ],
+      },
+      {
+        name: 'detail_pemesanan',
+        role: { en: 'Stay dates & subtotal', id: 'Tanggal inap & subtotal' },
+        columns: [
+          { name: 'id_detail', type: 'BIGINT', key: 'PK' },
+          { name: 'id_pemesanan', type: 'BIGINT', key: 'FK', note: '1:1 in Eloquent' },
+          { name: 'id_pembayaran', type: 'VARCHAR', note: 'nullable ref' },
+          { name: 'tanggal_checkin', type: 'DATE' },
+          { name: 'tanggal_checkout', type: 'DATE' },
+          { name: 'harga_default / sub_total', type: 'DECIMAL' },
+        ],
+      },
+      {
+        name: 'ulasan',
+        role: { en: 'Post-checkout guest reviews', id: 'Ulasan tamu pasca-checkout' },
+        columns: [
+          { name: 'id_ulasan', type: 'BIGINT', key: 'PK' },
+          { name: 'id_villa', type: 'BIGINT', key: 'FK', note: 'CASCADE' },
+          { name: 'id_customer', type: 'BIGINT', key: 'LFK', note: 'UQ(villa, customer)' },
+          { name: 'rating', type: 'TINYINT' },
+          { name: 'komentar', type: 'TEXT' },
+        ],
+      },
+    ],
+    erdRelationships: [
+      { from: 'owner', to: 'villa', cardinality: '1 : N', kind: 'logical-fk', label: 'id_owner (nullable)' },
+      { from: 'villa', to: 'fasilitas_villa', cardinality: '1 : N', kind: 'db-fk', label: 'id_villa · CASCADE' },
+      { from: 'villa', to: 'dokumen_villa', cardinality: '1 : N', kind: 'db-fk', label: 'id_villa · CASCADE' },
+      { from: 'owner', to: 'dokumen_villa', cardinality: '1 : N', kind: 'logical-fk', label: 'id_owner (nullable)' },
+      { from: 'villa', to: 'pemesanan', cardinality: '1 : N', kind: 'db-fk', label: 'id_villa · CASCADE' },
+      { from: 'customer', to: 'pemesanan', cardinality: '1 : N', kind: 'db-fk', label: 'id_customer · CASCADE' },
+      { from: 'pemesanan', to: 'detail_pemesanan', cardinality: '1 : 1', kind: 'db-fk', label: 'id_pemesanan · CASCADE' },
+      { from: 'villa', to: 'ulasan', cardinality: '1 : N', kind: 'db-fk', label: 'id_villa · CASCADE' },
+      { from: 'customer', to: 'ulasan', cardinality: '1 : N', kind: 'logical-fk', label: 'id_customer · UQ(villa, customer)' },
+    ],
+    screenshots: [
+      {
+        id: 'inapin-landing',
+        label: { en: 'Landing Page', id: 'Halaman Utama (Landing Page)' },
+        caption: {
+          en: 'Screenshot placeholder — public entry page and quick villa search bar.',
+          id: 'Placeholder tangkapan layar — halaman publik utama dan pencarian cepat vila.',
+        },
+        imageUrl: undefined,
+      },
+      {
+        id: 'inapin-auth',
+        label: { en: 'Login & Registration', id: 'Login & Registrasi' },
+        caption: {
+          en: 'Screenshot placeholder — customer, owner, and admin role authentication views.',
+          id: 'Placeholder tangkapan layar — tampilan autentikasi untuk peran customer, owner, dan admin.',
+        },
+        imageUrl: undefined,
+      },
+      {
+        id: 'inapin-catalog',
+        label: { en: 'Villa Catalog', id: 'Katalog Vila' },
+        caption: {
+          en: 'Screenshot placeholder — approved listings with date, location, price, capacity, and rating filters.',
+          id: 'Placeholder tangkapan layar — daftar vila disetujui dengan filter tanggal, lokasi, harga, kapasitas, dan rating.',
+        },
+        imageUrl: undefined,
+      },
+      {
+        id: 'inapin-details',
+        label: { en: 'Villa Details', id: 'Detail Vila' },
+        caption: {
+          en: 'Screenshot placeholder — gallery, facilities, verified reviews, and Leaflet location map.',
+          id: 'Placeholder tangkapan layar — galeri, fasilitas, ulasan terverifikasi, dan peta lokasi Leaflet.',
+        },
+        imageUrl: undefined,
+      },
+      {
+        id: 'inapin-booking',
+        label: { en: 'Booking Interface', id: 'Antarmuka Booking' },
+        caption: {
+          en: 'Screenshot placeholder — Flatpickr date selection, overlap check, and Midtrans Snap sandbox checkout.',
+          id: 'Placeholder tangkapan layar — pemilih tanggal Flatpickr, cek bentrok tanggal, dan checkout Midtrans Snap sandbox.',
+        },
+        imageUrl: undefined,
+      },
+      {
+        id: 'inapin-customer-dashboard',
+        label: { en: 'Customer Dashboard', id: 'Dasbor Customer' },
+        caption: {
+          en: 'Screenshot placeholder — profile management, reservation history, payment status, and post-checkout reviews.',
+          id: 'Placeholder tangkapan layar — profil, riwayat reservasi, status pembayaran, dan ulasan pasca-checkout.',
+        },
+        imageUrl: undefined,
+      },
+      {
+        id: 'inapin-admin-dashboard',
+        label: { en: 'Admin Dashboard', id: 'Dasbor Admin' },
+        caption: {
+          en: 'Screenshot placeholder — villa approval queue, rejection notes, account management, and order overview.',
+          id: 'Placeholder tangkapan layar — antrean persetujuan vila, catatan penolakan, manajemen akun, dan ringkasan pesanan.',
+        },
+        imageUrl: undefined,
+      },
+      {
+        id: 'inapin-owner-dashboard',
+        label: { en: 'Owner Dashboard', id: 'Dasbor Owner' },
+        caption: {
+          en: 'Screenshot placeholder — villa CRUD, photo management, walk-in orders, and check-in/check-out controls.',
+          id: 'Placeholder tangkapan layar — CRUD vila, pengelolaan foto, pesanan walk-in, dan kontrol check-in/check-out.',
+        },
+        imageUrl: undefined,
+      },
+    ],
+  },
+
+  otherProjects: [
+    {
+      id: 'jasa-rumahan',
+      name: 'jasa-rumahan',
+      category: {
+        en: 'Full-Stack Monorepo · Laravel & Flutter',
+        id: 'Monorepo Full-Stack · Laravel & Flutter',
+      },
+      status: {
+        en: 'In Development',
+        id: 'Tahap Pengembangan',
+      },
+      description: {
+        en: 'An active full-stack monorepo combining a Laravel backend with separate Flutter customer and service-partner (mitra) applications plus shared core packages for home services.',
+        id: 'Monorepo full-stack aktif yang menggabungkan backend Laravel dengan aplikasi Flutter terpisah untuk pelanggan dan mitra beserta paket inti bersama untuk layanan rumahan.',
+      },
+      technologies: ['Laravel', 'PHP', 'MySQL', 'Flutter', 'Dart'],
+      highlights: [
+        {
+          en: 'Structured Laravel backend directory with models, controllers, migrations, views, and tests.',
+          id: 'Direktori backend Laravel terstruktur berisi model, controller, migrasi, view, dan pengujian.',
+        },
+        {
+          en: 'Multi-app Flutter workspace: apps/customer_app, apps/mitra_app, and shared packages/core.',
+          id: 'Workspace Flutter multi-aplikasi: apps/customer_app, apps/mitra_app, dan paket bersama packages/core.',
+        },
+        {
+          en: 'Repository includes architecture documentation and API specifications alongside ongoing commits.',
+          id: 'Repositori dilengkapi dokumentasi arsitektur dan spesifikasi API seiring pengembangan berjalan.',
+        },
+      ],
+      contribution: {
+        en: 'Public repository under github.com/NielTur currently in active development.',
+        id: 'Repositori publik di github.com/NielTur yang saat ini masih dalam tahap pengembangan aktif.',
+      },
+      repositoryUrl: 'https://github.com/NielTur/jasa-rumahan',
+    },
+    {
+      id: 'portofolio',
+      name: 'Portofolio',
+      category: {
+        en: 'Personal & Developer Website',
+        id: 'Situs Portofolio Pribadi & Developer',
+      },
+      status: {
+        en: 'Live',
+        id: 'Aktif',
+      },
+      description: {
+        en: 'This personal and developer portfolio built with React 18, TypeScript, and Vite — featuring a dark-first cobalt editorial theme, light/dark & EN/ID toggles, client-side routing for the INAPIN case study, and honest live GitHub API integration.',
+        id: 'Situs portofolio pribadi dan developer ini dibangun dengan React 18, TypeScript, dan Vite — menghadirkan tema editorial kobalt dark-first, toggle light/dark & EN/ID, routing sisi klien untuk studi kasus INAPIN, serta integrasi GitHub API langsung yang jujur.',
+      },
+      technologies: ['React 18', 'TypeScript', 'Vite', 'CSS Tokens', 'GitHub API'],
+      highlights: [
+        {
+          en: 'Zero-dependency History API routing with lazy-loaded /projects/inapin case study page.',
+          id: 'Routing History API tanpa dependensi tambahan dengan halaman studi kasus /projects/inapin lazy-loaded.',
+        },
+        {
+          en: '14 verified credentials with category filtering, privacy-safe HKI metadata, and accessible modal previews.',
+          id: '14 sertifikat terverifikasi dengan filter kategori, metadata HKI aman privasi, dan pratinjau modal aksesibel.',
+        },
+        {
+          en: 'Dark-first responsive layout tuned from 360px mobile to 1440px desktop with reduced-motion support.',
+          id: 'Tata letak responsif dark-first dari mobile 360px hingga desktop 1440px dengan dukungan reduced-motion.',
+        },
+      ],
+      contribution: {
+        en: 'Designed, configured, and deployed to Vercel as Dhaniel Faturahman’s primary online portfolio.',
+        id: 'Dirancang, dikonfigurasi, dan dideploy ke Vercel sebagai portofolio online utama Dhaniel Faturahman.',
+      },
+      repositoryUrl: 'https://github.com/NielTur/Portofolio',
+      liveUrl: 'https://niel-porto.vercel.app',
     },
   ],
 
@@ -302,7 +957,7 @@ export const portfolioConfig: PortfolioConfig = {
       issueDate: '2026-12',
       credentialId: 'CREDLY-pNFj5lPJ',
       credentialUrl: 'https://www.credly.com/go/pNFj5lPJ',
-      documentUrl: './certificates/ibm-build-ai-agent-credly-2026.pdf',
+      documentUrl: 'certificates/ibm-build-ai-agent-credly-2026.pdf',
       category: 'ai',
       skills: ['AI Agents', 'IBM SkillsBuild', 'LLM', 'Agentic AI'],
       description: {
@@ -336,7 +991,7 @@ export const portfolioConfig: PortfolioConfig = {
       issuer: 'PHP Indonesia (PHPID) × Universitas BSI',
       issueDate: '2025-07',
       credentialId: 'PHPID-UBSI-DB-2025',
-      documentUrl: './certificates/phpid-ubsi-sistem-basis-data-2025.pdf',
+      documentUrl: 'certificates/phpid-ubsi-sistem-basis-data-2025.pdf',
       category: 'backend',
       skills: ['Database Systems', 'MySQL', 'PHP', 'Relational Modeling'],
       description: {
@@ -353,7 +1008,7 @@ export const portfolioConfig: PortfolioConfig = {
       issuer: 'ASEAN Foundation · Google.org',
       issueDate: '2026-07',
       credentialId: 'AICLASS-ASEAN-2026',
-      documentUrl: './certificates/asean-ai-ready-2026.pdf',
+      documentUrl: 'certificates/asean-ai-ready-2026.pdf',
       category: 'ai',
       skills: ['Generative AI', 'AI Prompts', 'AI Ethics & Safety', 'AI Tools'],
       description: {
@@ -370,7 +1025,7 @@ export const portfolioConfig: PortfolioConfig = {
       issuer: 'Universitas Bina Sarana Informatika × BSSN',
       issueDate: '2026-07',
       credentialId: 'UBSI-BOOTCAMP-IT-2026',
-      documentUrl: './certificates/ubsi-bssn-bootcamp-it-2026.pdf',
+      documentUrl: 'certificates/ubsi-bssn-bootcamp-it-2026.pdf',
       category: 'security',
       skills: ['Cybersecurity', 'IT Bootcamp', 'BSSN', 'Information Systems'],
       description: {
@@ -387,7 +1042,7 @@ export const portfolioConfig: PortfolioConfig = {
       issuer: 'IBM SkillsBuild',
       issueDate: '2026-12',
       credentialId: 'ALM-COURSE_3946359',
-      documentUrl: './certificates/ibm-intelligent-by-design-ai-agent-2026.pdf',
+      documentUrl: 'certificates/ibm-intelligent-by-design-ai-agent-2026.pdf',
       category: 'ai',
       skills: ['AI Agent Design', 'Agentic Architecture', '3h 30m'],
       description: {
@@ -404,7 +1059,7 @@ export const portfolioConfig: PortfolioConfig = {
       issuer: 'IBM SkillsBuild',
       issueDate: '2026-12',
       credentialId: 'ALM-COURSE_4058915',
-      documentUrl: './certificates/ibm-intro-llm-2026.pdf',
+      documentUrl: 'certificates/ibm-intro-llm-2026.pdf',
       category: 'ai',
       skills: ['Large Language Models', 'NLP', 'Generative AI'],
       description: {
@@ -421,7 +1076,7 @@ export const portfolioConfig: PortfolioConfig = {
       issuer: 'IBM SkillsBuild',
       issueDate: '2026-12',
       credentialId: 'ALM-COURSE_4089710',
-      documentUrl: './certificates/ibm-build-ai-agent-bob-2026.pdf',
+      documentUrl: 'certificates/ibm-build-ai-agent-bob-2026.pdf',
       category: 'ai',
       skills: ['IBM Bob', 'AI Agents', 'AI Dev Workflow'],
       description: {
@@ -438,7 +1093,7 @@ export const portfolioConfig: PortfolioConfig = {
       issuer: 'IBM SkillsBuild',
       issueDate: '2026-12',
       credentialId: 'ALM-COURSE_4071307',
-      documentUrl: './certificates/ibm-lab-troubleshoot-bob-2026.pdf',
+      documentUrl: 'certificates/ibm-lab-troubleshoot-bob-2026.pdf',
       category: 'ai',
       skills: ['AI Debugging', 'Code Troubleshooting', 'IBM Bob'],
       description: {
@@ -455,7 +1110,7 @@ export const portfolioConfig: PortfolioConfig = {
       issuer: 'Universitas Bina Sarana Informatika (FTI)',
       issueDate: '2025-12',
       credentialId: 'UBSI-BRIN-2025',
-      documentUrl: './certificates/ubsi-brin-peneliti-muda-2025.pdf',
+      documentUrl: 'certificates/ubsi-brin-peneliti-muda-2025.pdf',
       category: 'seminar',
       skills: ['Applied Research', 'BRIN', 'Science & Technology'],
       description: {
@@ -472,7 +1127,7 @@ export const portfolioConfig: PortfolioConfig = {
       issuer: 'KLIK TEMPO · Tempo',
       issueDate: '2025-10',
       credentialId: 'TEMPO-KLIK-2025',
-      documentUrl: './certificates/tempo-news-coverage-journalist-2025.png',
+      documentUrl: 'certificates/tempo-news-coverage-journalist-2025.png',
       category: 'seminar',
       skills: ['Communication', 'Media Literacy', 'Editorial Writing'],
       description: {
@@ -489,7 +1144,7 @@ export const portfolioConfig: PortfolioConfig = {
       issuer: 'Universitas Bina Sarana Informatika (FTI)',
       issueDate: '2024-12',
       credentialId: 'UBSI-DIGITAL-2024',
-      documentUrl: './certificates/ubsi-transformasi-digital-2024.pdf',
+      documentUrl: 'certificates/ubsi-transformasi-digital-2024.pdf',
       category: 'seminar',
       skills: ['Digital Transformation', 'IT Ecosystem', 'Seminar'],
       description: {
@@ -506,7 +1161,7 @@ export const portfolioConfig: PortfolioConfig = {
       issuer: 'Universitas Bina Sarana Informatika (FTI)',
       issueDate: '2024-10',
       credentialId: 'UBSI-PASARMODAL-2024',
-      documentUrl: './certificates/ubsi-edukasi-pasar-modal-2024.pdf',
+      documentUrl: 'certificates/ubsi-edukasi-pasar-modal-2024.pdf',
       category: 'seminar',
       skills: ['Financial Literacy', 'Capital Market', 'Webinar'],
       description: {
@@ -523,7 +1178,7 @@ export const portfolioConfig: PortfolioConfig = {
       issuer: 'BSI Entrepreneur Center · UBSI',
       issueDate: '2024-10',
       credentialId: 'BEC-SWE-2024',
-      documentUrl: './certificates/ubsi-seminar-entrepreneur-2024.pdf',
+      documentUrl: 'certificates/ubsi-seminar-entrepreneur-2024.pdf',
       category: 'seminar',
       skills: ['Entrepreneurship', 'Business Mindset', 'Product Thinking'],
       description: {
@@ -538,196 +1193,54 @@ export const portfolioConfig: PortfolioConfig = {
       id: 'social-github',
       platform: 'github',
       name: 'GitHub',
-      arcana: 'THE FOOL',
-      rank: 'RANK MAX',
+      tag: { en: 'Code & Repos', id: 'Kode & Repo' },
+      roleLabel: { en: 'Primary', id: 'Utama' },
       handle: '@NielTur',
       url: 'https://github.com/NielTur',
       description: {
-        en: 'Source code, backend & web repositories, Flutter mobile experiments, and public push history.',
-        id: 'Kode sumber, repositori backend & web, eksperimen mobile Flutter, dan riwayat push publik.',
+        en: 'Inspect public repositories, Laravel & Flutter builds, commit history, and ongoing engineering work.',
+        id: 'Lihat repositori publik, proyek Laravel & Flutter, riwayat commit, dan pengembangan yang sedang berjalan.',
       },
     },
     {
       id: 'social-linkedin',
       platform: 'linkedin',
       name: 'LinkedIn',
-      arcana: 'THE EMPEROR',
-      rank: 'RANK 9',
+      tag: { en: 'Professional', id: 'Profesional' },
+      roleLabel: { en: 'Network', id: 'Jejaring' },
       handle: 'in/dhaniel-faturahman',
       url: 'https://www.linkedin.com/in/dhaniel-faturahman/',
       description: {
-        en: 'Professional profile, education background at UBSI, and direct connection for software & backend opportunities.',
-        id: 'Profil profesional, latar pendidikan di UBSI, dan koneksi langsung untuk peluang software & backend.',
+        en: 'Academic background at UBSI, credentials, and professional connection for internship and backend roles.',
+        id: 'Latar pendidikan di UBSI, sertifikasi, dan koneksi profesional untuk peluang magang serta peran backend.',
+      },
+    },
+    {
+      id: 'social-email',
+      platform: 'email',
+      name: 'Email',
+      tag: { en: 'Direct Inbox', id: 'Email Langsung' },
+      roleLabel: { en: 'Direct', id: 'Langsung' },
+      handle: 'dhanielfaturahman87@gmail.com',
+      url: 'mailto:dhanielfaturahman87@gmail.com',
+      copyValue: 'dhanielfaturahman87@gmail.com',
+      description: {
+        en: 'Reach out directly for internship inquiries, CV requests, technical interviews, or project collaboration.',
+        id: 'Hubungi langsung untuk informasi magang, permintaan CV, wawancara teknis, atau kolaborasi proyek.',
       },
     },
     {
       id: 'social-instagram',
       platform: 'instagram',
       name: 'Instagram',
-      arcana: 'THE STAR',
-      rank: 'RANK 8',
+      tag: { en: 'Personal', id: 'Pribadi' },
+      roleLabel: { en: 'Social', id: 'Sosial' },
       handle: '@nieltur_',
       url: 'https://www.instagram.com/nieltur_',
       description: {
-        en: 'Daily highlights, creative visuals, and casual updates outside of coding sessions.',
-        id: 'Aktivitas keseharian, visual kreatif, dan pembaruan santai di luar sesi ngoding.',
+        en: 'Personal updates, photography snippets, and everyday highlights outside of software development.',
+        id: 'Pembaruan pribadi, potongan visual, dan keseharian di luar aktivitas pengembangan perangkat lunak.',
       },
-    },
-  ],
-
-  fallbackGithubActivity: [
-    {
-      id: 'niel-push-1',
-      repoName: 'NielTur/Portofolio',
-      repoUrl: 'https://github.com/NielTur/Portofolio',
-      branch: 'main',
-      createdAt: recentIsoDate(0, 15, 20),
-      commitCount: 3,
-      commits: [
-        {
-          sha: 'c4e91a2',
-          message: 'feat: personalize Blue Persona portfolio for Dhaniel Faturahman',
-          url: 'https://github.com/NielTur/Portofolio',
-        },
-        {
-          sha: '8a3d0f1',
-          message: 'style(hero): integrate transparent blue editorial portrait framing',
-          url: 'https://github.com/NielTur/Portofolio',
-        },
-      ],
-    },
-    {
-      id: 'niel-push-2',
-      repoName: 'NielTur/Inapin',
-      repoUrl: 'https://github.com/NielTur/Inapin',
-      branch: 'main',
-      createdAt: recentIsoDate(2, 19, 10),
-      commitCount: 3,
-      commits: [
-        {
-          sha: '7b2f4e9',
-          message: 'feat(booking): refine villa availability validation and transaction status',
-          url: 'https://github.com/NielTur/Inapin',
-        },
-        {
-          sha: '3e1c9d4',
-          message: 'fix(auth): improve Laravel middleware redirect flow for reservation checkout',
-          url: 'https://github.com/NielTur/Inapin',
-        },
-      ],
-    },
-    {
-      id: 'niel-push-3',
-      repoName: 'NielTur/jasa-rumahan',
-      repoUrl: 'https://github.com/NielTur/jasa-rumahan',
-      branch: 'main',
-      createdAt: recentIsoDate(4, 14, 35),
-      commitCount: 2,
-      commits: [
-        {
-          sha: '5d9a1b6',
-          message: 'feat(flutter): polish home service category cards and booking screen',
-          url: 'https://github.com/NielTur/jasa-rumahan',
-        },
-        {
-          sha: '1f8e2c0',
-          message: 'refactor(dart): clean up service model state handling',
-          url: 'https://github.com/NielTur/jasa-rumahan',
-        },
-      ],
-    },
-    {
-      id: 'niel-push-4',
-      repoName: 'NielTur/tokoweb',
-      repoUrl: 'https://github.com/NielTur/tokoweb',
-      branch: 'main',
-      createdAt: recentIsoDate(7, 20, 45),
-      commitCount: 2,
-      commits: [
-        {
-          sha: '9c4b7a3',
-          message: 'feat(catalog): enhance product filter interactions and responsive layout',
-          url: 'https://github.com/NielTur/tokoweb',
-        },
-      ],
-    },
-  ],
-
-  fallbackGithubProjects: [
-    {
-      id: 'niel-repo-inapin',
-      name: 'Inapin',
-      description: {
-        en: 'Villa reservation web application built with Laravel and MySQL featuring user authentication, data management, booking flows, and transaction tracking.',
-        id: 'Aplikasi web reservasi vila berbasis Laravel dan MySQL dengan fitur autentikasi pengguna, pengelolaan data, alur pemesanan, serta manajemen transaksi.',
-      },
-      htmlUrl: 'https://github.com/NielTur/Inapin',
-      language: 'Blade',
-      stargazersCount: 0,
-      forksCount: 0,
-      topics: ['laravel', 'php', 'mysql', 'blade', 'reservation'],
-      updatedAt: recentIsoDate(2, 19, 10),
-      featured: false,
-    },
-    {
-      id: 'niel-repo-jasa-rumahan',
-      name: 'jasa-rumahan',
-      description: {
-        en: 'Cross-platform home services mobile application developed with Dart and Flutter for browsing and ordering everyday household services.',
-        id: 'Aplikasi mobile layanan jasa rumahan lintas platform yang dikembangkan dengan Dart dan Flutter untuk menelusuri dan memesan layanan harian.',
-      },
-      htmlUrl: 'https://github.com/NielTur/jasa-rumahan',
-      language: 'Dart',
-      stargazersCount: 0,
-      forksCount: 0,
-      topics: ['flutter', 'dart', 'mobile-app'],
-      updatedAt: recentIsoDate(4, 14, 35),
-      featured: false,
-    },
-    {
-      id: 'niel-repo-tokoweb',
-      name: 'tokoweb',
-      description: {
-        en: 'Web storefront project built with JavaScript and HTML focusing on clean product presentation and interactive browsing.',
-        id: 'Proyek toko web berbasis JavaScript dan HTML yang berfokus pada tampilan produk yang rapi dan pengalaman penelusuran interaktif.',
-      },
-      htmlUrl: 'https://github.com/NielTur/tokoweb',
-      language: 'JavaScript',
-      stargazersCount: 0,
-      forksCount: 0,
-      topics: ['javascript', 'html', 'web'],
-      updatedAt: recentIsoDate(7, 20, 45),
-      featured: false,
-    },
-    {
-      id: 'niel-repo-ea',
-      name: 'EA',
-      description: {
-        en: 'PHP web and backend development project exploring server-side logic and structured application workflows.',
-        id: 'Proyek pengembangan web dan backend menggunakan PHP yang mengeksplorasi logika server-side dan alur aplikasi terstruktur.',
-      },
-      htmlUrl: 'https://github.com/NielTur/EA',
-      language: 'PHP',
-      stargazersCount: 0,
-      forksCount: 0,
-      topics: ['php', 'backend', 'web'],
-      updatedAt: recentIsoDate(9, 13, 0),
-      featured: false,
-    },
-    {
-      id: 'niel-repo-portofolio',
-      name: 'Portofolio',
-      description: {
-        en: 'Personal developer portfolio built with React, TypeScript, and Vite featuring Blue Persona UI, EN/ID localization, and live GitHub integration.',
-        id: 'Portofolio developer pribadi berbasis React, TypeScript, dan Vite dengan antarmuka Blue Persona, dukungan dwibahasa EN/ID, serta integrasi GitHub langsung.',
-      },
-      htmlUrl: 'https://github.com/NielTur/Portofolio',
-      language: 'TypeScript',
-      stargazersCount: 0,
-      forksCount: 0,
-      topics: ['react', 'typescript', 'vite', 'portfolio'],
-      updatedAt: recentIsoDate(0, 15, 20),
-      featured: false,
     },
   ],
 };

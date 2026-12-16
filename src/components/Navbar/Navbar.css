@@ -1,37 +1,39 @@
+/* ==========================================================================
+   STICKY NAVIGATION BAR — DARK-FIRST DESIGN
+   Palette: #050B1A / #08152B / #0C1C35 / #176BFF / #00D9FF / #F4F7FF / #A8B6CC
+   Light Mode overrides are scoped under [data-theme='light'].
+   ========================================================================== */
 .p3-nav {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 100;
-  height: var(--nav-height, 68px);
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  height: var(--nav-height, 72px);
+  color: var(--text-primary, #F4F7FF);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Editorial white blend while resting at top over Ryo hero */
-.p3-nav--editorial {
-  background-color: rgba(255, 255, 255, 0.9);
+.p3-nav--top {
+  background-color: rgba(5, 11, 26, 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(10, 16, 36, 0.09);
-  color: var(--ink-dark, #0a1024);
+  border-bottom: 1px solid var(--border-subtle, rgba(0, 217, 255, 0.16));
 }
 
-/* Persona 3 Reload deep cobalt/navy glass once scrolled */
 .p3-nav--scrolled {
+  --accent-cyan: #00D9FF;
   background: linear-gradient(
     90deg,
-    rgba(4, 13, 38, 0.94) 0%,
-    rgba(7, 25, 74, 0.92) 55%,
-    rgba(4, 13, 38, 0.95) 100%
+    rgba(5, 11, 26, 0.96) 0%,
+    rgba(8, 21, 43, 0.95) 55%,
+    rgba(5, 11, 26, 0.97) 100%
   );
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 2px solid var(--p3-electric, #00b8ff);
-  box-shadow: 0 10px 30px rgba(4, 13, 38, 0.45);
-  color: var(--ink-light, #f4f8ff);
+  border-bottom: 2px solid var(--accent-cyan, #00D9FF);
+  box-shadow: 0 10px 30px rgba(2, 6, 18, 0.5);
+  color: #F4F7FF;
 }
 
 .p3-nav--scrolled::after {
@@ -39,22 +41,22 @@
   position: absolute;
   left: 0;
   bottom: -4px;
-  width: 240px;
+  width: 220px;
   height: 4px;
-  background: linear-gradient(90deg, var(--p3-cyan, #24e5ff), var(--p3-royal, #1d5cff));
+  background: linear-gradient(90deg, var(--accent-cyan, #00D9FF), var(--accent-blue, #176BFF));
   clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
   pointer-events: none;
 }
 
 .p3-nav__inner {
-  max-width: 1240px;
+  max-width: var(--container-max, 1240px);
   height: 100%;
   margin: 0 auto;
-  padding: 0 clamp(16px, 3vw, 40px);
+  padding: 0 clamp(14px, 3vw, 40px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
 }
 
 /* ==========================================================================
@@ -63,38 +65,30 @@
 .p3-nav__brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   text-decoration: none;
-  color: inherit;
+  color: #F4F7FF;
   flex-shrink: 0;
-}
-
-.p3-nav--scrolled .p3-nav__brand {
-  color: var(--ink-light, #f4f8ff);
 }
 
 .p3-nav__brand-slash {
   display: inline-block;
-  width: 9px;
-  height: 24px;
-  background-color: var(--ryo-blue, #3b62ff);
+  width: 8px;
+  height: 22px;
+  background-color: var(--accent-cyan, #00D9FF);
   transform: skewX(-16deg);
-  transition: background-color 0.25s ease, transform 0.2s ease;
-}
-
-.p3-nav--scrolled .p3-nav__brand-slash {
-  background-color: var(--p3-cyan, #24e5ff);
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .p3-nav__brand:hover .p3-nav__brand-slash {
-  background-color: var(--p3-accent-pink, #ff1e6e);
+  background-color: var(--accent-blue, #176BFF);
   transform: skewX(-16deg) scaleY(1.1);
 }
 
 .p3-nav__brand-name {
   font-family: var(--font-heading, 'Barlow Condensed', sans-serif);
   font-weight: 800;
-  font-size: 1.38rem;
+  font-size: 1.36rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1;
@@ -102,27 +96,23 @@
 
 .p3-nav__brand-tag {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   padding: 2px 6px;
   clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
-  background-color: rgba(59, 98, 255, 0.12);
-  color: var(--ryo-blue, #3b62ff);
-}
-
-.p3-nav--scrolled .p3-nav__brand-tag {
-  background-color: rgba(0, 184, 255, 0.16);
-  color: var(--p3-cyan, #24e5ff);
+  background-color: rgba(0, 217, 255, 0.14);
+  color: var(--accent-cyan, #00D9FF);
 }
 
 /* ==========================================================================
-   DESKTOP PERSONA COMMAND LINKS
+   DESKTOP NAVIGATION LINKS (Zero-lag active contrast sync)
    ========================================================================== */
 .p3-nav__links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
+  min-width: 0;
 }
 
 .p3-nav__link {
@@ -130,31 +120,29 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 7px 14px;
+  padding: 7px 12px;
   text-decoration: none;
-  color: inherit;
+  color: rgba(244, 247, 255, 0.86);
   font-family: var(--font-heading, 'Barlow Condensed', sans-serif);
   font-weight: 800;
-  font-size: 0.98rem;
-  letter-spacing: 0.06em;
+  font-size: 0.96rem;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
+  white-space: nowrap;
   isolation: isolate;
   transition: transform 0.16s ease;
 }
 
-/* Persona 3 Reload sharp angled slash plate behind link */
 .p3-nav__link-bg {
   position: absolute;
   inset: 1px 0;
   z-index: -1;
   clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
-  background-color: transparent;
-  transform: scaleX(0.92);
+  background: rgba(0, 217, 255, 0.18);
+  transform: scaleX(0.94);
   opacity: 0;
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease;
 }
 
-/* Razor pink trailing edge on active / hover (Persona 3 Reload signature flash) */
 .p3-nav__link-bg::after {
   content: '';
   position: absolute;
@@ -162,7 +150,7 @@
   right: 0;
   width: 5px;
   height: 100%;
-  background-color: var(--p3-accent-pink, #ff1e6e);
+  background-color: #F4F7FF;
   opacity: 0;
 }
 
@@ -171,84 +159,36 @@
   transform: skewX(-8deg);
 }
 
-/* Hover over editorial white navbar */
-.p3-nav--editorial .p3-nav__link:hover,
-.p3-nav--editorial .p3-nav__link:focus-visible {
-  color: var(--ryo-blue, #3b62ff);
+.p3-nav__link:hover,
+.p3-nav__link:focus-visible {
+  color: #F4F7FF;
   transform: translateY(-1px);
 }
 
-.p3-nav--editorial .p3-nav__link:hover .p3-nav__link-bg,
-.p3-nav--editorial .p3-nav__link:focus-visible .p3-nav__link-bg {
-  opacity: 1;
-  transform: scaleX(1);
-  background-color: rgba(59, 98, 255, 0.1);
-}
-
-/* Active state over editorial white navbar */
-.p3-nav--editorial .p3-nav__link--active,
-.p3-nav--editorial .p3-nav__link--active:hover,
-.p3-nav--editorial .p3-nav__link--active:focus-visible {
-  color: #ffffff;
-}
-
-.p3-nav--editorial .p3-nav__link--active .p3-nav__link-bg {
-  opacity: 1;
-  transform: scaleX(1);
-  background-color: var(--ryo-blue, #3b62ff);
-}
-
-.p3-nav--editorial .p3-nav__link--active .p3-nav__link-bg::after {
-  opacity: 1;
-}
-
-/* Hover over scrolled Persona navy navbar */
-.p3-nav--scrolled .p3-nav__link {
-  color: rgba(244, 248, 255, 0.88);
-}
-
-.p3-nav--scrolled .p3-nav__link-bg {
-  background: rgba(0, 184, 255, 0.24);
-  transition: none;
-}
-
-.p3-nav--scrolled .p3-nav__link:hover,
-.p3-nav--scrolled .p3-nav__link:focus-visible {
-  color: #ffffff;
-  transform: translateY(-1px);
-}
-
-.p3-nav--scrolled .p3-nav__link:hover .p3-nav__link-bg,
-.p3-nav--scrolled .p3-nav__link:focus-visible .p3-nav__link-bg {
+.p3-nav__link:hover .p3-nav__link-bg,
+.p3-nav__link:focus-visible .p3-nav__link-bg {
   opacity: 1;
   transform: scaleX(1);
 }
 
-.p3-nav--scrolled .p3-nav__link:hover .p3-nav__link-bg::after,
-.p3-nav--scrolled .p3-nav__link:focus-visible .p3-nav__link-bg::after {
-  opacity: 1;
+.p3-nav__link--active,
+.p3-nav__link--active:hover,
+.p3-nav__link--active:focus-visible {
+  color: #050B1A;
 }
 
-/* Active state over scrolled Persona navy navbar */
-.p3-nav--scrolled .p3-nav__link--active,
-.p3-nav--scrolled .p3-nav__link--active:hover,
-.p3-nav--scrolled .p3-nav__link--active:focus-visible {
-  color: var(--p3-navy, #040d26);
-}
-
-.p3-nav--scrolled .p3-nav__link--active .p3-nav__link-bg {
+.p3-nav__link--active .p3-nav__link-bg {
   opacity: 1;
   transform: scaleX(1);
-  background: linear-gradient(95deg, var(--p3-cyan, #24e5ff) 0%, var(--p3-electric, #00b8ff) 100%);
+  background: linear-gradient(95deg, var(--accent-cyan, #00D9FF) 0%, var(--accent-blue, #176BFF) 100%);
 }
 
-.p3-nav--scrolled .p3-nav__link--active .p3-nav__link-bg::after {
+.p3-nav__link--active .p3-nav__link-bg::after {
   opacity: 1;
-  width: 6px;
 }
 
 /* ==========================================================================
-   RIGHT CONTROLS: EN / ID TOGGLE + MOBILE HAMBURGER
+   RIGHT CONTROLS: THEME + EN/ID + MOBILE MENU BUTTON
    ========================================================================== */
 .p3-nav__controls {
   display: inline-flex;
@@ -264,138 +204,169 @@
   width: 38px;
   height: 32px;
   padding: 0;
-  border: 1.5px solid var(--p3-cobalt, #0c33a8);
-  background-color: var(--surface-ice, #f3f7ff);
-  color: var(--p3-cobalt, #0c33a8);
+  border: 1.5px solid var(--accent-cyan, #00D9FF);
+  background-color: rgba(12, 28, 53, 0.85);
+  color: var(--accent-cyan, #00D9FF);
   clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
   cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.16s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .p3-nav__theme-btn:hover,
 .p3-nav__theme-btn:focus-visible {
   transform: translateY(-1px);
-  border-color: var(--p3-accent-pink, #ff1e6e);
-  background-color: var(--ryo-blue, #3b62ff);
-  color: #ffffff;
-}
-
-.p3-nav--scrolled .p3-nav__theme-btn {
-  background-color: rgba(12, 51, 168, 0.48);
-  border-color: var(--p3-electric, #00b8ff);
-  color: var(--p3-cyan, #24e5ff);
-}
-
-.p3-nav--scrolled .p3-nav__theme-btn:hover,
-.p3-nav--scrolled .p3-nav__theme-btn:focus-visible {
-  background-color: var(--p3-cyan, #24e5ff);
-  border-color: var(--p3-cyan, #24e5ff);
-  color: var(--p3-navy, #040d26);
+  background-color: var(--accent-cyan, #00D9FF);
+  color: #050B1A;
 }
 
 .p3-nav__lang-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 5px 12px;
-  border: 1.5px solid var(--p3-cobalt, #0c33a8);
-  background-color: var(--surface-ice, #f3f7ff);
-  color: var(--ink-dark, #0a1024);
+  padding: 4px 10px;
+  border: 1.5px solid var(--accent-cyan, #00D9FF);
+  background-color: rgba(12, 28, 53, 0.85);
+  color: var(--text-secondary, #A8B6CC);
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+  transition: transform 0.16s ease, border-color 0.2s ease;
 }
 
 .p3-nav__lang-btn:hover,
 .p3-nav__lang-btn:focus-visible {
   transform: translateY(-1px);
-  border-color: var(--p3-accent-pink, #ff1e6e);
-}
-
-.p3-nav--scrolled .p3-nav__lang-btn {
-  background-color: rgba(12, 51, 168, 0.48);
-  border-color: var(--p3-electric, #00b8ff);
-  color: rgba(244, 248, 255, 0.72);
+  border-color: #F4F7FF;
 }
 
 .p3-nav__lang-seg {
   padding: 2px 6px;
   border-radius: 2px;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .p3-nav__lang-seg--active {
-  background-color: var(--ryo-blue, #3b62ff);
-  color: #ffffff;
-}
-
-.p3-nav--scrolled .p3-nav__lang-seg--active {
-  background-color: var(--p3-cyan, #24e5ff);
-  color: var(--p3-navy, #040d26);
+  background-color: var(--accent-cyan, #00D9FF);
+  color: #050B1A;
 }
 
 .p3-nav__lang-sep {
-  opacity: 0.4;
+  opacity: 0.45;
 }
 
-/* Mobile Hamburger */
 .p3-nav__burger {
   display: none;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  width: 42px;
-  height: 36px;
+  width: 40px;
+  height: 34px;
   padding: 0;
-  border: 1.5px solid var(--p3-cobalt, #0c33a8);
-  background-color: var(--p3-cobalt, #0c33a8);
+  border: 1.5px solid var(--accent-cyan, #00D9FF);
+  background-color: rgba(12, 28, 53, 0.88);
+  color: #F4F7FF;
   clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.p3-nav--scrolled .p3-nav__burger {
-  border-color: var(--p3-cyan, #24e5ff);
-  background-color: rgba(0, 184, 255, 0.16);
-}
-
-.p3-nav__burger-bar {
-  display: block;
-  width: 18px;
-  height: 2px;
-  background-color: #ffffff;
-  transition: transform 0.22s ease, opacity 0.2s ease;
-}
-
-.p3-nav__burger--open .p3-nav__burger-bar:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-
-.p3-nav__burger--open .p3-nav__burger-bar:nth-child(2) {
-  opacity: 0;
-}
-
-.p3-nav__burger--open .p3-nav__burger-bar:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+.p3-nav__burger:hover,
+.p3-nav__burger:focus-visible {
+  background-color: var(--accent-cyan, #00D9FF);
+  color: #050B1A;
 }
 
 /* ==========================================================================
-   MOBILE PERSONA 3 RELOAD SLIDE-OUT COMMAND DRAWER
+   LIGHT MODE OVERRIDES ([data-theme='light'] when unscrolled over white hero)
+   ========================================================================== */
+[data-theme='light'] .p3-nav--top {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(10, 16, 36, 0.1);
+  color: #0A1024;
+}
+
+[data-theme='light'] .p3-nav--top .p3-nav__brand {
+  color: #0A1024;
+}
+
+[data-theme='light'] .p3-nav--top .p3-nav__brand-slash {
+  background-color: #176BFF;
+}
+
+[data-theme='light'] .p3-nav--top .p3-nav__brand-tag {
+  background-color: rgba(23, 107, 255, 0.12);
+  color: #176BFF;
+}
+
+[data-theme='light'] .p3-nav--top .p3-nav__link {
+  color: #0A1024;
+}
+
+[data-theme='light'] .p3-nav--top .p3-nav__link-bg {
+  background: rgba(23, 107, 255, 0.12);
+}
+
+[data-theme='light'] .p3-nav--top .p3-nav__link:hover,
+[data-theme='light'] .p3-nav--top .p3-nav__link:focus-visible {
+  color: #176BFF;
+}
+
+[data-theme='light'] .p3-nav--top .p3-nav__link--active,
+[data-theme='light'] .p3-nav--top .p3-nav__link--active:hover,
+[data-theme='light'] .p3-nav--top .p3-nav__link--active:focus-visible {
+  color: #FFFFFF;
+}
+
+[data-theme='light'] .p3-nav--top .p3-nav__link--active .p3-nav__link-bg {
+  background: #176BFF;
+}
+
+[data-theme='light'] .p3-nav--top .p3-nav__link--active .p3-nav__link-bg::after {
+  background-color: #00D9FF;
+}
+
+[data-theme='light'] .p3-nav--top .p3-nav__theme-btn {
+  background-color: #F4F7FF;
+  border-color: #176BFF;
+  color: #176BFF;
+}
+
+[data-theme='light'] .p3-nav--top .p3-nav__theme-btn:hover,
+[data-theme='light'] .p3-nav--top .p3-nav__theme-btn:focus-visible {
+  background-color: #176BFF;
+  color: #FFFFFF;
+}
+
+[data-theme='light'] .p3-nav--top .p3-nav__lang-btn {
+  background-color: #F4F7FF;
+  border-color: #176BFF;
+  color: #36415E;
+}
+
+[data-theme='light'] .p3-nav--top .p3-nav__lang-seg--active {
+  background-color: #176BFF;
+  color: #FFFFFF;
+}
+
+[data-theme='light'] .p3-nav--top .p3-nav__burger {
+  background-color: #176BFF;
+  border-color: #176BFF;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   MOBILE SLIDE-OUT NAVIGATION DRAWER
    ========================================================================== */
 .p3-drawer-backdrop {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background-color: rgba(4, 13, 38, 0.7);
+  background-color: rgba(5, 11, 26, 0.72);
   backdrop-filter: blur(4px);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.24s ease;
 }
 
 .p3-drawer-backdrop--open {
@@ -404,44 +375,40 @@
 }
 
 .p3-drawer {
+  --accent-cyan: #00D9FF;
   position: fixed;
   top: 0;
   right: 0;
   bottom: 0;
   z-index: 130;
-  width: min(86vw, 340px);
-  background: linear-gradient(
-    160deg,
-    var(--p3-cobalt, #0c33a8) 0%,
-    var(--p3-deep, #07194a) 50%,
-    var(--p3-navy, #040d26) 100%
-  );
-  color: var(--ink-light, #f4f8ff);
-  border-left: 3px solid var(--p3-cyan, #24e5ff);
-  box-shadow: -14px 0 40px rgba(4, 13, 38, 0.65);
+  width: min(86vw, 330px);
+  background: linear-gradient(160deg, #0C1C35 0%, #08152B 52%, #050B1A 100%);
+  color: #F4F7FF;
+  border-left: 3px solid var(--accent-cyan, #00D9FF);
+  box-shadow: -14px 0 40px rgba(2, 6, 18, 0.7);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 22px 20px 26px;
+  padding: 20px 18px 24px;
   overflow: hidden;
   transform: translateX(104%);
   visibility: hidden;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.3s;
 }
 
 .p3-drawer--open {
   transform: translateX(0);
   visibility: visible;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
 }
 
-/* Luminous cyan aquatic light-shaft echoing Persona 3 Reload menu */
 .p3-drawer__bg-shaft {
   position: absolute;
   top: -10%;
   right: -28%;
-  width: 220px;
+  width: 210px;
   height: 120%;
-  background: linear-gradient(180deg, rgba(36, 229, 255, 0.22), rgba(0, 184, 255, 0.02));
+  background: linear-gradient(180deg, rgba(0, 217, 255, 0.18), rgba(23, 107, 255, 0.02));
   transform: rotate(14deg);
   pointer-events: none;
 }
@@ -452,8 +419,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 16px;
-  border-bottom: 1px solid rgba(36, 229, 255, 0.3);
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(0, 217, 255, 0.25);
 }
 
 .p3-drawer__title-group {
@@ -467,35 +434,35 @@
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: var(--p3-cyan, #24e5ff);
+  color: var(--accent-cyan, #00D9FF);
 }
 
 .p3-drawer__brand {
   font-family: var(--font-display, 'Bebas Neue', sans-serif);
-  font-size: 1.75rem;
+  font-size: 1.7rem;
   letter-spacing: 0.06em;
   line-height: 1;
-  color: #ffffff;
+  color: #F4F7FF;
 }
 
 .p3-drawer__close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 1.5px solid rgba(36, 229, 255, 0.5);
-  background-color: rgba(4, 13, 38, 0.55);
-  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid rgba(0, 217, 255, 0.55);
+  background-color: rgba(5, 11, 26, 0.65);
+  color: #F4F7FF;
   clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .p3-drawer__close:hover,
 .p3-drawer__close:focus-visible {
-  background-color: var(--p3-accent-pink, #ff1e6e);
-  border-color: #ffffff;
+  background-color: var(--accent-cyan, #00D9FF);
+  color: #050B1A;
 }
 
 .p3-drawer__nav {
@@ -503,8 +470,8 @@
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin: 18px 0;
+  gap: 4px;
+  margin: 14px 0;
   overflow-y: auto;
 }
 
@@ -513,26 +480,23 @@
   display: flex;
   align-items: baseline;
   gap: 12px;
-  padding: 10px 16px;
+  padding: 9px 14px;
   text-decoration: none;
-  color: rgba(244, 248, 255, 0.88);
+  color: rgba(244, 247, 255, 0.88);
   font-family: var(--font-heading, 'Barlow Condensed', sans-serif);
   font-weight: 800;
-  font-size: 1.55rem;
-  letter-spacing: 0.06em;
+  font-size: 1.45rem;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
   font-style: italic;
-  transform: translateX(18px) rotate(-2.5deg);
+  transform: translateX(16px) rotate(-1.5deg);
   opacity: 0;
   isolation: isolate;
-  transition:
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.25s ease,
-    color 0.18s ease;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
 }
 
 .p3-drawer--open .p3-drawer__link {
-  transform: translateX(0) rotate(-2.5deg);
+  transform: translateX(0) rotate(-1.5deg);
   opacity: 1;
 }
 
@@ -542,48 +506,41 @@
   z-index: -1;
   clip-path: polygon(10px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
   background-color: transparent;
-  transition: background-color 0.2s ease;
 }
 
 .p3-drawer__link:hover .p3-drawer__link-slash,
 .p3-drawer__link:focus-visible .p3-drawer__link-slash {
-  background-color: rgba(0, 184, 255, 0.22);
+  background-color: rgba(0, 217, 255, 0.18);
 }
 
 .p3-drawer__link--active {
-  color: #ffffff;
-  transform: translateX(6px) rotate(-2.5deg) !important;
+  color: #050B1A;
+  transform: translateX(6px) rotate(-1.5deg) !important;
 }
 
 .p3-drawer__link--active .p3-drawer__link-slash {
-  background: linear-gradient(
-    90deg,
-    var(--p3-accent-pink, #ff1e6e) 0%,
-    var(--p3-royal, #1d5cff) 85%,
-    var(--p3-cyan, #24e5ff) 100%
-  );
+  background: linear-gradient(90deg, var(--accent-cyan, #00D9FF) 0%, var(--accent-blue, #176BFF) 100%);
 }
 
 .p3-drawer__link-code {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-style: normal;
-  font-size: 0.72rem;
-  color: var(--p3-cyan, #24e5ff);
-  opacity: 0.9;
+  font-size: 0.7rem;
+  color: var(--accent-cyan, #00D9FF);
 }
 
 .p3-drawer__link--active .p3-drawer__link-code {
-  color: #ffffff;
+  color: #050B1A;
 }
 
 .p3-drawer__footer {
   position: relative;
   z-index: 2;
-  padding-top: 14px;
-  border-top: 1px solid rgba(36, 229, 255, 0.25);
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 217, 255, 0.22);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .p3-drawer__theme-btn,
@@ -592,33 +549,33 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 14px;
-  border: 1.5px solid var(--p3-electric, #00b8ff);
-  background-color: rgba(4, 13, 38, 0.65);
-  color: #ffffff;
+  padding: 9px 14px;
+  border: 1.5px solid var(--accent-cyan, #00D9FF);
+  background-color: rgba(5, 11, 26, 0.72);
+  color: #F4F7FF;
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
   cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .p3-drawer__theme-btn:hover,
 .p3-drawer__theme-btn:focus-visible,
 .p3-drawer__lang-btn:hover,
 .p3-drawer__lang-btn:focus-visible {
-  border-color: var(--p3-cyan, #24e5ff);
-  background-color: rgba(12, 51, 168, 0.6);
+  background-color: rgba(23, 107, 255, 0.35);
+  border-color: #F4F7FF;
 }
 
 .p3-drawer__theme-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--p3-navy, #040d26);
-  background-color: var(--p3-cyan, #24e5ff);
+  color: #050B1A;
+  background-color: var(--accent-cyan, #00D9FF);
   padding: 2px 8px;
 }
 
@@ -629,32 +586,44 @@
 }
 
 .p3-drawer__lang-pill .is-active {
-  color: var(--p3-navy, #040d26);
-  background-color: var(--p3-cyan, #24e5ff);
+  color: #050B1A;
+  background-color: var(--accent-cyan, #00D9FF);
   padding: 2px 7px;
 }
 
 .p3-drawer__hint {
   margin: 0;
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
-  color: rgba(244, 248, 255, 0.68);
+  color: var(--text-secondary, #A8B6CC);
 }
 
 .p3-drawer__hint span {
   display: inline-block;
   padding: 1px 6px;
   margin-right: 4px;
-  background-color: rgba(36, 229, 255, 0.16);
-  border: 1px solid rgba(36, 229, 255, 0.4);
-  color: var(--p3-cyan, #24e5ff);
+  background-color: rgba(0, 217, 255, 0.14);
+  border: 1px solid rgba(0, 217, 255, 0.4);
+  color: var(--accent-cyan, #00D9FF);
 }
 
 /* ==========================================================================
-   RESPONSIVE BREAKPOINT (< 960px switches cleanly to mobile command drawer)
+   RESPONSIVE BREAKPOINTS (1024px uncrowded; <= 960px drawer)
    ========================================================================== */
-@media (max-width: 959px) {
+@media (max-width: 1140px) {
+  .p3-nav__link {
+    padding: 6px 9px;
+    font-size: 0.88rem;
+    letter-spacing: 0.035em;
+  }
+
+  .p3-nav__brand-name {
+    font-size: 1.24rem;
+  }
+}
+
+@media (max-width: 960px) {
   .p3-nav__links {
     display: none;
   }
@@ -664,7 +633,7 @@
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   .p3-nav {
     height: 64px;
   }
@@ -674,7 +643,7 @@
   }
 
   .p3-nav__brand-name {
-    font-size: 1.2rem;
+    font-size: 1.18rem;
   }
 
   .p3-nav__controls {
@@ -687,95 +656,12 @@
   }
 
   .p3-nav__lang-btn {
-    padding: 4px 8px;
-    font-size: 0.74rem;
+    padding: 3px 8px;
+    font-size: 0.72rem;
   }
-}
 
-/* ==========================================================================
-   DARK MODE UNSCROLLED NAVBAR ([data-theme='dark'])
-   ========================================================================== */
-[data-theme='dark'] .p3-nav--editorial {
-  background-color: rgba(5, 12, 31, 0.92);
-  border-bottom: 1px solid rgba(56, 189, 248, 0.24);
-  color: var(--ink-light, #f4f8ff);
-}
-
-[data-theme='dark'] .p3-nav--editorial .p3-nav__brand {
-  color: var(--ink-light, #f4f8ff);
-}
-
-[data-theme='dark'] .p3-nav--editorial .p3-nav__brand-slash {
-  background-color: var(--p3-cyan, #24e5ff);
-}
-
-[data-theme='dark'] .p3-nav--editorial .p3-nav__brand-tag {
-  background-color: rgba(0, 184, 255, 0.18);
-  color: var(--p3-cyan, #24e5ff);
-}
-
-[data-theme='dark'] .p3-nav--editorial .p3-nav__link {
-  color: rgba(244, 248, 255, 0.88);
-}
-
-[data-theme='dark'] .p3-nav--editorial .p3-nav__link-bg {
-  background: rgba(0, 184, 255, 0.22);
-  transition: none;
-}
-
-[data-theme='dark'] .p3-nav--editorial .p3-nav__link:hover,
-[data-theme='dark'] .p3-nav--editorial .p3-nav__link:focus-visible {
-  color: #ffffff;
-}
-
-[data-theme='dark'] .p3-nav--editorial .p3-nav__link:hover .p3-nav__link-bg,
-[data-theme='dark'] .p3-nav--editorial .p3-nav__link:focus-visible .p3-nav__link-bg {
-  opacity: 1;
-  transform: scaleX(1);
-}
-
-[data-theme='dark'] .p3-nav--editorial .p3-nav__link--active,
-[data-theme='dark'] .p3-nav--editorial .p3-nav__link--active:hover,
-[data-theme='dark'] .p3-nav--editorial .p3-nav__link--active:focus-visible {
-  color: var(--p3-navy, #040d26);
-}
-
-[data-theme='dark'] .p3-nav--editorial .p3-nav__link--active .p3-nav__link-bg {
-  opacity: 1;
-  transform: scaleX(1);
-  background: linear-gradient(95deg, var(--p3-cyan, #24e5ff) 0%, var(--p3-electric, #00b8ff) 100%);
-}
-
-[data-theme='dark'] .p3-nav--editorial .p3-nav__link--active .p3-nav__link-bg::after {
-  opacity: 1;
-  width: 6px;
-}
-
-[data-theme='dark'] .p3-nav--editorial .p3-nav__theme-btn {
-  background-color: rgba(12, 51, 168, 0.45);
-  border-color: var(--p3-electric, #00b8ff);
-  color: var(--p3-cyan, #24e5ff);
-}
-
-[data-theme='dark'] .p3-nav--editorial .p3-nav__theme-btn:hover,
-[data-theme='dark'] .p3-nav--editorial .p3-nav__theme-btn:focus-visible {
-  background-color: var(--p3-cyan, #24e5ff);
-  border-color: var(--p3-cyan, #24e5ff);
-  color: var(--p3-navy, #040d26);
-}
-
-[data-theme='dark'] .p3-nav--editorial .p3-nav__lang-btn {
-  background-color: rgba(12, 51, 168, 0.45);
-  border-color: var(--p3-electric, #00b8ff);
-  color: rgba(244, 248, 255, 0.78);
-}
-
-[data-theme='dark'] .p3-nav--editorial .p3-nav__lang-seg--active {
-  background-color: var(--p3-cyan, #24e5ff);
-  color: var(--p3-navy, #040d26);
-}
-
-[data-theme='dark'] .p3-nav--editorial .p3-nav__burger {
-  border-color: var(--p3-cyan, #24e5ff);
-  background-color: rgba(0, 184, 255, 0.16);
+  .p3-nav__burger {
+    width: 36px;
+    height: 30px;
+  }
 }

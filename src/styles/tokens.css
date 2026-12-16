@@ -1,71 +1,89 @@
-:root {
-  /* Ryo Yamada Editorial Palette */
-  --ryo-bg: #ffffff;
-  --ryo-blue: #3b62ff;
-  --ryo-blue-deep: #2042d8;
+:root,
+[data-theme='dark'] {
+  /* Core Dark-First Editorial Cobalt & Cyan Palette */
+  --bg-page: #050b1a;
+  --bg-surface-alt: #08152b;
+  --bg-surface: #0c1c35;
+  --bg-card: #0c1c35;
+  --bg-card-elevated: #112647;
+  --bg-section: #08152b;
+  --bg-section-alt: #050b1a;
+  --accent-blue: #176bff;
+  --accent-blue-deep: #0f4ec4;
+  --accent-cyan: #00d9ff;
+  --accent-luminous: #176bff;
+  --text-primary: #f4f7ff;
+  --text-secondary: #a8b6cc;
+  --border-subtle: rgba(0, 217, 255, 0.16);
+  --border-strong: rgba(23, 107, 255, 0.55);
+  --border-accent: rgba(0, 217, 255, 0.42);
+  --scrollbar-track: #050b1a;
+  --scrollbar-thumb: #176bff;
+  --scrollbar-thumb-hover: #00d9ff;
 
-  /* Persona 3 Reload / Persona 5 Blue Graphic Palette */
-  --p3-navy: #040d26;
-  --p3-deep: #07194a;
-  --p3-cobalt: #0c33a8;
-  --p3-royal: #1d5cff;
-  --p3-electric: #00b8ff;
-  --p3-cyan: #24e5ff;
-  --p3-accent-pink: #ff1e6e;
-
-  /* Raw Surfaces & Ink (stable across themes for explicit contrast rules) */
+  /* Raw Palette Constants (stable for explicit contrast surfaces) */
   --surface-white: #ffffff;
-  --surface-ice: #f3f7ff;
-  --ink-dark: #0a1024;
-  --ink-muted: #4b587c;
-  --ink-light: #f4f8ff;
+  --surface-ice: #f4f7ff;
+  --ink-dark: #050b1a;
+  --ink-muted: #4b5d7a;
+  --ink-light: #f4f7ff;
 
-  /* Semantic Theme Tokens — Light Mode (Default) */
-  --bg-page: #ffffff;
-  --bg-section: #f3f7ff;
-  --bg-section-alt: #ffffff;
-  --bg-card: #ffffff;
-  --bg-card-elevated: #f8faff;
-  --text-primary: #0a1024;
-  --text-secondary: #4b587c;
-  --border-subtle: rgba(10, 16, 36, 0.12);
-  --border-accent: rgba(29, 92, 255, 0.3);
-  --accent-luminous: #3b62ff;
-  --scrollbar-track: #eef3ff;
-  --scrollbar-thumb: #3b62ff;
-  --scrollbar-thumb-hover: #1d5cff;
+  /* Backwards-Compatible Theme Aliases (zero pink accents) */
+  --ryo-bg: var(--bg-page);
+  --ryo-blue: var(--accent-blue);
+  --ryo-blue-deep: var(--accent-blue-deep);
+  --p3-navy: #050b1a;
+  --p3-deep: #08152b;
+  --p3-cobalt: #0d3491;
+  --p3-royal: #176bff;
+  --p3-electric: #00d9ff;
+  --p3-cyan: #00d9ff;
+  --p3-accent-pink: #00d9ff;
 
   /* Typography */
-  --font-display: 'Bebas Neue', 'Anton', sans-serif;
+  --font-display: 'Bebas Neue', 'Impact', 'Arial Narrow', sans-serif;
   --font-heading: 'Barlow Condensed', 'Space Grotesk', sans-serif;
   --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-jp: 'Noto Sans JP', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Layout & Motion Tokens */
+  /* Layout, Elevation & Motion */
   --container-max: 1240px;
   --nav-height: 72px;
   --radius-card: 16px;
-  --shadow-editorial: 0 14px 36px rgba(10, 16, 36, 0.08), 0 2px 8px rgba(59, 98, 255, 0.06);
-  --shadow-persona: 8px 8px 0 rgba(4, 13, 38, 0.85);
+  --radius-sm: 8px;
+  --shadow-editorial: 0 20px 44px rgba(2, 6, 18, 0.62), 0 1px 0 rgba(0, 217, 255, 0.14);
+  --shadow-persona: 8px 8px 0 rgba(0, 217, 255, 0.24);
+  --shadow-graphic: 8px 8px 0 rgba(23, 107, 255, 0.32);
   --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-theme='dark'] {
-  /* Semantic Theme Tokens — Persona 3 Dark Hour Mode */
-  --bg-page: #050c1f;
-  --bg-section: #060f26;
-  --bg-section-alt: #050c1f;
-  --bg-card: #0a1736;
-  --bg-card-elevated: #0f224d;
-  --text-primary: #f4f8ff;
-  --text-secondary: #a8bcdf;
-  --border-subtle: rgba(36, 229, 255, 0.2);
-  --border-accent: rgba(36, 229, 255, 0.45);
-  --accent-luminous: #3b82ff;
-  --scrollbar-track: #040d26;
-  --scrollbar-thumb: #1d5cff;
-  --scrollbar-thumb-hover: #24e5ff;
-  --shadow-editorial: 0 18px 42px rgba(2, 6, 20, 0.65), 0 2px 12px rgba(0, 184, 255, 0.14);
-  --shadow-persona: 8px 8px 0 rgba(0, 184, 255, 0.32);
+[data-theme='light'] {
+  /* Crisp Editorial Light Mode Override */
+  --bg-page: #ffffff;
+  --bg-surface-alt: #f4f7ff;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-elevated: #eef3ff;
+  --bg-section: #f4f7ff;
+  --bg-section-alt: #ffffff;
+  --accent-blue: #176bff;
+  --accent-blue-deep: #0f4ec4;
+  --accent-cyan: #0099cc;
+  --accent-luminous: #176bff;
+  --text-primary: #050b1a;
+  --text-secondary: #43536e;
+  --border-subtle: rgba(5, 11, 26, 0.12);
+  --border-strong: rgba(23, 107, 255, 0.45);
+  --border-accent: rgba(23, 107, 255, 0.32);
+  --scrollbar-track: #eef3ff;
+  --scrollbar-thumb: #176bff;
+  --scrollbar-thumb-hover: #0f4ec4;
+  --ryo-bg: #ffffff;
+  --ryo-blue: #176bff;
+  --ryo-blue-deep: #0f4ec4;
+  --p3-accent-pink: #176bff;
+  --shadow-editorial: 0 14px 36px rgba(5, 11, 26, 0.08), 0 2px 8px rgba(23, 107, 255, 0.08);
+  --shadow-persona: 8px 8px 0 rgba(5, 11, 26, 0.14);
+  --shadow-graphic: 8px 8px 0 rgba(23, 107, 255, 0.2);
 }

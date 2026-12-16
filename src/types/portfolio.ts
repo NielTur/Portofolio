@@ -9,7 +9,8 @@ export interface HeroConfig {
   topLabel: string;
   creatorBadgePrefix: LocalizedText;
   creatorHandle: string;
-  japaneseTagline: string;
+  eyebrowTagline: LocalizedText;
+  japaneseTagline?: string;
   secondaryTagline: LocalizedText;
   giantBackdropWord: string;
   portraitImage?: string;
@@ -17,14 +18,16 @@ export interface HeroConfig {
   cardName: string;
   cardDescription: LocalizedText;
   ctaPrimary: LocalizedText;
+  ctaCv: LocalizedText;
+  ctaCvUnavailable: LocalizedText;
   ctaSecondary: LocalizedText;
 }
 
-export interface PersonaStat {
-  key: string;
-  label: LocalizedText;
-  rank: number;
-  value: number;
+export interface CoreFocusItem {
+  id: string;
+  title: LocalizedText;
+  description: LocalizedText;
+  tag: LocalizedText;
 }
 
 export interface EducationItem {
@@ -35,39 +38,128 @@ export interface EducationItem {
   summary: LocalizedText;
 }
 
-export interface JourneyItem {
-  period: string;
+export type ExperienceType = 'organization' | 'project' | 'internship';
+
+export interface ExperienceItem {
+  id: string;
+  type: ExperienceType;
   role: LocalizedText;
-  org: string;
+  organization: string;
+  period: LocalizedText;
+  location?: string;
   summary: LocalizedText;
+  responsibilities: LocalizedText[];
+  link?: {
+    label: LocalizedText;
+    to: string;
+    external?: boolean;
+  };
 }
 
 export interface BioConfig {
-  codename: string;
+  preferredName: string;
   fullName: string;
   role: LocalizedText;
   location: string;
   availability: LocalizedText;
-  motto?: string;
   headline: LocalizedText;
-  paragraphs: LocalizedText[];
+  motto?: string;
+  personalTitle: LocalizedText;
+  personalParagraphs: LocalizedText[];
+  professionalTitle: LocalizedText;
+  professionalParagraphs: LocalizedText[];
   highlights: { label: LocalizedText; value: string }[];
-  personaStats: PersonaStat[];
+  coreFocus: CoreFocusItem[];
   education: EducationItem[];
-  journey: JourneyItem[];
 }
 
-export type SkillCategory = 'backend' | 'frontend' | 'mobile';
+export type SkillCategory = 'languages' | 'frameworks' | 'database' | 'tools';
+
+export type SkillProficiency = 'practical' | 'working' | 'familiar';
+
+export interface SkillProjectRef {
+  label: string;
+  to: string;
+  external?: boolean;
+}
 
 export interface SkillItem {
   id: string;
   name: string;
   category: SkillCategory;
-  level: number;
-  rankLabel: string;
-  years: string;
+  proficiency: SkillProficiency;
   summary: LocalizedText;
   iconKey: string;
+  projects: SkillProjectRef[];
+}
+
+export interface ProjectScreenshotSlot {
+  id: string;
+  label: LocalizedText;
+  caption: LocalizedText;
+  imageUrl?: string;
+}
+
+export interface ErdColumn {
+  name: string;
+  type: string;
+  key?: 'PK' | 'FK' | 'UK' | 'LFK';
+  note?: string;
+}
+
+export interface ErdTable {
+  name: string;
+  role: LocalizedText;
+  columns: ErdColumn[];
+}
+
+export interface InapinCaseStudy {
+  slug: 'inapin';
+  title: string;
+  subtitle: LocalizedText;
+  status: LocalizedText;
+  category: LocalizedText;
+  repositoryUrl: string;
+  period: LocalizedText;
+  role: LocalizedText;
+  teamSize: number;
+  summary: LocalizedText;
+  overview: LocalizedText[];
+  background: LocalizedText[];
+  stack: { group: LocalizedText; items: string[] }[];
+  features: { title: LocalizedText; description: LocalizedText; roleScope: LocalizedText }[];
+  contribution: {
+    summary: LocalizedText;
+    highlights: LocalizedText[];
+    excludedScope: LocalizedText;
+  };
+  team: { role: LocalizedText; count: number; focus: LocalizedText }[];
+  architectureStats: { label: LocalizedText; value: string }[];
+  technicalHighlights: LocalizedText[];
+  engineeringReflections: LocalizedText[];
+  erdTables: ErdTable[];
+  erdRelationships: {
+    from: string;
+    to: string;
+    cardinality: string;
+    kind: 'db-fk' | 'logical-fk';
+    label: string;
+  }[];
+  screenshots: ProjectScreenshotSlot[];
+}
+
+export interface CuratedProject {
+  id: string;
+  name: string;
+  category: LocalizedText;
+  status: LocalizedText;
+  description: LocalizedText;
+  technologies: string[];
+  highlights: LocalizedText[];
+  contribution: LocalizedText;
+  repositoryUrl: string;
+  liveUrl?: string;
+  caseStudyRoute?: string;
 }
 
 export interface GithubPushCommit {
@@ -82,7 +174,8 @@ export interface GithubPushActivityItem {
   repoUrl: string;
   branch: string;
   createdAt: string;
-  commitCount: number;
+  commitCount: number | null;
+  compareUrl?: string;
   commits: GithubPushCommit[];
 }
 
@@ -96,7 +189,8 @@ export interface GithubProjectItem {
   stargazersCount: number;
   forksCount: number;
   topics: string[];
-  updatedAt: string;
+  updatedAt?: string;
+  pushedAt?: string;
   featured?: boolean;
 }
 
@@ -115,22 +209,14 @@ export interface CertificateItem {
   description: LocalizedText;
 }
 
-export type SocialPlatform =
-  | 'github'
-  | 'linkedin'
-  | 'instagram'
-  | 'x'
-  | 'discord'
-  | 'youtube'
-  | 'tiktok'
-  | 'email';
+export type SocialPlatform = 'github' | 'linkedin' | 'instagram' | 'email';
 
 export interface SocialLinkItem {
   id: string;
   platform: SocialPlatform;
   name: string;
-  arcana: string;
-  rank: string;
+  tag: LocalizedText;
+  roleLabel: LocalizedText;
   handle: string;
   url: string;
   description: LocalizedText;
@@ -139,13 +225,20 @@ export interface SocialLinkItem {
 
 export interface PortfolioConfig {
   githubUsername: string;
+  siteUrl: string;
   siteTitle: string;
+  siteDescription: string;
   email: string;
+  cvUrl?: string;
+  cvFilename: string;
+  excludedRepos: string[];
+  repoHomepageOverrides: Record<string, string>;
   hero: HeroConfig;
   bio: BioConfig;
   skills: SkillItem[];
+  inapinCaseStudy: InapinCaseStudy;
+  otherProjects: CuratedProject[];
+  experience: ExperienceItem[];
   certificates: CertificateItem[];
   socials: SocialLinkItem[];
-  fallbackGithubActivity: GithubPushActivityItem[];
-  fallbackGithubProjects: GithubProjectItem[];
 }

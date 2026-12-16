@@ -1,7 +1,10 @@
 import { useMemo, useState } from 'react';
 import { portfolioConfig } from '../../data/portfolio.config';
 import { useLanguage } from '../../context/LanguageContext';
-import type { SkillCategory, SkillItem } from '../../types/portfolio';
+import { RouteLink } from '../../context/RouterContext';
+import { useReveal } from '../../hooks/useReveal';
+import { ArrowRightIcon, ExternalLinkIcon, GitHubIcon } from '../Icons/Icons';
+import type { SkillCategory, SkillItem, SkillProficiency } from '../../types/portfolio';
 import './TechStackSection.css';
 
 type FilterCategory = 'all' | SkillCategory;
@@ -10,48 +13,91 @@ interface CategoryMeta {
   id: FilterCategory;
   label: { en: string; id: string };
   subLabel: { en: string; id: string };
-  jp: string;
   watermark: string;
 }
 
 const CATEGORIES: readonly CategoryMeta[] = [
   {
     id: 'all',
-    label: { en: 'ALL', id: 'SEMUA' },
-    subLabel: { en: 'Full Stack Arsenal', id: 'Semua Keahlian' },
-    jp: 'すべて',
-    watermark: 'SKILL',
+    label: { en: 'All Skills', id: 'Semua' },
+    subLabel: { en: 'Complete Toolkit', id: 'Seluruh Stack' },
+    watermark: 'SKILLS',
   },
   {
-    id: 'backend',
-    label: { en: 'BACKEND', id: 'BACKEND' },
-    subLabel: { en: 'Server & Database', id: 'Server & Basis Data' },
-    jp: 'バックエンド',
-    watermark: 'BACK',
+    id: 'languages',
+    label: { en: 'Programming Languages', id: 'Bahasa Pemrograman' },
+    subLabel: { en: 'Core Syntax & Logic', id: 'Sintaks & Logika Inti' },
+    watermark: 'CODE',
   },
   {
-    id: 'frontend',
-    label: { en: 'FRONTEND', id: 'FRONTEND' },
-    subLabel: { en: 'Web UI & Markup', id: 'Antarmuka Web' },
-    jp: 'フロント',
-    watermark: 'FRONT',
+    id: 'frameworks',
+    label: { en: 'Frameworks', id: 'Framework' },
+    subLabel: { en: 'Web & Cross-Platform', id: 'Web & Lintas Platform' },
+    watermark: 'STACK',
   },
   {
-    id: 'mobile',
-    label: { en: 'MOBILE', id: 'MOBILE' },
-    subLabel: { en: 'Cross-Platform Apps', id: 'Aplikasi Mobile' },
-    jp: 'モバイル',
-    watermark: 'MOBILE',
+    id: 'database',
+    label: { en: 'Database Management', id: 'Manajemen Basis Data' },
+    subLabel: { en: 'Schema & Queries', id: 'Skema & Kueri' },
+    watermark: 'DATA',
+  },
+  {
+    id: 'tools',
+    label: { en: 'Development Tools', id: 'Perkakas Pengembangan' },
+    subLabel: { en: 'Workflow & Editors', id: 'Alur Kerja & Editor' },
+    watermark: 'TOOLS',
   },
 ] as const;
 
 const CATEGORY_TAG_TEXT: Record<SkillCategory, { en: string; id: string }> = {
-  backend: { en: 'BACKEND', id: 'BACKEND' },
-  frontend: { en: 'FRONTEND', id: 'FRONTEND' },
-  mobile: { en: 'MOBILE', id: 'MOBILE' },
+  languages: { en: 'Language', id: 'Bahasa' },
+  frameworks: { en: 'Framework', id: 'Framework' },
+  database: { en: 'Database', id: 'Basis Data' },
+  tools: { en: 'Tool', id: 'Perkakas' },
 };
 
-const MASTERY_SEGMENTS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100] as const;
+interface ProficiencyMeta {
+  tier: SkillProficiency;
+  label: { en: string; id: string };
+  description: { en: string; id: string };
+  filledBars: number;
+}
+
+const PROFICIENCY_SCALE: readonly ProficiencyMeta[] = [
+  {
+    tier: 'practical',
+    label: { en: 'Practical Experience', id: 'Pengalaman Praktis' },
+    description: {
+      en: 'Used to build and maintain core features in completed or active projects.',
+      id: 'Digunakan untuk membangun dan merawat fitur utama di proyek selesai maupun aktif.',
+    },
+    filledBars: 3,
+  },
+  {
+    tier: 'working',
+    label: { en: 'Working Knowledge', id: 'Pemahaman Kerja' },
+    description: {
+      en: 'Comfortable implementing features, reading docs, and integrating into multi-file apps.',
+      id: 'Nyaman menulis fitur, membaca dokumentasi, dan mengintegrasikan ke aplikasi nyata.',
+    },
+    filledBars: 2,
+  },
+  {
+    tier: 'familiar',
+    label: { en: 'Familiar', id: 'Mengenal Dasar' },
+    description: {
+      en: 'Understand foundational concepts through coursework, study, and small exercises.',
+      id: 'Memahami konsep dasar melalui perkuliahan, studi mandiri, dan latihan kecil.',
+    },
+    filledBars: 1,
+  },
+] as const;
+
+const PROFICIENCY_MAP: Record<SkillProficiency, ProficiencyMeta> = {
+  practical: PROFICIENCY_SCALE[0],
+  working: PROFICIENCY_SCALE[1],
+  familiar: PROFICIENCY_SCALE[2],
+};
 
 function SkillIcon({ iconKey }: { iconKey: string }) {
   const key = iconKey.trim().toLowerCase();
@@ -106,7 +152,6 @@ function SkillIcon({ iconKey }: { iconKey: string }) {
     case 'mysql':
     case 'sql':
     case 'database':
-    case 'postgres':
       return (
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <ellipse cx="10.5" cy="6" rx="6.5" ry="2.6" stroke="currentColor" strokeWidth="1.7" />
@@ -206,91 +251,10 @@ function SkillIcon({ iconKey }: { iconKey: string }) {
         </svg>
       );
 
-    case 'typescript':
-    case 'ts':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="2.5" y="2.5" width="19" height="19" rx="2.5" stroke="currentColor" strokeWidth="1.8" />
-          <path d="M6.5 10.5h5M9 10.5v7" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
-          <path
-            d="M17.5 12c-.4-.9-1.2-1.4-2.3-1.4-1.3 0-2.2.7-2.2 1.7 0 2.3 4.6 1.2 4.6 3.6 0 1.1-1 1.8-2.4 1.8-1.3 0-2.2-.5-2.6-1.4"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-          />
-        </svg>
-      );
-
-    case 'react':
-    case 'reactjs':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="2.1" fill="currentColor" />
-          <ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="currentColor" strokeWidth="1.6" />
-          <ellipse
-            cx="12"
-            cy="12"
-            rx="9.5"
-            ry="3.8"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            transform="rotate(60 12 12)"
-          />
-          <ellipse
-            cx="12"
-            cy="12"
-            rx="9.5"
-            ry="3.8"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            transform="rotate(120 12 12)"
-          />
-        </svg>
-      );
-
-    case 'css':
-    case 'css3':
-    case 'tailwind':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M4 3.5h16l-1.6 14.5L12 20.5 5.6 18 4 3.5Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M8 8.5h8l-.5 4.2-3.5 1.3-3.5-1.3-.2-1.8"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-
-    case 'nodejs':
-    case 'node':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M12 2.5 20 7v10l-8 4.5L4 17V7l8-4.5Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M9 15V9l6 6V9"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
+    case 'github':
+      return <GitHubIcon size={22} />;
 
     case 'git':
-    case 'github':
       return (
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="7" cy="6" r="2.3" stroke="currentColor" strokeWidth="1.8" />
@@ -302,6 +266,49 @@ function SkillIcon({ iconKey }: { iconKey: string }) {
             strokeWidth="1.8"
             strokeLinecap="round"
           />
+        </svg>
+      );
+
+    case 'vscode':
+    case 'vs-code':
+    case 'visual-studio-code':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M16.8 3.2 21 5.2v13.6l-4.2 2-7.8-7.2L4.9 17 3 15.8l3.7-3.8L3 8.2 4.9 7 9 10.4l7.8-7.2Z"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M16.8 8.3 12.1 12l4.7 3.7V8.3Z"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+
+    case 'antigravity':
+    case 'google-antigravity':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M12 3.2 5.4 19.2l3.1-1.3L12 9.4l3.5 8.5 3.1 1.3L12 3.2Z"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinejoin="round"
+          />
+          <ellipse
+            cx="12"
+            cy="14.5"
+            rx="8.6"
+            ry="3"
+            stroke="currentColor"
+            strokeWidth="1.45"
+            transform="rotate(-14 12 14.5)"
+          />
+          <circle cx="12" cy="14.2" r="1.35" fill="currentColor" />
         </svg>
       );
 
@@ -328,17 +335,22 @@ function SkillIcon({ iconKey }: { iconKey: string }) {
 
 export function TechStackSection() {
   const { locale, pick } = useLanguage();
+  const { ref: sectionRef, isVisible } = useReveal<HTMLElement>({
+    threshold: 0.02,
+    rootMargin: '0px 0px -20px 0px',
+  });
   const { skills } = portfolioConfig;
 
   const [activeCategory, setActiveCategory] = useState<FilterCategory>('all');
-  const [selectedSkillId, setSelectedSkillId] = useState<string>(skills[0]?.id ?? '');
+  const [selectedSkillId, setSelectedSkillId] = useState<string | null>(null);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<FilterCategory, number> = {
       all: skills.length,
-      backend: 0,
-      frontend: 0,
-      mobile: 0,
+      languages: 0,
+      frameworks: 0,
+      database: 0,
+      tools: 0,
     };
     for (const skill of skills) {
       counts[skill.category] += 1;
@@ -364,67 +376,49 @@ export function TechStackSection() {
     return skills.filter((skill) => skill.category === effectiveCategory);
   }, [effectiveCategory, skills]);
 
-  const equippedSkill = useMemo<SkillItem | undefined>(() => {
-    if (filteredSkills.length === 0) {
-      return undefined;
-    }
-    return filteredSkills.find((item) => item.id === selectedSkillId) ?? filteredSkills[0];
-  }, [filteredSkills, selectedSkillId]);
-
   const activeCategoryMeta =
     visibleCategories.find((cat) => cat.id === effectiveCategory) ??
     visibleCategories[0] ??
     CATEGORIES[0];
 
-  const handleSelectCategory = (nextCategory: FilterCategory) => {
-    setActiveCategory(nextCategory);
-    const nextList =
-      nextCategory === 'all'
-        ? skills
-        : skills.filter((skill) => skill.category === nextCategory);
-    if (nextList.length > 0 && !nextList.some((item) => item.id === selectedSkillId)) {
-      setSelectedSkillId(nextList[0].id);
-    }
-  };
-
   const copy =
     locale === 'id'
       ? {
-          badge: '02 // SKILL & EQUIP',
-          heading: 'Tech Stack & Keahlian',
-          jpTag: 'スキル・装備',
+          badge: '02 // KEAHLIAN TEKNIS',
+          heading: 'Keahlian Teknis & Perkakas',
           subtitle:
-            'Pilih kategori perintah untuk menyaring teknologi yang digunakan, lalu klik kartu skill untuk melihat detail terpasang.',
-          commandLabel: 'MENU PERINTAH',
-          equippedTag: 'SKILL TERPASANG //',
-          masteryLabel: 'PENGUASAAN',
-          focusLabel: 'FOKUS',
-          equippedBadge: 'TERPASANG',
-          selectHint: 'Klik kartu untuk equip',
-          emptyMessage: 'Belum ada skill pada kategori ini.',
-          countSuffix: 'SKILL',
-          categoryGroupAria: 'Filter kategori tech stack',
+            'Bahasa pemrograman, framework, basis data, dan perkakas yang digunakan pada perkuliahan dan proyek nyata — dikelompokkan secara kualitatif tanpa persentase semu.',
+          categoryRailLabel: 'KATEGORI',
+          countSuffix: 'TEKNOLOGI',
+          categoryGroupAria: 'Filter keahlian teknis berdasarkan kategori',
+          legendTitle: 'Skala Kemampuan',
+          legendNote: 'Tingkatan kualitatif berdasarkan pengalaman langsung',
+          usedInLabel: 'Digunakan di',
+          dailyWorkflow: 'Alur kerja harian',
+          emptyMessage: 'Belum ada teknologi pada kategori ini.',
         }
       : {
-          badge: '02 // SKILL & EQUIP',
-          heading: 'Tech Stack & Skills',
-          jpTag: 'スキル・装備',
+          badge: '02 // TECHNICAL SKILLS',
+          heading: 'Technical Skills & Tools',
           subtitle:
-            'Filter equipped technologies via the Persona command rail, or select any skill card to inspect details.',
-          commandLabel: 'COMMAND MENU',
-          equippedTag: 'EQUIPPED SKILL //',
-          masteryLabel: 'MASTERY',
-          focusLabel: 'FOCUS',
-          equippedBadge: 'EQUIPPED',
-          selectHint: 'Select card to equip',
-          emptyMessage: 'No skills listed in this category yet.',
+            'Core languages, frameworks, database technology, and development tools used across coursework and real projects — rated qualitatively without arbitrary percentages.',
+          categoryRailLabel: 'CATEGORIES',
           countSuffix: 'SKILLS',
-          categoryGroupAria: 'Filter tech stack by category',
+          categoryGroupAria: 'Filter technical skills by category',
+          legendTitle: 'Proficiency Scale',
+          legendNote: 'Qualitative tiers grounded in hands-on project usage',
+          usedInLabel: 'Used in',
+          dailyWorkflow: 'Daily workflow',
+          emptyMessage: 'No skills listed in this category yet.',
         };
 
   return (
-    <section id="stack" className="stack-section" aria-labelledby="stack-heading">
-      {/* Layered Persona 3 Reload underwater gradient + halftone + diagonal graphic slashes */}
+    <section
+      id="skills"
+      ref={sectionRef}
+      className={`stack-section${isVisible ? ' is-revealed' : ''}`}
+      aria-labelledby="skills-heading"
+    >
       <div className="stack-bg-decor" aria-hidden="true">
         <div className="stack-bg-caustic" />
         <div className="stack-bg-halftone" />
@@ -442,12 +436,10 @@ export function TechStackSection() {
               <span className="stack-section-badge">
                 <span className="stack-section-badge-inner">{copy.badge}</span>
               </span>
-              <span className="stack-jp-tag" lang="ja">
-                {copy.jpTag}
-              </span>
             </div>
-            <h2 id="stack-heading" className="stack-title">
+            <h2 id="skills-heading" className="stack-title">
               {copy.heading}
+              <span className="stack-title-slash" aria-hidden="true" />
             </h2>
             <p className="stack-subtitle">{copy.subtitle}</p>
           </div>
@@ -461,13 +453,11 @@ export function TechStackSection() {
         </header>
 
         <div className="stack-workspace">
-          {/* Left / Top Persona 5 + Persona 3 Reload Skewed Command Selector */}
+          {/* Left / Top Angled Category Filter Rail */}
           <aside className="stack-command-rail" aria-label={copy.categoryGroupAria}>
             <div className="stack-rail-head">
-              <span className="stack-rail-label">{copy.commandLabel}</span>
-              <span className="stack-rail-jp" lang="ja">
-                {activeCategoryMeta.jp}
-              </span>
+              <span className="stack-rail-label">{copy.categoryRailLabel}</span>
+              <span className="stack-rail-count">{String(visibleCategories.length).padStart(2, '0')}</span>
             </div>
 
             <div className="stack-command-list" role="group" aria-label={copy.categoryGroupAria}>
@@ -481,7 +471,10 @@ export function TechStackSection() {
                     type="button"
                     className={`stack-cmd-btn${isActive ? ' is-active' : ''}`}
                     aria-pressed={isActive}
-                    onClick={() => handleSelectCategory(category.id)}
+                    onClick={() => {
+                      setActiveCategory(category.id);
+                      setSelectedSkillId(null);
+                    }}
                   >
                     <span className="stack-cmd-slash-bg" aria-hidden="true" />
                     <span className="stack-cmd-sliver" aria-hidden="true" />
@@ -499,129 +492,133 @@ export function TechStackSection() {
             </div>
 
             <div className="stack-rail-footer" aria-hidden="true">
-              <span className="stack-rail-caption">
-                {pick(activeCategoryMeta.subLabel)}
-              </span>
+              <span className="stack-rail-caption">{pick(activeCategoryMeta.subLabel)}</span>
               <span className="stack-rail-rule" />
             </div>
           </aside>
 
-          {/* Right Column: Equipped Skill Detail Bar + High-Contrast Skill Cards Matrix */}
+          {/* Right Column: Qualitative Proficiency Scale Legend + Skill Cards Grid */}
           <div className="stack-matrix-col">
-            {equippedSkill && (
-              <div className="stack-equipped-bar" aria-live="polite">
-                <div className="stack-equipped-top">
-                  <div className="stack-equipped-identity">
-                    <div className="stack-equipped-icon">
-                      <SkillIcon iconKey={equippedSkill.iconKey} />
-                    </div>
-                    <div className="stack-equipped-titles">
-                      <div className="stack-equipped-kicker-row">
-                        <span className="stack-equipped-kicker">{copy.equippedTag}</span>
-                        <span className="stack-equipped-cat">
-                          {pick(CATEGORY_TAG_TEXT[equippedSkill.category])}
-                        </span>
-                      </div>
-                      <h3 className="stack-equipped-name">{equippedSkill.name}</h3>
-                    </div>
-                  </div>
-
-                  <div className="stack-equipped-badges">
-                    <span
-                      className={`stack-rank-pill${
-                        equippedSkill.rankLabel.toUpperCase().includes('MAX') ? ' is-max' : ''
-                      }`}
-                    >
-                      {equippedSkill.rankLabel}
-                    </span>
-                    <span className="stack-focus-pill">
-                      <span className="stack-focus-caption">{copy.focusLabel}</span>
-                      <strong>{equippedSkill.years}</strong>
-                    </span>
-                  </div>
-                </div>
-
-                <p className="stack-equipped-summary">{pick(equippedSkill.summary)}</p>
-
-                <div className="stack-equipped-meter">
-                  <div className="stack-equipped-meter-head">
-                    <span className="stack-meter-label">{copy.masteryLabel}</span>
-                    <span className="stack-meter-value">{equippedSkill.level}%</span>
-                  </div>
-                  <div className="stack-segments" aria-hidden="true">
-                    {MASTERY_SEGMENTS.map((threshold) => {
-                      const filled = equippedSkill.level >= threshold - 4;
-                      return (
-                        <span
-                          key={threshold}
-                          className={`stack-segment${filled ? ' is-filled' : ''}`}
-                        />
-                      );
-                    })}
-                  </div>
-                </div>
+            <div className="stack-legend" aria-label={copy.legendTitle}>
+              <div className="stack-legend-head">
+                <span className="stack-legend-title">{copy.legendTitle}</span>
+                <span className="stack-legend-note">{copy.legendNote}</span>
               </div>
-            )}
+
+              <div className="stack-legend-grid">
+                {PROFICIENCY_SCALE.map((entry) => (
+                  <div
+                    key={entry.tier}
+                    className={`stack-legend-item stack-legend-item--${entry.tier}`}
+                  >
+                    <div className="stack-legend-top">
+                      <span className={`stack-tier-dots stack-tier-dots--${entry.tier}`} aria-hidden="true">
+                        {[1, 2, 3].map((step) => (
+                          <span
+                            key={step}
+                            className={`stack-tier-dot${step <= entry.filledBars ? ' is-on' : ''}`}
+                          />
+                        ))}
+                      </span>
+                      <strong className="stack-legend-label">{pick(entry.label)}</strong>
+                    </div>
+                    <p className="stack-legend-desc">{pick(entry.description)}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
 
             {filteredSkills.length === 0 ? (
               <div className="stack-empty">{copy.emptyMessage}</div>
             ) : (
               <div className="stack-grid">
                 {filteredSkills.map((skill) => {
-                  const isEquipped = equippedSkill?.id === skill.id;
-                  const isMaxRank = skill.rankLabel.toUpperCase().includes('MAX');
-                  const clampedLevel = Math.max(0, Math.min(100, skill.level));
+                  const prof = PROFICIENCY_MAP[skill.proficiency] ?? PROFICIENCY_SCALE[2];
+                  const isSelected = selectedSkillId === skill.id;
+                  const projectRefs = skill.projects ?? [];
 
                   return (
-                    <button
+                    <article
                       key={skill.id}
-                      type="button"
-                      className={`stack-card${isEquipped ? ' is-equipped' : ''}`}
-                      aria-pressed={isEquipped}
-                      onClick={() => setSelectedSkillId(skill.id)}
+                      className={`stack-card stack-card--${skill.proficiency}${
+                        isSelected ? ' is-selected' : ''
+                      }`}
+                      onClick={(event) => {
+                        const target = event.target as HTMLElement;
+                        if (target.closest('a, button')) {
+                          return;
+                        }
+                        setSelectedSkillId((prev) => (prev === skill.id ? null : skill.id));
+                      }}
                     >
                       <span className="stack-card-top-slash" aria-hidden="true" />
-
-                      <div className="stack-card-topbar">
-                        <span className="stack-card-cat">
-                          {pick(CATEGORY_TAG_TEXT[skill.category])}
-                        </span>
-                        {isEquipped ? (
-                          <span className="stack-card-equipped-ribbon">
-                            {copy.equippedBadge}
-                          </span>
-                        ) : (
-                          <span className="stack-card-select-hint">{copy.selectHint}</span>
-                        )}
-                      </div>
 
                       <div className="stack-card-head">
                         <span className="stack-card-icon">
                           <SkillIcon iconKey={skill.iconKey} />
                         </span>
                         <div className="stack-card-title-group">
-                          <span className="stack-card-name">{skill.name}</span>
+                          <h3 className="stack-card-name">{skill.name}</h3>
+                          <span className="stack-card-cat">
+                            {pick(CATEGORY_TAG_TEXT[skill.category])}
+                          </span>
                         </div>
-                        <span className={`stack-card-rank${isMaxRank ? ' is-max' : ''}`}>
-                          {skill.rankLabel}
+                      </div>
+
+                      <div className="stack-card-prof-row">
+                        <span className={`stack-prof-badge stack-prof-badge--${skill.proficiency}`}>
+                          <span className="stack-tier-dots" aria-hidden="true">
+                            {[1, 2, 3].map((step) => (
+                              <span
+                                key={step}
+                                className={`stack-tier-dot${step <= prof.filledBars ? ' is-on' : ''}`}
+                              />
+                            ))}
+                          </span>
+                          <span>{pick(prof.label)}</span>
                         </span>
                       </div>
 
                       <p className="stack-card-summary">{pick(skill.summary)}</p>
 
                       <div className="stack-card-foot">
-                        <div className="stack-card-meta">
-                          <span className="stack-card-focus">{skill.years}</span>
-                          <span className="stack-card-level">{clampedLevel}%</span>
-                        </div>
-                        <span className="stack-card-bar" aria-hidden="true">
-                          <span
-                            className="stack-card-bar-fill"
-                            style={{ width: `${clampedLevel}%` }}
-                          />
-                        </span>
+                        <span className="stack-projects-label">{copy.usedInLabel}</span>
+                        {projectRefs.length > 0 ? (
+                          <div className="stack-projects-list">
+                            {projectRefs.map((ref) => {
+                              const isExternal =
+                                ref.external || /^https?:\/\//i.test(ref.to);
+                              if (isExternal) {
+                                return (
+                                  <a
+                                    key={`${skill.id}-${ref.label}`}
+                                    href={ref.to}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="stack-project-chip"
+                                  >
+                                    <span>{ref.label}</span>
+                                    <ExternalLinkIcon size={11} />
+                                  </a>
+                                );
+                              }
+                              return (
+                                <RouteLink
+                                  key={`${skill.id}-${ref.label}`}
+                                  to={ref.to}
+                                  className="stack-project-chip stack-project-chip--internal"
+                                >
+                                  <span>{ref.label}</span>
+                                  <ArrowRightIcon size={12} />
+                                </RouteLink>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <span className="stack-projects-empty">{copy.dailyWorkflow}</span>
+                        )}
                       </div>
-                    </button>
+                    </article>
                   );
                 })}
               </div>

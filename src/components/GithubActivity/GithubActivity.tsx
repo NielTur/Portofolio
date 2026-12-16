@@ -1,6 +1,12 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { portfolioConfig } from '../../data/portfolio.config';
 import { useLanguage } from '../../context/LanguageContext';
+import { useReveal } from '../../hooks/useReveal';
+import {
+  ExternalLinkIcon,
+  GitHubIcon,
+  RefreshIcon,
+} from '../Icons/Icons';
 import {
   fetchGithubPushActivity,
   type GithubFetchResult,
@@ -9,14 +15,13 @@ import type { GithubPushActivityItem, Locale } from '../../types/portfolio';
 import './GithubActivity.css';
 
 export interface GithubActivityProps {
-  username: string;
-  onUsernameChange: (u: string) => void;
+  username?: string;
 }
 
 interface DayBucket {
   dateKey: string;
   items: GithubPushActivityItem[];
-  totalCommits: number;
+  pushCount: number;
 }
 
 interface CalendarCell {
@@ -118,45 +123,106 @@ function formatSelectedPill(dateKey: string, locale: Locale): string {
   return `${m}/${pad2(d)} (${weekdayShort})`;
 }
 
-function getFallbackReasonCopy(
+function getUnavailableCopy(
   reason: GithubFetchResult<GithubPushActivityItem>['reason'],
   username: string,
   locale: Locale,
-): string {
-  const displayUser = username.trim() || portfolioConfig.githubUsername;
+): { title: string; body: string } {
   switch (reason) {
-    case 'placeholder':
-      return locale === 'id'
-        ? 'Menampilkan data demo kurasi. Masukkan username GitHub publik di atas untuk memuat aktivitas secara langsung.'
-        : 'Showing curated demo pushes. Enter any public GitHub handle above to fetch live push activity.';
-    case 'rate-limit':
-      return locale === 'id'
-        ? `Batas permintaan GitHub API tercapai — menampilkan snapshot aktivitas push lokal @${displayUser}.`
-        : `GitHub API rate limit reached — showing local push activity snapshot for @${displayUser}.`;
-    case 'not-found':
-      return locale === 'id'
-        ? `Akun GitHub @${displayUser} tidak ditemukan — menampilkan snapshot aktivitas lokal.`
-        : `GitHub user @${displayUser} was not found — showing local activity snapshot.`;
     case 'empty':
       return locale === 'id'
-        ? `Belum ada event push publik terbaru untuk @${displayUser} — menampilkan snapshot aktivitas lokal.`
-        : `No recent public push events found for @${displayUser} — showing local activity snapshot.`;
+        ? {
+            title: 'Belum Ada Event Push Publik Terbaru',
+            body: `GitHub API tidak mengembalikan event push publik untuk @${username} dalam jendela event publik terbaru. Tidak ada aktivitas simulasi yang ditampilkan.`,
+          }
+        : {
+            title: 'No Recent Public Push Events',
+            body: `GitHub's public events API returned no push events for @${username} within its recent activity window. No simulated activity is shown.`,
+          };
+    case 'rate-limit':
+      return locale === 'id'
+        ? {
+            title: 'Batas Permintaan GitHub API Tercapai',
+            body: `Permintaan ke GitHub API untuk @${username} sementara dibatasi. Silakan coba lagi beberapa saat atau lihat profil GitHub secara langsung.`,
+          }
+        : {
+            title: 'GitHub API Rate Limit Reached',
+            body: `Live requests to the GitHub API for @${username} are temporarily rate-limited. Please retry shortly or view the GitHub profile directly.`,
+          };
+    case 'not-found':
+      return locale === 'id'
+        ? {
+            title: 'Akun GitHub Tidak Ditemukan',
+            body: `Akun @${username} tidak ditemukan melalui GitHub public API.`,
+          }
+        : {
+            title: 'GitHub Account Not Found',
+            body: `The account @${username} could not be found via the GitHub public API.`,
+          };
     case 'network-error':
     default:
       return locale === 'id'
-        ? `Tidak dapat terhubung ke GitHub API untuk @${displayUser} (offline/dibatasi) — menampilkan snapshot aktivitas lokal.`
-        : `Unable to reach GitHub API for @${displayUser} (offline or restricted) — showing local activity snapshot.`;
+        ? {
+            title: 'Aktivitas GitHub Langsung Tidak Tersedia',
+            body: `Data aktivitas push langsung untuk @${username} gagal dimuat (koneksi offline atau dibatasi). Tidak ada data push buatan yang ditampilkan.`,
+          }
+        : {
+            title: 'Live GitHub Activity Unavailable',
+            body: `Live push activity for @${username} could not be loaded (offline or restricted). No fabricated or simulated push logs are shown.`,
+          };
   }
 }
 
-export function GithubActivity({
-  username,
-  onUsernameChange,
-}: GithubActivityProps) {
-  const { locale, pick } = useLanguage();
+function RepoIcon() {
+  return (
+    <svg
+      className="ga-push-card__repo-icon"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M3 2.5C3 1.95 3.45 1.5 4 1.5H12.5V14.5H4C3.45 14.5 3 14.05 3 13.5V2.5Z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
+      <path d="M3 11.5H12.5" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}
 
-  const [inputHandle, setInputHandle] = useState(username);
-  const [reloadTick, setReloadTick] = useState(0);
+function BranchIcon() {
+  return (
+    <svg
+      className="ga-branch-pill__icon"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="4.5" cy="3.5" r="1.75" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="4.5" cy="12.5" r="1.75" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="11.5" cy="6" r="1.75" stroke="currentColor" strokeWidth="1.4" />
+      <path
+        d="M4.5 5.25V10.75M11.5 7.75C11.5 9.8 9.2 10.5 6.25 10.5H4.5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function GithubActivity({ username }: GithubActivityProps) {
+  const { locale, pick } = useLanguage();
+  const { ref: sectionRef, isVisible } = useReveal<HTMLElement>({
+    threshold: 0.05,
+  });
+
+  const activeUsername = (username ?? portfolioConfig.githubUsername).trim();
+  const profileUrl = `https://github.com/${encodeURIComponent(activeUsername)}`;
+
+  const [refreshTick, setRefreshTick] = useState(0);
+  const forceRefreshRef = useRef(false);
   const [loading, setLoading] = useState(true);
   const [result, setResult] =
     useState<GithubFetchResult<GithubPushActivityItem> | null>(null);
@@ -165,22 +231,23 @@ export function GithubActivity({
   const [viewYear, setViewYear] = useState(now.getFullYear());
   const [viewMonth, setViewMonth] = useState(now.getMonth());
   const [selectedDateKey, setSelectedDateKey] = useState<string | null>(null);
-  const [expandedCardIds, setExpandedCardIds] = useState<Record<string, boolean>>(
-    {},
-  );
-
-  useEffect(() => {
-    setInputHandle(username);
-  }, [username]);
+  const [expandedCardIds, setExpandedCardIds] = useState<
+    Record<string, boolean>
+  >({});
 
   useEffect(() => {
     const controller = new AbortController();
     let cancelled = false;
+    const forceRefresh = forceRefreshRef.current;
+    forceRefreshRef.current = false;
     setLoading(true);
     setSelectedDateKey(null);
     setExpandedCardIds({});
 
-    fetchGithubPushActivity(username, controller.signal)
+    fetchGithubPushActivity(activeUsername, {
+      signal: controller.signal,
+      forceRefresh,
+    })
       .then((data) => {
         if (cancelled || controller.signal.aborted) return;
         setResult(data);
@@ -189,9 +256,9 @@ export function GithubActivity({
       .catch(() => {
         if (cancelled || controller.signal.aborted) return;
         setResult({
-          items: portfolioConfig.fallbackGithubActivity,
-          source: 'fallback',
-          username,
+          items: [],
+          source: 'unavailable',
+          username: activeUsername,
           reason: 'network-error',
           fetchedAt: new Date().toISOString(),
         });
@@ -202,9 +269,20 @@ export function GithubActivity({
       cancelled = true;
       controller.abort();
     };
-  }, [username, reloadTick]);
+  }, [activeUsername, refreshTick]);
 
-  const items = useMemo(() => result?.items ?? [], [result]);
+  const handleRefresh = useCallback(() => {
+    forceRefreshRef.current = true;
+    setRefreshTick((t) => t + 1);
+  }, []);
+
+  const items = useMemo(
+    () => (result?.source === 'live' ? result.items : []),
+    [result],
+  );
+
+  const isLiveWithItems = result?.source === 'live' && items.length > 0;
+  const isEmptyLive = result?.source === 'live' && items.length === 0;
 
   const latestPushDate = useMemo(() => {
     let latest: Date | null = null;
@@ -226,7 +304,7 @@ export function GithubActivity({
       setViewYear(today.getFullYear());
       setViewMonth(today.getMonth());
     }
-  }, [latestPushDate, username]);
+  }, [latestPushDate]);
 
   const dayBuckets = useMemo(() => {
     const map = new Map<string, DayBucket>();
@@ -237,12 +315,12 @@ export function GithubActivity({
       const existing = map.get(key);
       if (existing) {
         existing.items.push(item);
-        existing.totalCommits += Math.max(item.commitCount, item.commits.length, 1);
+        existing.pushCount += 1;
       } else {
         map.set(key, {
           dateKey: key,
           items: [item],
-          totalCommits: Math.max(item.commitCount, item.commits.length, 1),
+          pushCount: 1,
         });
       }
     }
@@ -250,77 +328,75 @@ export function GithubActivity({
   }, [items]);
 
   const stats = useMemo(() => {
-    const totalPushes = items.length;
-    let totalCommits = 0;
     const repos = new Set<string>();
     for (const item of items) {
-      totalCommits += Math.max(item.commitCount, item.commits.length, 0);
       repos.add(item.repoName);
     }
     return {
-      totalPushes,
-      totalCommits,
+      pushEvents: items.length,
+      activeDays: dayBuckets.size,
       activeRepos: repos.size,
     };
-  }, [items]);
+  }, [items, dayBuckets]);
 
-  const { calendarCells, peakDateKeyInMonth, activeDaysInMonth } = useMemo(() => {
-    const firstDayWeekday = new Date(viewYear, viewMonth, 1).getDay();
-    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+  const { calendarCells, peakDateKeyInMonth, activeDaysInMonth } =
+    useMemo(() => {
+      const firstDayWeekday = new Date(viewYear, viewMonth, 1).getDay();
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
 
-    const cells: CalendarCell[] = [];
-    for (let i = 0; i < firstDayWeekday; i += 1) {
-      cells.push({
-        key: `blank-${viewYear}-${viewMonth}-${i}`,
-        day: null,
-        dateKey: null,
-        weekday: i,
-        bucket: null,
-        connectRight: false,
-      });
-    }
-
-    let peakKey: string | null = null;
-    let peakCommits = 0;
-    let activeCount = 0;
-
-    for (let day = 1; day <= daysInMonth; day += 1) {
-      const dateKey = `${viewYear}-${pad2(viewMonth + 1)}-${pad2(day)}`;
-      const bucket = dayBuckets.get(dateKey) ?? null;
-      const weekday = (firstDayWeekday + day - 1) % 7;
-
-      if (bucket) {
-        activeCount += 1;
-        if (bucket.totalCommits > peakCommits) {
-          peakCommits = bucket.totalCommits;
-          peakKey = dateKey;
-        }
+      const cells: CalendarCell[] = [];
+      for (let i = 0; i < firstDayWeekday; i += 1) {
+        cells.push({
+          key: `blank-${viewYear}-${viewMonth}-${i}`,
+          day: null,
+          dateKey: null,
+          weekday: i,
+          bucket: null,
+          connectRight: false,
+        });
       }
 
-      let connectRight = false;
-      if (bucket && weekday < 6 && day < daysInMonth) {
-        const nextKey = `${viewYear}-${pad2(viewMonth + 1)}-${pad2(day + 1)}`;
-        if (dayBuckets.has(nextKey)) {
-          connectRight = true;
+      let peakKey: string | null = null;
+      let peakPushes = 0;
+      let activeCount = 0;
+
+      for (let day = 1; day <= daysInMonth; day += 1) {
+        const dateKey = `${viewYear}-${pad2(viewMonth + 1)}-${pad2(day)}`;
+        const bucket = dayBuckets.get(dateKey) ?? null;
+        const weekday = (firstDayWeekday + day - 1) % 7;
+
+        if (bucket) {
+          activeCount += 1;
+          if (bucket.pushCount > peakPushes) {
+            peakPushes = bucket.pushCount;
+            peakKey = dateKey;
+          }
         }
+
+        let connectRight = false;
+        if (bucket && weekday < 6 && day < daysInMonth) {
+          const nextKey = `${viewYear}-${pad2(viewMonth + 1)}-${pad2(day + 1)}`;
+          if (dayBuckets.has(nextKey)) {
+            connectRight = true;
+          }
+        }
+
+        cells.push({
+          key: dateKey,
+          day,
+          dateKey,
+          weekday,
+          bucket,
+          connectRight,
+        });
       }
 
-      cells.push({
-        key: dateKey,
-        day,
-        dateKey,
-        weekday,
-        bucket,
-        connectRight,
-      });
-    }
-
-    return {
-      calendarCells: cells,
-      peakDateKeyInMonth: peakKey,
-      activeDaysInMonth: activeCount,
-    };
-  }, [viewYear, viewMonth, dayBuckets]);
+      return {
+        calendarCells: cells,
+        peakDateKeyInMonth: peakKey,
+        activeDaysInMonth: activeCount,
+      };
+    }, [viewYear, viewMonth, dayBuckets]);
 
   const displayedItems = useMemo(() => {
     if (!selectedDateKey) return items;
@@ -356,30 +432,6 @@ export function GithubActivity({
     setSelectedDateKey(null);
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const cleaned = inputHandle.trim().replace(/^@+/, '');
-    if (!cleaned) {
-      setInputHandle(username);
-      return;
-    }
-    if (cleaned === username) {
-      setReloadTick((t) => t + 1);
-    } else {
-      onUsernameChange(cleaned);
-    }
-  };
-
-  const handleResetUsername = () => {
-    const defaultUser = portfolioConfig.githubUsername;
-    setInputHandle(defaultUser);
-    if (username === defaultUser) {
-      setReloadTick((t) => t + 1);
-    } else {
-      onUsernameChange(defaultUser);
-    }
-  };
-
   const toggleExpandCard = (id: string) => {
     setExpandedCardIds((prev) => ({
       ...prev,
@@ -387,229 +439,168 @@ export function GithubActivity({
     }));
   };
 
-  const isDefaultUsername =
-    username.trim().toLowerCase() ===
-    portfolioConfig.githubUsername.trim().toLowerCase();
-
-  const activeSource = result?.source ?? 'fallback';
-  const activeDisplayUsername = result?.username || username;
+  const unavailableCopy = getUnavailableCopy(
+    isEmptyLive ? 'empty' : result?.reason,
+    activeUsername,
+    locale,
+  );
 
   return (
     <section
       id="activity"
-      className="gh-activity"
-      aria-labelledby="gh-activity-heading"
+      ref={sectionRef}
+      className={`ga-section${isVisible ? ' ga-section--visible' : ''}`}
+      aria-labelledby="ga-heading"
     >
-      <div className="gh-activity__inner">
-        {/* Top Control Strip */}
-        <div className="gh-activity__top">
-          <div className="gh-activity__heading-block">
-            <div className="gh-activity__kicker-row">
-              <span className="gh-activity__index-tag">
-                <span>03 // GITHUB PUSH LOG</span>
+      <div className="ga-inner">
+        {/* Top Header */}
+        <header className="ga-top">
+          <div className="ga-heading-block">
+            <div className="ga-kicker-row">
+              <span className="ga-index-tag">
+                <span>
+                  {pick({
+                    en: 'LIVE FEED // GITHUB ACTIVITY',
+                    id: 'UMPAN LANGSUNG // AKTIVITAS GITHUB',
+                  })}
+                </span>
               </span>
-              <span className="gh-activity__jp" lang="ja">
-                アクティビティ
-              </span>
+              <a
+                href={profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ga-handle-link"
+              >
+                <GitHubIcon size={14} />
+                @{activeUsername}
+                <ExternalLinkIcon size={12} />
+              </a>
             </div>
-            <h2 id="gh-activity-heading" className="gh-activity__title">
+            <h2 id="ga-heading" className="ga-title">
               {pick({
-                en: 'PUSH CALENDAR & COMMIT FEED',
-                id: 'KALENDER PUSH & LOG KOMIT',
+                en: 'PUSH CALENDAR & ACTIVITY LOG',
+                id: 'KALENDER PUSH & LOG AKTIVITAS',
               })}
             </h2>
           </div>
 
-          <div className="gh-activity__controls">
-            {/* Status Pill */}
-            <div className="gh-activity__status-row" role="status" aria-live="polite">
+          <div className="ga-controls">
+            <div role="status" aria-live="polite">
               {loading ? (
-                <span className="gh-status-pill gh-status-pill--loading">
-                  <span className="gh-status-pill__dot" aria-hidden="true" />
+                <span className="ga-status-pill ga-status-pill--loading">
+                  <span className="ga-status-pill__dot" aria-hidden="true" />
                   {pick({
                     en: 'SYNCING GITHUB API...',
                     id: 'MENYINKRONKAN GITHUB API...',
                   })}
                 </span>
-              ) : activeSource === 'live' ? (
-                <span className="gh-status-pill gh-status-pill--live">
-                  <span className="gh-status-pill__dot" aria-hidden="true" />
-                  {pick({
-                    en: `LIVE GITHUB API · @${activeDisplayUsername}`,
-                    id: `LIVE GITHUB API · @${activeDisplayUsername}`,
-                  })}
+              ) : isLiveWithItems ? (
+                <span className="ga-status-pill ga-status-pill--live">
+                  <span className="ga-status-pill__dot" aria-hidden="true" />
+                  {`LIVE GITHUB API · @${activeUsername}`}
                 </span>
               ) : (
-                <span className="gh-status-pill gh-status-pill--fallback">
-                  <span className="gh-status-pill__diamond" aria-hidden="true" />
-                  {result?.reason === 'placeholder'
-                    ? pick({
-                        en: 'DEMO / FALLBACK DATA',
-                        id: 'DATA DEMO / FALLBACK',
-                      })
-                    : pick({
-                        en: `FALLBACK SNAPSHOT · @${activeDisplayUsername}`,
-                        id: `SNAPSHOT FALLBACK · @${activeDisplayUsername}`,
-                      })}
+                <span className="ga-status-pill ga-status-pill--unavailable">
+                  <span className="ga-status-pill__dot" aria-hidden="true" />
+                  {pick({
+                    en: isEmptyLive ? 'NO RECENT PUSHES' : 'GITHUB UNAVAILABLE',
+                    id: isEmptyLive
+                      ? 'BELUM ADA PUSH BARU'
+                      : 'GITHUB TIDAK TERSEDIA',
+                  })}
                 </span>
               )}
             </div>
 
-            {/* Inline GitHub Username Switcher */}
-            <form
-              className="gh-switcher"
-              onSubmit={handleSubmit}
+            <button
+              type="button"
+              className="ga-refresh-btn"
+              onClick={handleRefresh}
+              disabled={loading}
               aria-label={pick({
-                en: 'Switch GitHub username',
-                id: 'Ganti username GitHub',
+                en: 'Refresh GitHub activity',
+                id: 'Muat ulang aktivitas GitHub',
               })}
             >
-              <label className="gh-switcher__field">
-                <span className="gh-switcher__at" aria-hidden="true">
-                  @
-                </span>
-                <input
-                  type="text"
-                  className="gh-switcher__input"
-                  value={inputHandle}
-                  onChange={(e) => setInputHandle(e.target.value)}
-                  placeholder={portfolioConfig.githubUsername}
-                  autoComplete="off"
-                  spellCheck={false}
-                  aria-label={pick({
-                    en: 'GitHub username',
-                    id: 'Username GitHub',
-                  })}
-                />
-              </label>
-              <button
-                type="submit"
-                className="gh-switcher__submit"
-                disabled={loading}
-              >
-                <span>
-                  {pick({ en: 'FETCH LIVE', id: 'MUAT DATA' })}
-                </span>
-              </button>
-              <button
-                type="button"
-                className="gh-switcher__reset"
-                onClick={handleResetUsername}
-                disabled={loading || isDefaultUsername}
-                title={pick({
-                  en: `Reset to default (${portfolioConfig.githubUsername})`,
-                  id: `Reset ke default (${portfolioConfig.githubUsername})`,
-                })}
-              >
-                <span>{pick({ en: 'RESET', id: 'RESET' })}</span>
-              </button>
-            </form>
-          </div>
-        </div>
-
-        {/* Fallback notice banner (when not loading and in fallback mode) */}
-        {!loading && activeSource === 'fallback' && (
-          <div className="gh-activity__notice" role="note">
-            <svg
-              className="gh-activity__notice-icon"
-              viewBox="0 0 20 20"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M10 2L18.5 17H1.5L10 2Z"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinejoin="round"
+              <RefreshIcon
+                className={loading ? 'ga-spin' : undefined}
+                size={15}
               />
-              <path
-                d="M10 7.5V11.5"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-              />
-              <circle cx="10" cy="14.3" r="1" fill="currentColor" />
-            </svg>
-            <p className="gh-activity__notice-text">
-              {getFallbackReasonCopy(result?.reason, username, locale)}
-            </p>
+              <span>{pick({ en: 'Refresh', id: 'Muat Ulang' })}</span>
+            </button>
           </div>
-        )}
+        </header>
 
-        {/* Persona 3 Reload Split Calendar Stage */}
-        <div className="p3-cal-stage">
-          {/* LEFT PANEL: Curved Electric Blue P3R Calendar */}
-          <div className="p3-cal-canvas">
-            <div className="p3-cal-canvas__caustics" aria-hidden="true" />
-            <div className="p3-cal-canvas__waterline" aria-hidden="true" />
+        {/* Split Calendar + Feed Stage */}
+        <div className="ga-stage">
+          {/* LEFT PANEL: Curved Electric Blue Calendar */}
+          <div className="ga-cal-canvas">
+            <div className="ga-cal-canvas__caustics" aria-hidden="true" />
+            <div className="ga-cal-canvas__waterline" aria-hidden="true" />
 
-            {/* Top P3R Calendar Header */}
-            <div className="p3-cal-head">
-              <div className="p3-cal-brand">
-                <span className="p3-cal-brand__word">CALENDAR</span>
-                <span className="p3-cal-brand__year">{viewYear}</span>
+            <div className="ga-cal-head">
+              <div className="ga-cal-brand">
+                <span className="ga-cal-brand__word">CALENDAR</span>
+                <span className="ga-cal-brand__year">{viewYear}</span>
               </div>
 
               <div
-                className="p3-cal-month-nav"
+                className="ga-cal-month-nav"
                 aria-label={pick({
-                  en: 'Calendar month selector',
-                  id: 'Pemilih bulan kalender',
+                  en: 'Calendar month navigation',
+                  id: 'Navigasi bulan kalender',
                 })}
               >
                 <button
                   type="button"
-                  className="p3-cal-nav-btn"
+                  className="ga-cal-nav-btn"
                   onClick={handlePrevMonth}
                   aria-label={pick({
                     en: 'Previous month',
                     id: 'Bulan sebelumnya',
                   })}
                 >
-                  <span className="p3-cal-nav-btn__num">{prevMonthNumber}</span>
-                  <span className="p3-cal-nav-btn__arrow" aria-hidden="true">
-                    ◀
+                  <span className="ga-cal-nav-btn__num">{prevMonthNumber}</span>
+                  <span className="ga-cal-nav-btn__chevron" aria-hidden="true">
+                    ‹
                   </span>
-                  <span className="p3-cal-nav-btn__bumper">LB</span>
                 </button>
 
-                <div className="p3-cal-giant-month" aria-live="polite">
-                  <span className="p3-cal-giant-month__num">
+                <div className="ga-cal-giant-month" aria-live="polite">
+                  <span className="ga-cal-giant-month__num">
                     {currentMonthNumber}
                   </span>
-                  <span className="p3-cal-giant-month__label">
-                    {MONTH_NAMES[locale][viewMonth]} · {currentMonthNumber}月
+                  <span className="ga-cal-giant-month__label">
+                    {MONTH_NAMES[locale][viewMonth]}
                   </span>
                 </div>
 
                 <button
                   type="button"
-                  className="p3-cal-nav-btn"
+                  className="ga-cal-nav-btn"
                   onClick={handleNextMonth}
                   aria-label={pick({
                     en: 'Next month',
                     id: 'Bulan berikutnya',
                   })}
                 >
-                  <span className="p3-cal-nav-btn__bumper">RB</span>
-                  <span className="p3-cal-nav-btn__arrow" aria-hidden="true">
-                    ▶
+                  <span className="ga-cal-nav-btn__chevron" aria-hidden="true">
+                    ›
                   </span>
-                  <span className="p3-cal-nav-btn__num">{nextMonthNumber}</span>
+                  <span className="ga-cal-nav-btn__num">{nextMonthNumber}</span>
                 </button>
               </div>
             </div>
 
-            {/* Weekday Header Row */}
-            <div className="p3-cal-weekdays" aria-hidden="true">
+            <div className="ga-cal-weekdays" aria-hidden="true">
               {WEEKDAYS[locale].map((dayLabel, idx) => (
                 <div
                   key={dayLabel}
-                  className={`p3-cal-weekday${
+                  className={`ga-cal-weekday${
                     idx === 0
-                      ? ' p3-cal-weekday--sun'
+                      ? ' ga-cal-weekday--sun'
                       : idx === 6
-                        ? ' p3-cal-weekday--sat'
+                        ? ' ga-cal-weekday--sat'
                         : ''
                   }`}
                 >
@@ -618,9 +609,8 @@ export function GithubActivity({
               ))}
             </div>
 
-            {/* Interactive Date Grid */}
             <div
-              className="p3-cal-grid"
+              className="ga-cal-grid"
               role="group"
               aria-label={pick({
                 en: 'Push activity dates',
@@ -633,7 +623,7 @@ export function GithubActivity({
                   return (
                     <div
                       key={cell.key}
-                      className="p3-cal-cell p3-cal-cell--empty"
+                      className="ga-cal-cell ga-cal-cell--empty"
                       aria-hidden="true"
                     />
                   );
@@ -641,15 +631,17 @@ export function GithubActivity({
 
                 const dayTypeClass =
                   cell.weekday === 0
-                    ? 'p3-cal-day--sun'
+                    ? 'ga-cal-day--sun'
                     : cell.weekday === 6
-                      ? 'p3-cal-day--sat'
+                      ? 'ga-cal-day--sat'
                       : '';
 
                 if (!bucket) {
                   return (
-                    <div key={cell.key} className="p3-cal-cell">
-                      <span className={`p3-cal-day p3-cal-day--idle ${dayTypeClass}`}>
+                    <div key={cell.key} className="ga-cal-cell">
+                      <span
+                        className={`ga-cal-day ga-cal-day--idle ${dayTypeClass}`}
+                      >
                         {day}
                       </span>
                     </div>
@@ -658,21 +650,20 @@ export function GithubActivity({
 
                 const isSelected = selectedDateKey === dateKey;
                 const isPeak = dateKey === peakDateKeyInMonth;
-                const pushCount = bucket.items.length;
-                const commitTotal = bucket.totalCommits;
+                const { pushCount } = bucket;
 
                 return (
                   <div
                     key={cell.key}
-                    className={`p3-cal-cell${
-                      cell.connectRight ? ' p3-cal-cell--streak' : ''
+                    className={`ga-cal-cell${
+                      cell.connectRight ? ' ga-cal-cell--streak' : ''
                     }`}
                   >
                     <button
                       type="button"
-                      className={`p3-cal-day p3-cal-day--active ${dayTypeClass}${
-                        isPeak ? ' p3-cal-day--peak' : ''
-                      }${isSelected ? ' p3-cal-day--selected' : ''}`}
+                      className={`ga-cal-day ga-cal-day--active ${dayTypeClass}${
+                        isPeak ? ' ga-cal-day--peak' : ''
+                      }${isSelected ? ' ga-cal-day--selected' : ''}`}
                       onClick={() =>
                         setSelectedDateKey((prev) =>
                           prev === dateKey ? null : dateKey,
@@ -681,79 +672,86 @@ export function GithubActivity({
                       aria-pressed={isSelected}
                       aria-label={
                         locale === 'id'
-                          ? `${day} ${MONTH_NAMES.id[viewMonth]}: ${pushCount} push, ${commitTotal} komit`
-                          : `${MONTH_NAMES.en[viewMonth]} ${day}: ${pushCount} pushes, ${commitTotal} commits`
+                          ? `${day} ${MONTH_NAMES.id[viewMonth]}: ${pushCount} event push`
+                          : `${MONTH_NAMES.en[viewMonth]} ${day}: ${pushCount} push ${pushCount === 1 ? 'event' : 'events'}`
                       }
                       title={
                         locale === 'id'
-                          ? `${pushCount} push · ${commitTotal} komit`
-                          : `${pushCount} push(es) · ${commitTotal} commit(s)`
+                          ? `${pushCount} event push`
+                          : `${pushCount} push ${pushCount === 1 ? 'event' : 'events'}`
                       }
                     >
-                      <span className="p3-cal-day__badge" aria-hidden="true" />
-                      <span className="p3-cal-day__num">{day}</span>
-                      <span className="p3-cal-day__dot" aria-hidden="true" />
+                      <span className="ga-cal-day__badge" aria-hidden="true" />
+                      <span className="ga-cal-day__num">{day}</span>
+                      <span className="ga-cal-day__dot" aria-hidden="true" />
                     </button>
                   </div>
                 );
               })}
             </div>
 
-            {/* Jump hint if navigated to a month without pushes */}
-            {!loading && activeDaysInMonth === 0 && latestPushDate && (
-              <div className="p3-cal-jump-row">
-                <span className="p3-cal-jump-row__text">
-                  {pick({
-                    en: 'No recorded pushes in this month.',
-                    id: 'Belum ada push tercatat di bulan ini.',
-                  })}
-                </span>
-                <button
-                  type="button"
-                  className="p3-cal-jump-btn"
-                  onClick={handleJumpToLatest}
-                >
-                  {pick({
-                    en: `Jump to ${latestPushDate.getMonth() + 1}/${latestPushDate.getFullYear()}`,
-                    id: `Ke ${latestPushDate.getMonth() + 1}/${latestPushDate.getFullYear()}`,
-                  })}
-                </button>
-              </div>
-            )}
+            {!loading &&
+              isLiveWithItems &&
+              activeDaysInMonth === 0 &&
+              latestPushDate && (
+                <div className="ga-cal-jump-row">
+                  <span className="ga-cal-jump-row__text">
+                    {pick({
+                      en: 'No recorded pushes in this month.',
+                      id: 'Tidak ada push tercatat di bulan ini.',
+                    })}
+                  </span>
+                  <button
+                    type="button"
+                    className="ga-cal-jump-btn"
+                    onClick={handleJumpToLatest}
+                  >
+                    {pick({
+                      en: `Jump to ${latestPushDate.getMonth() + 1}/${latestPushDate.getFullYear()}`,
+                      id: `Ke ${latestPushDate.getMonth() + 1}/${latestPushDate.getFullYear()}`,
+                    })}
+                  </button>
+                </div>
+              )}
 
-            {/* Legend & Quick Push Stats */}
-            <div className="p3-cal-footer">
-              <div className="p3-cal-legend" aria-hidden="true">
-                <span className="p3-cal-legend__item">
-                  <span className="p3-cal-legend__swatch p3-cal-legend__swatch--peak" />
-                  {pick({ en: 'Peak Day', id: 'Hari Puncak' })}
+            <div className="ga-cal-footer">
+              <div className="ga-cal-legend" aria-hidden="true">
+                <span className="ga-cal-legend__item">
+                  <span className="ga-cal-legend__swatch ga-cal-legend__swatch--peak" />
+                  {pick({ en: 'Most Active Day', id: 'Hari Teraktif' })}
                 </span>
-                <span className="p3-cal-legend__item">
-                  <span className="p3-cal-legend__swatch p3-cal-legend__swatch--active" />
+                <span className="ga-cal-legend__item">
+                  <span className="ga-cal-legend__swatch ga-cal-legend__swatch--active" />
                   {pick({ en: 'Push Day', id: 'Hari Push' })}
                 </span>
-                <span className="p3-cal-legend__item">
-                  <span className="p3-cal-legend__swatch p3-cal-legend__swatch--selected" />
+                <span className="ga-cal-legend__item">
+                  <span className="ga-cal-legend__swatch ga-cal-legend__swatch--selected" />
                   {pick({ en: 'Selected', id: 'Dipilih' })}
                 </span>
               </div>
 
-              <div className="p3-cal-stats">
-                <div className="p3-cal-stat">
-                  <span className="p3-cal-stat__value">{stats.totalPushes}</span>
-                  <span className="p3-cal-stat__label">
-                    {pick({ en: 'Total Pushes', id: 'Total Push' })}
+              <div className="ga-cal-stats">
+                <div className="ga-cal-stat">
+                  <span className="ga-cal-stat__value">
+                    {result?.source === 'live' ? stats.pushEvents : '—'}
+                  </span>
+                  <span className="ga-cal-stat__label">
+                    {pick({ en: 'Push Events', id: 'Event Push' })}
                   </span>
                 </div>
-                <div className="p3-cal-stat">
-                  <span className="p3-cal-stat__value">{stats.totalCommits}</span>
-                  <span className="p3-cal-stat__label">
-                    {pick({ en: 'Total Commits', id: 'Total Komit' })}
+                <div className="ga-cal-stat">
+                  <span className="ga-cal-stat__value">
+                    {result?.source === 'live' ? stats.activeDays : '—'}
+                  </span>
+                  <span className="ga-cal-stat__label">
+                    {pick({ en: 'Active Days', id: 'Hari Aktif' })}
                   </span>
                 </div>
-                <div className="p3-cal-stat">
-                  <span className="p3-cal-stat__value">{stats.activeRepos}</span>
-                  <span className="p3-cal-stat__label">
+                <div className="ga-cal-stat">
+                  <span className="ga-cal-stat__value">
+                    {result?.source === 'live' ? stats.activeRepos : '—'}
+                  </span>
+                  <span className="ga-cal-stat__label">
                     {pick({ en: 'Active Repos', id: 'Repo Aktif' })}
                   </span>
                 </div>
@@ -761,187 +759,190 @@ export function GithubActivity({
             </div>
           </div>
 
-          {/* RIGHT PANEL: Crisp White Editorial Feed with Bold Dark-Blue Header */}
-          <div className="p3-feed-panel">
-            <div className="p3-feed-panel__shards" aria-hidden="true" />
+          {/* RIGHT PANEL: Activity Feed */}
+          <div className="ga-feed-panel">
+            <div className="ga-feed-panel__shards" aria-hidden="true" />
 
-            <div className="p3-feed-header">
-              <div className="p3-feed-header__title-group">
-                <span className="p3-feed-header__sub">
-                  {pick({ en: 'Push-Log', id: 'Log-Push' })}
+            <div className="ga-feed-header">
+              <div className="ga-feed-header__title-group">
+                <span className="ga-feed-header__sub">
+                  {pick({ en: 'Push Log', id: 'Log Push' })}
                 </span>
-                <h3 className="p3-feed-header__big">
+                <h3 className="ga-feed-header__big">
                   {pick({ en: 'PUSHES', id: 'AKTIVITAS' })}
                 </h3>
               </div>
 
-              <div className="p3-feed-filter-bar">
-                <span className="p3-feed-date-pill">
+              <div className="ga-feed-filter-bar">
+                <span className="ga-feed-date-pill">
                   {selectedDateKey
                     ? formatSelectedPill(selectedDateKey, locale)
                     : pick({
-                        en: `ALL DATES · @${activeDisplayUsername}`,
-                        id: `SEMUA TANGGAL · @${activeDisplayUsername}`,
+                        en: `ALL DATES · @${activeUsername}`,
+                        id: `SEMUA TANGGAL · @${activeUsername}`,
                       })}
                 </span>
 
                 {selectedDateKey && (
                   <button
                     type="button"
-                    className="p3-feed-clear-btn"
+                    className="ga-feed-clear-btn"
                     onClick={() => setSelectedDateKey(null)}
                   >
-                    {pick({ en: 'All Dates ✕', id: 'Semua Tanggal ✕' })}
+                    {pick({ en: 'All Dates ×', id: 'Semua Tanggal ×' })}
                   </button>
                 )}
               </div>
             </div>
 
-            {/* Feed Cards List */}
-            <div className="p3-feed-list">
+            <div className="ga-feed-list">
               {loading ? (
                 <div
-                  className="p3-feed-skeletons"
+                  className="ga-skeletons"
                   aria-label={pick({
                     en: 'Loading push activity',
                     id: 'Memuat aktivitas push',
                   })}
                 >
                   {[0, 1, 2, 3].map((idx) => (
-                    <div key={idx} className="p3-skeleton-card">
-                      <div className="p3-skeleton-card__bar" />
-                      <div className="p3-skeleton-card__line p3-skeleton-card__line--wide" />
-                      <div className="p3-skeleton-card__line" />
+                    <div key={idx} className="ga-skeleton-card">
+                      <div className="ga-skeleton-card__bar" />
+                      <div className="ga-skeleton-card__line ga-skeleton-card__line--wide" />
+                      <div className="ga-skeleton-card__line" />
                     </div>
                   ))}
                 </div>
+              ) : !isLiveWithItems ? (
+                <div className="ga-empty-state" role="status">
+                  <p className="ga-empty-state__title">
+                    {unavailableCopy.title}
+                  </p>
+                  <p className="ga-empty-state__text">{unavailableCopy.body}</p>
+                  <div className="ga-empty-state__actions">
+                    <button
+                      type="button"
+                      className="ga-action-btn ga-action-btn--primary"
+                      onClick={handleRefresh}
+                    >
+                      <RefreshIcon size={14} />
+                      {pick({ en: 'Retry', id: 'Coba Lagi' })}
+                    </button>
+                    <a
+                      href={profileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ga-action-btn ga-action-btn--secondary"
+                    >
+                      <GitHubIcon size={14} />
+                      {pick({
+                        en: `View @${activeUsername} on GitHub`,
+                        id: `Lihat @${activeUsername} di GitHub`,
+                      })}
+                      <ExternalLinkIcon size={12} />
+                    </a>
+                  </div>
+                </div>
               ) : displayedItems.length === 0 ? (
-                <div className="p3-feed-empty">
-                  <p className="p3-feed-empty__title">
+                <div className="ga-empty-state">
+                  <p className="ga-empty-state__title">
                     {pick({
-                      en: 'No pushes recorded for this selection.',
-                      id: 'Tidak ada push tercatat untuk pilihan ini.',
+                      en: 'No push events on this date.',
+                      id: 'Tidak ada event push pada tanggal ini.',
                     })}
                   </p>
                   {selectedDateKey && (
                     <button
                       type="button"
-                      className="p3-feed-clear-btn"
+                      className="ga-action-btn ga-action-btn--secondary"
                       onClick={() => setSelectedDateKey(null)}
                     >
-                      {pick({ en: 'Show All Dates', id: 'Tampilkan Semua Tanggal' })}
+                      {pick({
+                        en: 'Show All Dates',
+                        id: 'Tampilkan Semua Tanggal',
+                      })}
                     </button>
                   )}
                 </div>
               ) : (
                 displayedItems.map((item) => {
                   const safeRepoUrl = getSafeHttpUrl(item.repoUrl);
+                  const safeCompareUrl = getSafeHttpUrl(item.compareUrl);
+                  const hasKnownCommitCount =
+                    typeof item.commitCount === 'number' &&
+                    item.commitCount > 0;
                   const isExpanded = Boolean(expandedCardIds[item.id]);
                   const visibleCommits = isExpanded
                     ? item.commits
                     : item.commits.slice(0, 2);
                   const hiddenCount = Math.max(0, item.commits.length - 2);
-                  const displayCommitCount = Math.max(
-                    item.commitCount,
-                    item.commits.length,
-                  );
 
                   return (
-                    <article key={item.id} className="p3-push-card">
-                      <header className="p3-push-card__head">
-                        <div className="p3-push-card__repo-wrap">
-                          <svg
-                            className="p3-push-card__repo-icon"
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            aria-hidden="true"
-                          >
-                            <path
-                              d="M3 2.5C3 1.95 3.45 1.5 4 1.5H12.5V14.5H4C3.45 14.5 3 14.05 3 13.5V2.5Z"
-                              stroke="currentColor"
-                              strokeWidth="1.4"
-                            />
-                            <path
-                              d="M3 11.5H12.5"
-                              stroke="currentColor"
-                              strokeWidth="1.4"
-                            />
-                          </svg>
+                    <article key={item.id} className="ga-push-card">
+                      <header className="ga-push-card__head">
+                        <div className="ga-push-card__repo-wrap">
+                          <RepoIcon />
                           {safeRepoUrl ? (
                             <a
                               href={safeRepoUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="p3-push-card__repo-link"
+                              className="ga-push-card__repo-link"
                             >
                               {item.repoName}
                             </a>
                           ) : (
-                            <span className="p3-push-card__repo-link">
+                            <span className="ga-push-card__repo-link">
                               {item.repoName}
                             </span>
                           )}
                         </div>
 
-                        <div className="p3-push-card__badges">
-                          <span className="p3-branch-pill">
-                            <svg
-                              className="p3-branch-pill__icon"
-                              viewBox="0 0 16 16"
-                              fill="none"
-                              aria-hidden="true"
-                            >
-                              <circle
-                                cx="4.5"
-                                cy="3.5"
-                                r="1.75"
-                                stroke="currentColor"
-                                strokeWidth="1.4"
-                              />
-                              <circle
-                                cx="4.5"
-                                cy="12.5"
-                                r="1.75"
-                                stroke="currentColor"
-                                strokeWidth="1.4"
-                              />
-                              <circle
-                                cx="11.5"
-                                cy="6"
-                                r="1.75"
-                                stroke="currentColor"
-                                strokeWidth="1.4"
-                              />
-                              <path
-                                d="M4.5 5.25V10.75M11.5 7.75C11.5 9.8 9.2 10.5 6.25 10.5H4.5"
-                                stroke="currentColor"
-                                strokeWidth="1.4"
-                                strokeLinecap="round"
-                              />
-                            </svg>
+                        <div className="ga-push-card__badges">
+                          <span className="ga-branch-pill">
+                            <BranchIcon />
                             {item.branch || 'main'}
                           </span>
-                          <span className="p3-commit-count">
-                            {displayCommitCount}{' '}
-                            {locale === 'id'
-                              ? 'komit'
-                              : displayCommitCount === 1
-                                ? 'commit'
-                                : 'commits'}
+                          <span className="ga-event-badge">
+                            {hasKnownCommitCount
+                              ? `${item.commitCount} ${
+                                  locale === 'id'
+                                    ? 'komit'
+                                    : item.commitCount === 1
+                                      ? 'commit'
+                                      : 'commits'
+                                }`
+                              : pick({ en: 'Push Event', id: 'Event Push' })}
                           </span>
                         </div>
                       </header>
 
-                      <div className="p3-push-card__body">
-                        <time
-                          className="p3-push-card__time"
-                          dateTime={item.createdAt}
-                        >
-                          {formatDateTime(item.createdAt, locale)}
-                        </time>
+                      <div className="ga-push-card__body">
+                        <div className="ga-push-card__subrow">
+                          <time
+                            className="ga-push-card__time"
+                            dateTime={item.createdAt}
+                          >
+                            {formatDateTime(item.createdAt, locale)}
+                          </time>
+
+                          {safeCompareUrl && (
+                            <a
+                              href={safeCompareUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="ga-compare-link"
+                            >
+                              {pick({
+                                en: 'Compare changes',
+                                id: 'Bandingkan perubahan',
+                              })}
+                              <ExternalLinkIcon size={12} />
+                            </a>
+                          )}
+                        </div>
 
                         {visibleCommits.length > 0 ? (
-                          <ul className="p3-commit-list">
+                          <ul className="ga-commit-list">
                             {visibleCommits.map((commit, idx) => {
                               const safeCommitUrl = getSafeHttpUrl(commit.url);
                               const shortSha = (commit.sha || '').slice(0, 7);
@@ -952,27 +953,27 @@ export function GithubActivity({
                               return (
                                 <li
                                   key={`${item.id}-${commit.sha || idx}`}
-                                  className="p3-commit-row"
+                                  className="ga-commit-row"
                                 >
                                   {safeCommitUrl && shortSha ? (
                                     <a
                                       href={safeCommitUrl}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="p3-commit-sha"
+                                      className="ga-commit-sha"
                                     >
                                       {shortSha}
                                     </a>
                                   ) : (
-                                    <code className="p3-commit-sha p3-commit-sha--plain">
-                                      {shortSha || 'commit'}
+                                    <code className="ga-commit-sha ga-commit-sha--plain">
+                                      {shortSha || 'head'}
                                     </code>
                                   )}
-                                  <span className="p3-commit-msg">
+                                  <span className="ga-commit-msg">
                                     {firstLine ||
                                       pick({
-                                        en: 'Updated repository files',
-                                        id: 'Memperbarui file repositori',
+                                        en: 'Inspect head commit on GitHub',
+                                        id: 'Lihat komit head di GitHub',
                                       })}
                                   </span>
                                 </li>
@@ -980,17 +981,23 @@ export function GithubActivity({
                             })}
                           </ul>
                         ) : (
-                          <p className="p3-commit-summary">
-                            {locale === 'id'
-                              ? `Push ${displayCommitCount} komit ke branch ${item.branch || 'main'}.`
-                              : `Pushed ${displayCommitCount} commit${displayCommitCount === 1 ? '' : 's'} to ${item.branch || 'main'}.`}
+                          <p className="ga-commit-note">
+                            {safeCompareUrl
+                              ? pick({
+                                  en: 'GitHub omitted individual commit details from this public event payload. Open the compare link above to inspect changes.',
+                                  id: 'GitHub tidak menyertakan rincian komit pada payload event publik ini. Buka tautan perbandingan di atas untuk melihat perubahan.',
+                                })
+                              : pick({
+                                  en: 'GitHub omitted individual commit details from this public event payload. Open the repository on GitHub to inspect recent commits.',
+                                  id: 'GitHub tidak menyertakan rincian komit pada payload event publik ini. Buka repositori di GitHub untuk melihat komit terbaru.',
+                                })}
                           </p>
                         )}
 
                         {hiddenCount > 0 && (
                           <button
                             type="button"
-                            className="p3-commit-toggle"
+                            className="ga-commit-toggle"
                             onClick={() => toggleExpandCard(item.id)}
                             aria-expanded={isExpanded}
                           >
@@ -1011,12 +1018,12 @@ export function GithubActivity({
               )}
             </div>
 
-            <div className="p3-feed-guide" aria-hidden="true">
-              <span className="p3-feed-guide__line" />
-              <span className="p3-feed-guide__hint">
+            <div className="ga-feed-guide" aria-hidden="true">
+              <span className="ga-feed-guide__line" />
+              <span className="ga-feed-guide__hint">
                 {pick({
-                  en: 'Click highlighted calendar dates to filter push logs',
-                  id: 'Klik tanggal bercahaya di kalender untuk memfilter log push',
+                  en: 'Click highlighted dates to filter push events · Counts reflect live public GitHub events only',
+                  id: 'Klik tanggal bercahaya untuk memfilter event push · Data hanya berasal dari GitHub API publik',
                 })}
               </span>
             </div>

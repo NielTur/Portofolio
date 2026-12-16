@@ -10,7 +10,11 @@ import {
 
 export type Theme = 'light' | 'dark';
 
-const STORAGE_KEY = 'persona-portfolio-theme';
+const STORAGE_KEY = 'niel-portfolio-theme';
+const THEME_COLORS: Record<Theme, string> = {
+  dark: '#050B1A',
+  light: '#FFFFFF',
+};
 
 interface ThemeContextValue {
   theme: Theme;
@@ -24,6 +28,10 @@ function applyThemeToDocument(theme: Theme): void {
   if (typeof document === 'undefined') return;
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
+  const metaThemeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (metaThemeColor) {
+    metaThemeColor.content = THEME_COLORS[theme];
+  }
 }
 
 function readInitialTheme(): Theme {
@@ -43,7 +51,7 @@ function readInitialTheme(): Theme {
     }
   }
 
-  return 'light';
+  return 'dark';
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -63,7 +71,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'));
+    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
   const value = useMemo<ThemeContextValue>(

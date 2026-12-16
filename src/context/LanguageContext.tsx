@@ -9,7 +9,7 @@ import {
 } from 'react';
 import type { Locale, LocalizedText } from '../types/portfolio';
 
-const STORAGE_KEY = 'blue_persona_portfolio_locale';
+const STORAGE_KEY = 'niel-portfolio-locale';
 
 interface LanguageContextValue {
   locale: Locale;
@@ -29,7 +29,7 @@ function readInitialLocale(): Locale {
   } catch {
     // Ignore storage access errors in private browsing or restricted contexts.
   }
-  return 'id';
+  return 'en';
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -49,7 +49,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleLocale = useCallback(() => {
-    setLocaleState((prev) => (prev === 'id' ? 'en' : 'id'));
+    setLocaleState((prev) => (prev === 'en' ? 'id' : 'en'));
   }, []);
 
   const pick = useCallback(
@@ -57,7 +57,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       if (typeof text === 'string') {
         return text;
       }
-      return text[locale] ?? text.id ?? text.en;
+      return text[locale] ?? text.en ?? text.id;
     },
     [locale],
   );

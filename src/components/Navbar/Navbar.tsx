@@ -1,64 +1,76 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { portfolioConfig } from '../../data/portfolio.config';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
+import { RouteLink, useRouter } from '../../context/RouterContext';
+import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from '../Icons/Icons';
 import type { LocalizedText } from '../../types/portfolio';
 import './Navbar.css';
 
-function ThemeIcon({ isDark }: { isDark: boolean }) {
-  if (isDark) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4.2" />
-        <line x1="12" y1="2.5" x2="12" y2="5" />
-        <line x1="12" y1="19" x2="12" y2="21.5" />
-        <line x1="4.93" y1="4.93" x2="6.7" y2="6.7" />
-        <line x1="17.3" y1="17.3" x2="19.07" y2="19.07" />
-        <line x1="2.5" y1="12" x2="5" y2="12" />
-        <line x1="19" y1="12" x2="21.5" y2="12" />
-        <line x1="4.93" y1="19.07" x2="6.7" y2="17.3" />
-        <line x1="17.3" y1="6.7" x2="19.07" y2="4.93" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z" />
-    </svg>
-  );
-}
-
 interface NavSectionItem {
   id: string;
-  href: string;
   code: string;
   label: LocalizedText;
 }
 
 const NAV_SECTIONS: NavSectionItem[] = [
-  { id: 'hero', href: '#hero', code: '00', label: { en: 'Hero', id: 'Beranda' } },
-  { id: 'bio', href: '#bio', code: '01', label: { en: 'Bio', id: 'Profil' } },
-  { id: 'stack', href: '#stack', code: '02', label: { en: 'Stack', id: 'Teknologi' } },
-  { id: 'activity', href: '#activity', code: '03', label: { en: 'Push Log', id: 'Aktivitas' } },
-  { id: 'projects', href: '#projects', code: '04', label: { en: 'Projects', id: 'Proyek' } },
-  { id: 'certificates', href: '#certificates', code: '05', label: { en: 'Certs', id: 'Sertifikat' } },
-  { id: 'social', href: '#social', code: '06', label: { en: 'Social', id: 'Sosmed' } },
+  { id: 'hero', code: '00', label: { en: 'Home', id: 'Beranda' } },
+  { id: 'about', code: '01', label: { en: 'About', id: 'Tentang' } },
+  { id: 'skills', code: '02', label: { en: 'Skills', id: 'Keahlian' } },
+  { id: 'projects', code: '03', label: { en: 'Projects', id: 'Proyek' } },
+  { id: 'experience', code: '04', label: { en: 'Experience', id: 'Pengalaman' } },
+  { id: 'certificates', code: '05', label: { en: 'Certificates', id: 'Sertifikat' } },
+  { id: 'contact', code: '06', label: { en: 'Contact', id: 'Kontak' } },
 ];
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const DESKTOP_BREAKPOINT = 960;
+
+function isModifiedClick(event: MouseEvent<HTMLAnchorElement>): boolean {
+  return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
+}
+
+function getSectionHref(sectionId: string): string {
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}#${sectionId}`;
+}
 
 export function Navbar() {
   const { locale, toggleLocale, pick } = useLanguage();
   const { theme, toggleTheme } = useTheme();
+  const { pathname, navigateToSection } = useRouter();
+
   const [activeId, setActiveId] = useState<string>('hero');
   const [scrolled, setScrolled] = useState<boolean>(false);
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
-  const isDark = theme === 'dark';
 
-  // Deterministic scroll-position & resize tracking (plus IntersectionObserver layout-shift sync)
+  const drawerRef = useRef<HTMLElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const burgerBtnRef = useRef<HTMLButtonElement | null>(null);
+  const wasOpenRef = useRef<boolean>(false);
+
+  const isDark = theme === 'dark';
+  const isProjectRoute = pathname.startsWith('/projects');
+  const isHomeRoute = pathname === '/' || pathname === '';
+
+  // Keep active section & scrolled header synced across routes and scroll/resize events
   useEffect(() => {
     const syncNavigationState = () => {
       const y = window.scrollY;
-      setScrolled(y > 48);
+      setScrolled(y > 40);
+
+      if (isProjectRoute) {
+        setActiveId('projects');
+        return;
+      }
+
+      if (!isHomeRoute) {
+        setActiveId('');
+        return;
+      }
 
       if (y < 90) {
         setActiveId('hero');
@@ -68,7 +80,7 @@ export function Navbar() {
       const nearBottom =
         window.innerHeight + y >= document.documentElement.scrollHeight - 40;
       if (nearBottom) {
-        setActiveId('social');
+        setActiveId('contact');
         return;
       }
 
@@ -88,7 +100,7 @@ export function Navbar() {
     window.addEventListener('resize', syncNavigationState, { passive: true });
 
     let observer: IntersectionObserver | null = null;
-    if (typeof IntersectionObserver !== 'undefined') {
+    if (isHomeRoute && typeof IntersectionObserver !== 'undefined') {
       const sectionElements = NAV_SECTIONS.map((s) => document.getElementById(s.id)).filter(
         (el): el is HTMLElement => el !== null
       );
@@ -103,32 +115,100 @@ export function Navbar() {
       window.removeEventListener('resize', syncNavigationState);
       observer?.disconnect();
     };
-  }, []);
+  }, [isHomeRoute, isProjectRoute, pathname]);
 
-  // Keyboard Escape handler & scroll lock when mobile command drawer is open
+  // Focus trap (Tab / Shift+Tab), Escape close, scroll lock, and focus restoration
   useEffect(() => {
-    if (!drawerOpen) return;
+    const drawerEl = drawerRef.current;
+    if (!drawerOpen) {
+      if (drawerEl) {
+        drawerEl.setAttribute('inert', '');
+      }
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        window.requestAnimationFrame(() => {
+          if (window.innerWidth <= DESKTOP_BREAKPOINT) {
+            burgerBtnRef.current?.focus({ preventScroll: true });
+          }
+        });
+      }
+      return;
+    }
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setDrawerOpen(false);
+    wasOpenRef.current = true;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    // Ensure `inert` is removed before focusing, then confirm focus across two frames
+    if (drawerEl) {
+      drawerEl.removeAttribute('inert');
+      void drawerEl.offsetWidth;
+    }
+
+    const focusCloseIfNeeded = () => {
+      const currentDrawer = drawerRef.current;
+      const closeBtn = closeBtnRef.current;
+      if (!currentDrawer || !closeBtn) return;
+      currentDrawer.removeAttribute('inert');
+      if (!currentDrawer.contains(document.activeElement)) {
+        closeBtn.focus({ preventScroll: true });
       }
     };
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
+    focusCloseIfNeeded();
+    let frameOne = 0;
+    let frameTwo = 0;
+    frameOne = window.requestAnimationFrame(() => {
+      focusCloseIfNeeded();
+      frameTwo = window.requestAnimationFrame(() => {
+        focusCloseIfNeeded();
+      });
+    });
 
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setDrawerOpen(false);
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const drawerEl = drawerRef.current;
+      if (!drawerEl) return;
+
+      const focusables = Array.from(
+        drawerEl.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+      ).filter((el) => el.offsetParent !== null && !el.hasAttribute('disabled'));
+
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+
+      if (event.shiftKey) {
+        if (!active || active === first || !drawerEl.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (!active || active === last || !drawerEl.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      window.cancelAnimationFrame(frameOne);
+      window.cancelAnimationFrame(frameTwo);
       window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
     };
   }, [drawerOpen]);
 
-  // Close drawer cleanly when viewport resizes to desktop
+  // Close drawer cleanly on resize into desktop layout or route change
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 960) {
+      if (window.innerWidth > DESKTOP_BREAKPOINT) {
         setDrawerOpen(false);
       }
     };
@@ -136,10 +216,28 @@ export function Navbar() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const handleLinkClick = (id: string) => {
-    setActiveId(id);
+  useEffect(() => {
     setDrawerOpen(false);
-  };
+  }, [pathname]);
+
+  const handleSectionClick = useCallback(
+    (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+      if (isModifiedClick(event)) return;
+      event.preventDefault();
+      wasOpenRef.current = false;
+      setDrawerOpen(false);
+      setActiveId(id);
+      navigateToSection(id);
+    },
+    [navigateToSection]
+  );
+
+  const handleBrandClick = useCallback(() => {
+    wasOpenRef.current = false;
+    setDrawerOpen(false);
+    setActiveId('hero');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const langButtonLabel =
     locale === 'en'
@@ -154,26 +252,20 @@ export function Navbar() {
       ? 'Ganti ke Mode Gelap'
       : 'Switch to Dark Mode';
 
+  const brandHandle = portfolioConfig.hero.creatorHandle.trim() || 'NIEL';
+
   return (
     <>
-      <header
-        className={`p3-nav ${scrolled ? 'p3-nav--scrolled' : 'p3-nav--editorial'}`}
-      >
+      <header className={`p3-nav ${scrolled ? 'p3-nav--scrolled' : 'p3-nav--top'}`}>
         <div className="p3-nav__inner">
           {/* Brand Emblem */}
-          <a
-            href="#hero"
-            className="p3-nav__brand"
-            onClick={() => handleLinkClick('hero')}
-          >
+          <RouteLink to="/" className="p3-nav__brand" onClick={handleBrandClick}>
             <span className="p3-nav__brand-slash" aria-hidden="true" />
-            <span className="p3-nav__brand-name">
-              {portfolioConfig.hero.creatorHandle}
-            </span>
-            <span className="p3-nav__brand-tag">P3R</span>
-          </a>
+            <span className="p3-nav__brand-name">{brandHandle}</span>
+            <span className="p3-nav__brand-tag">DEV</span>
+          </RouteLink>
 
-          {/* Desktop Persona Command Links */}
+          {/* Desktop Navigation Links */}
           <nav
             className="p3-nav__links"
             aria-label={locale === 'id' ? 'Navigasi Utama' : 'Primary Navigation'}
@@ -183,10 +275,10 @@ export function Navbar() {
               return (
                 <a
                   key={item.id}
-                  href={item.href}
+                  href={getSectionHref(item.id)}
                   className={`p3-nav__link ${isActive ? 'p3-nav__link--active' : ''}`}
                   aria-current={isActive ? 'page' : undefined}
-                  onClick={() => handleLinkClick(item.id)}
+                  onClick={(event) => handleSectionClick(event, item.id)}
                 >
                   <span className="p3-nav__link-bg" aria-hidden="true" />
                   <span className="p3-nav__link-label">{pick(item.label)}</span>
@@ -195,7 +287,7 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right Controls: Theme Toggle + EN/ID Toggle + Mobile Hamburger */}
+          {/* Right Controls: Theme Toggle + EN/ID Toggle + Mobile Menu Button */}
           <div className="p3-nav__controls">
             <button
               type="button"
@@ -205,7 +297,7 @@ export function Navbar() {
               aria-label={themeButtonLabel}
               title={themeButtonLabel}
             >
-              <ThemeIcon isDark={isDark} />
+              {isDark ? <SunIcon size={16} /> : <MoonIcon size={16} />}
             </button>
 
             <button
@@ -231,11 +323,12 @@ export function Navbar() {
             </button>
 
             <button
+              ref={burgerBtnRef}
               type="button"
               className={`p3-nav__burger ${drawerOpen ? 'p3-nav__burger--open' : ''}`}
               onClick={() => setDrawerOpen((prev) => !prev)}
               aria-expanded={drawerOpen}
-              aria-controls="p3-mobile-drawer"
+              aria-controls="site-mobile-drawer"
               aria-label={
                 drawerOpen
                   ? locale === 'id'
@@ -246,15 +339,13 @@ export function Navbar() {
                     : 'Open navigation menu'
               }
             >
-              <span className="p3-nav__burger-bar" />
-              <span className="p3-nav__burger-bar" />
-              <span className="p3-nav__burger-bar" />
+              {drawerOpen ? <CloseIcon size={18} /> : <MenuIcon size={18} />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Persona 3 Reload Diagonal Command Slide-Out Drawer */}
+      {/* Mobile Slide-Out Navigation Drawer (Dialog with focus trap + inert) */}
       <div
         className={`p3-drawer-backdrop ${drawerOpen ? 'p3-drawer-backdrop--open' : ''}`}
         onClick={() => setDrawerOpen(false)}
@@ -262,47 +353,51 @@ export function Navbar() {
       />
 
       <aside
-        id="p3-mobile-drawer"
+        ref={drawerRef}
+        id="site-mobile-drawer"
         className={`p3-drawer ${drawerOpen ? 'p3-drawer--open' : ''}`}
-        aria-label={locale === 'id' ? 'Menu Navigasi Seluler' : 'Mobile Command Menu'}
+        role="dialog"
+        aria-modal="true"
+        aria-label={locale === 'id' ? 'Menu Navigasi Seluler' : 'Mobile Navigation Menu'}
         aria-hidden={!drawerOpen}
       >
         <div className="p3-drawer__bg-shaft" aria-hidden="true" />
 
         <div className="p3-drawer__header">
           <div className="p3-drawer__title-group">
-            <span className="p3-drawer__kicker">COMMAND MENU</span>
-            <span className="p3-drawer__brand">{portfolioConfig.hero.creatorHandle}</span>
+            <span className="p3-drawer__kicker">
+              {locale === 'id' ? 'NAVIGASI' : 'NAVIGATION'}
+            </span>
+            <span className="p3-drawer__brand">{brandHandle}</span>
           </div>
 
           <button
+            ref={closeBtnRef}
             type="button"
             className="p3-drawer__close"
             onClick={() => setDrawerOpen(false)}
+            tabIndex={drawerOpen ? 0 : -1}
             aria-label={locale === 'id' ? 'Tutup menu' : 'Close menu'}
           >
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
-              <path
-                d="M6 6L18 18M18 6L6 18"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="square"
-              />
-            </svg>
+            <CloseIcon size={20} />
           </button>
         </div>
 
-        <nav className="p3-drawer__nav">
+        <nav
+          className="p3-drawer__nav"
+          aria-label={locale === 'id' ? 'Tautan Halaman' : 'Page Sections'}
+        >
           {NAV_SECTIONS.map((item, idx) => {
             const isActive = activeId === item.id;
             return (
               <a
                 key={item.id}
-                href={item.href}
+                href={getSectionHref(item.id)}
                 className={`p3-drawer__link ${isActive ? 'p3-drawer__link--active' : ''}`}
-                style={{ transitionDelay: drawerOpen ? `${idx * 35}ms` : '0ms' }}
+                style={{ transitionDelay: drawerOpen ? `${idx * 30}ms` : '0ms' }}
+                aria-current={isActive ? 'page' : undefined}
                 tabIndex={drawerOpen ? 0 : -1}
-                onClick={() => handleLinkClick(item.id)}
+                onClick={(event) => handleSectionClick(event, item.id)}
               >
                 <span className="p3-drawer__link-slash" aria-hidden="true" />
                 <span className="p3-drawer__link-code">{item.code}</span>
@@ -323,7 +418,7 @@ export function Navbar() {
           >
             <span>{locale === 'id' ? 'TEMA' : 'THEME'}</span>
             <span className="p3-drawer__theme-pill">
-              <ThemeIcon isDark={isDark} />
+              {isDark ? <SunIcon size={14} /> : <MoonIcon size={14} />}
               <span>
                 {isDark
                   ? locale === 'id'
@@ -352,7 +447,7 @@ export function Navbar() {
           </button>
 
           <p className="p3-drawer__hint">
-            <span>ESC</span> {locale === 'id' ? '// TUTUP MENU' : '// CLOSE COMMAND'}
+            <span>ESC</span> {locale === 'id' ? '// TUTUP MENU' : '// CLOSE MENU'}
           </p>
         </div>
       </aside>

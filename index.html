@@ -1,31 +1,65 @@
 <!doctype html>
-<html lang="id" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dhaniel Faturahman | Personal &amp; Developer Portfolio</title>
     <meta
       name="description"
-      content="Dhaniel Faturahman (Niel) — Information Systems Student, Software & Backend Developer Portfolio styled with Blue Editorial & Persona 3/5 Blue UI."
+      content="Personal and developer portfolio of Dhaniel Faturahman (Niel) — Information Systems student at UBSI and aspiring backend developer building web applications with Laravel, PHP, and MySQL."
     />
-    <meta name="theme-color" content="#1d5cff" />
-    <title>Dhaniel Faturahman Portofolio</title>
+    <meta name="author" content="Dhaniel Faturahman" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#050B1A" />
+    <link rel="canonical" href="https://niel-porto.vercel.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dhaniel Faturahman" />
+    <meta property="og:title" content="Dhaniel Faturahman | Personal &amp; Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="Information Systems student at UBSI and aspiring backend developer building web applications with Laravel, PHP, and MySQL."
+    />
+    <meta property="og:url" content="https://niel-porto.vercel.app/" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dhaniel Faturahman | Personal &amp; Developer Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Information Systems student at UBSI and aspiring backend developer building web applications with Laravel, PHP, and MySQL."
+    />
+
+    <!-- Pre-paint theme sync (dark default) & GitHub Pages SPA route restore -->
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('persona-portfolio-theme');
-          var theme = saved === 'dark' ? 'dark' : 'light';
+          var saved = localStorage.getItem('niel-portfolio-theme');
+          var theme = saved === 'light' ? 'light' : 'dark';
           document.documentElement.dataset.theme = theme;
           document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#FFFFFF' : '#050B1A');
         } catch (e) {
-          document.documentElement.dataset.theme = 'light';
-          document.documentElement.style.colorScheme = 'light';
+          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.style.colorScheme = 'dark';
         }
+        try {
+          var redirect = sessionStorage.getItem('niel-spa-redirect');
+          if (redirect && redirect.charAt(0) === '/' && redirect.charAt(1) !== '/') {
+            sessionStorage.removeItem('niel-spa-redirect');
+            window.history.replaceState(null, '', redirect);
+          }
+        } catch (e) {}
       })();
     </script>
+
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23040d26'/%3E%3Cpolygon points='10,48 26,12 54,12 38,48' fill='%233b62ff'/%3E%3Cpolygon points='28,52 40,24 54,24 42,52' fill='%2324e5ff' opacity='0.9'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050B1A'/%3E%3Cpolygon points='10,48 26,12 54,12 38,48' fill='%23176BFF'/%3E%3Cpolygon points='28,52 40,24 54,24 42,52' fill='%2300D9FF' opacity='0.95'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

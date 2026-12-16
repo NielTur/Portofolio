@@ -1,31 +1,31 @@
-# Dhaniel Faturahman (Niel) — Blue Persona Portfolio
+# Dhaniel Faturahman (Niel) — Personal & Developer Portfolio
 
-Personal developer portfolio for **Dhaniel Faturahman (Niel)** (`NielTur/Portofolio`) built with React, TypeScript, and Vite—combining a **Ryo Yamada blue editorial landing hero** with **Persona 3 Reload & Persona 5 blue graphic UI**, bilingual **ID / EN** support (defaulting to Bahasa Indonesia), and live **GitHub API** integration for `@NielTur` with clean local fallback.
-
-> **Bahasa Indonesia**: Portofolio developer pribadi milik **Dhaniel Faturahman (Niel)** (`NielTur/Portofolio`) berbasis React, TypeScript, dan Vite yang memadukan **hero editorial biru ala Ryo Yamada** dengan **UI grafis biru Persona 3 Reload & Persona 5**, dukungan dwibahasa **ID / EN** (default Bahasa Indonesia), serta integrasi **GitHub API** langsung untuk `@NielTur` dengan cadangan lokal yang rapi.
+Personal and developer portfolio for **Dhaniel Faturahman (Niel)** (`NielTur/Portofolio`), deployed at **https://niel-porto.vercel.app**. Built with React 18, TypeScript, and Vite with a dark-first cobalt-and-cyan editorial design, Light/Dark and EN/ID toggles, zero-dependency History API routing, a dedicated **INAPIN** technical case study, and honest live GitHub API integration (no simulated activity or arbitrary percentages).
 
 ---
 
-## Sections Included / Bagian Utama
+## Routes & Sections
 
-1. **Hero (`#hero`)** — White-and-royal-blue editorial landing poster with Dhaniel's transparent portrait (`public/images/hero-portrait.png`), giant `NIEL` typography, and floating bio card.
-2. **Bio (`#bio`)** — Persona 3 Reload status sheet featuring UBSI Information Systems education, real project experience (`Inapin` & `github.com/NielTur`), motto badge, and 5-axis SVG social stats radar chart.
-3. **Tech Stack (`#stack`)** — Interactive Persona `SKILL / EQUIP` matrix covering Backend (`Laravel`, `PHP`, `MySQL`), Frontend (`JavaScript`, `HTML`), and Mobile (`Dart`, `Flutter`).
-4. **GitHub Push Activity (`#activity`)** — Persona 3 Reload calendar view synced to live `@NielTur` GitHub push events, with an inline username switcher and automatic fallback.
-5. **GitHub Projects (`#projects`)** — Live `@NielTur` repositories showcase (`Inapin`, `jasa-rumahan`, `tokoweb`, `EA`, `Portofolio`) with dynamic language filters and direct GitHub link.
-6. **Certificates (`#certificates`)** — Ready-to-populate credentials showcase with a clean coming-soon Persona state until certificates are added in config.
-7. **Social Links / Sosmed (`#social`)** — Persona Social Link Arcana cards for GitHub, LinkedIn, and Instagram.
+- **`/` (Home)**
+  1. **Hero (`#hero`)** — Editorial display typography (`NIEL`), custom portrait (`public/images/hero-portrait.png`), primary headline (`Information Systems Student | Aspiring Backend Developer`), and CTAs (`Explore Projects`, `Download CV`, `Contact`).
+  2. **About (`#about`)** — Personal and professional overview, qualitative core focus areas, and education timeline (**UBSI — Information Systems** & **SMKN 1 Tarumajaya — TKJ**).
+  3. **Skills (`#skills`)** — 10 technical skills across 4 categories (`Languages`, `Frameworks`, `Database`, `Tools`) using qualitative proficiency labels (`Practical Experience`, `Working Knowledge`, `Familiar`) linked directly to real projects.
+  4. **Projects (`#projects`) & GitHub Activity (`#activity`)** — Featured **INAPIN** case study card, curated project overview (`jasa-rumahan` in development, `Portofolio` live), live GitHub repositories, and live `@NielTur` public push activity with transparent empty/unavailable states.
+  5. **Experience (`#experience`)** — Chronological timeline covering **UKM Jurnalistik UBSI (Redaksi)**, **INAPIN & Software Project Development**, and **PT Bimaruna Jaya** (Administration & Documentation Internship).
+  6. **Certificates (`#certificates`)** — 14 verified credentials across 5 filterable categories (`AI & LLM`, `Backend & DB`, `Copyright (HKI)`, `IT & Security`, `Seminars & Research`), 13 bundled privacy-safe documents, and privacy-safe DJKI metadata for HKI `TITIP-KRL` (`001401188`).
+  7. **Contact (`#contact`)** — Direct contact channels (GitHub, LinkedIn, Email with one-click copy, Instagram).
+- **`/projects/inapin` (INAPIN Case Study, lazy-loaded)** — Architecture overview, role & team breakdown, 9-table ERD schema & relationships, technical highlights, engineering reflections, and screenshot gallery slots.
 
 ---
 
-## Local Development / Menjalankan Secara Lokal
+## Local Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-Build and preview the production bundle:
+Type-check and build for production:
 
 ```bash
 npm run build
@@ -34,35 +34,21 @@ npm run preview
 
 ---
 
-## Customizing Your Portfolio / Kustomisasi Data
+## Content & Asset Updates
 
-All portfolio data lives in a single file: **`src/data/portfolio.config.ts`**.
+All portfolio content is centralized in **`src/data/portfolio.config.ts`**. Static assets resolve through `src/utils/assets.ts` (`assetUrl()` using `import.meta.env.BASE_URL`).
 
-| Field in `portfolio.config.ts` | Description (EN) | Keterangan (ID) |
+| Item | Location / Field | Notes |
 | --- | --- | --- |
-| `githubUsername` | Defaults to `'NielTur'` to fetch live push logs & repositories from GitHub. | Default `'NielTur'` untuk memuat push log & repositori langsung dari GitHub. |
-| `email` | Leave `''` to keep email hidden, or add an address to automatically enable direct email & copy actions. | Biarkan `''` untuk menyembunyikan email, atau isi alamat email agar tombol email & salin aktif otomatis. |
-| `hero` | Edit header label, handle (`Niel`), tagline, giant backdrop word (`NIEL`), card description, or swap `portraitImage` (`./images/hero-portrait.png` in `public/images/`). | Ubah label atas, handle (`Niel`), tagline, teks latar raksasa (`NIEL`), deskripsi kartu, atau ganti `portraitImage` (`./images/hero-portrait.png` di `public/images/`). |
-| `bio` | Update About Me paragraphs, motto, `education` (UBSI), `journey` (Experience), highlights, and 5-axis Persona stats. | Perbarui paragraf Tentang Saya, motto, `education` (UBSI), `journey` (Pengalaman), sorotan, dan statistik Persona 5-sumbu. |
-| `skills` | Manage Tech Stack items across `backend`, `frontend`, and `mobile`. | Kelola daftar Tech Stack pada kategori `backend`, `frontend`, dan `mobile`. |
-| `certificates` | Add real certificates anytime—the grid, category filters, and inspection modal activate automatically. | Tambahkan sertifikat asli kapan saja—grid, filter kategori, dan modal detail akan aktif otomatis. |
-| `socials` | Manage Social Link Arcana cards (GitHub, LinkedIn, Instagram, etc.). | Kelola kartu Social Link Arcana (GitHub, LinkedIn, Instagram, dll.). |
-| `fallbackGithubActivity` & `fallbackGithubProjects` | Shown automatically when offline or if GitHub's unauthenticated API rate limit is reached. | Ditampilkan otomatis saat offline atau ketika batas rate limit GitHub API tercapai. |
+| **CV PDF** | `public/cv/Dhaniel-Faturahman-CV.pdf` + `cvUrl` in config | Leave `cvUrl: ''` until ready; the Hero CTA shows a clean "CV on Request" fallback with no broken link. |
+| **INAPIN Screenshots** | `public/images/inapin/` + `inapinCaseStudy.screenshots[].imageUrl` | 8 labeled slots are ready for real local captures (`imageUrl: 'images/inapin/...'`). |
+| **Certificates** | `public/certificates/` + `certificates[]` | 13 privacy-safe PDF/PNG files are bundled. Keep `HKI.pdf` private and out of Git to protect co-creators' residential addresses. |
+| **Hero Portrait** | `public/images/hero-portrait.png` | Transparent portrait PNG (`818×1024`). |
+| **Defaults** | `ThemeContext.tsx` / `LanguageContext.tsx` | Defaults to `dark` (`niel-portfolio-theme`) and `en` (`niel-portfolio-locale`), both toggleable and persisted in `localStorage`. |
 
 ---
 
-## Deployment / Cara Deploy
+## Deployment
 
-Because `vite.config.ts` defaults to `base: './'`, the static `dist/` bundle works cleanly on both root domains (Vercel) and repository subpaths (`NielTur/Portofolio` on GitHub Pages).
-
-### Option 1: Vercel (Recommended / Direkomendasikan)
-
-1. Push `NielTur/Portofolio` to GitHub.
-2. Import the repository in [Vercel](https://vercel.com/new).
-3. Vercel automatically uses `vercel.json` (`vite`, `npm run build`, output `dist`) and deploys on every push.
-
-### Option 2: GitHub Pages
-
-1. Push to `main` on `NielTur/Portofolio`.
-2. Open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
-3. Push to `main` (or trigger manually under **Actions → Deploy Portfolio to GitHub Pages**). `.github/workflows/deploy.yml` builds and publishes `./dist` automatically.
+- **Vercel (Primary — `https://niel-porto.vercel.app`)**: `vite.config.ts` defaults to `base: '/'`, and `vercel.json` rewrites non-file routes (such as `/projects/inapin`) to `/index.html` while allowing missing `.js`/`.css`/`.pdf`/`.png` files to return proper HTTP 404s.
+- **GitHub Pages (Secondary)**: `.github/workflows/deploy.yml` sets `VITE_BASE_PATH: /${{ github.event.repository.name }}/` during build and generates a `dist/404.html` redirect shim restored cleanly in `index.html`.

@@ -1,16 +1,25 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { portfolioConfig } from '../../data/portfolio.config';
 import { useLanguage } from '../../context/LanguageContext';
+import { RouteLink } from '../../context/RouterContext';
+import { useReveal } from '../../hooks/useReveal';
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  ExternalLinkIcon,
+  GitHubIcon,
+  RefreshIcon,
+} from '../Icons/Icons';
 import {
   fetchGithubProjects,
-  isPlaceholderUsername,
   type GithubFetchResult,
 } from '../../services/github';
+import { assetUrl } from '../../utils/assets';
 import type { GithubProjectItem, Locale } from '../../types/portfolio';
 import './GithubProjects.css';
 
 export interface GithubProjectsProps {
-  username: string;
+  username?: string;
 }
 
 const LANGUAGE_COLORS: Record<string, string> = {
@@ -36,12 +45,11 @@ const LANGUAGE_COLORS: Record<string, string> = {
   Shell: '#89e051',
   SCSS: '#c6538c',
   SQL: '#e38c00',
-  Dockerfile: '#384d54',
 };
 
 function getLanguageColor(language: string | null): string {
-  if (!language) return '#24e5ff';
-  return LANGUAGE_COLORS[language] ?? '#24e5ff';
+  if (!language) return '#00D9FF';
+  return LANGUAGE_COLORS[language] ?? '#00D9FF';
 }
 
 function getSafeHttpUrl(raw?: string): string | null {
@@ -67,9 +75,10 @@ function formatCompactCount(count: number): string {
   return String(count);
 }
 
-function formatUpdatedDate(iso: string, locale: Locale): string {
+function formatDate(iso: string | undefined, locale: Locale): string | null {
+  if (!iso) return null;
   const parsed = new Date(iso);
-  if (Number.isNaN(parsed.getTime())) return iso;
+  if (Number.isNaN(parsed.getTime())) return null;
   try {
     return new Intl.DateTimeFormat(locale === 'id' ? 'id-ID' : 'en-US', {
       month: 'short',
@@ -81,52 +90,167 @@ function formatUpdatedDate(iso: string, locale: Locale): string {
   }
 }
 
-function getProjectsFallbackReason(
+function getUnavailableMessage(
   reason: GithubFetchResult<GithubProjectItem>['reason'],
   username: string,
   locale: Locale,
 ): string {
-  const displayUser = username.trim() || portfolioConfig.githubUsername;
   switch (reason) {
-    case 'placeholder':
-      return locale === 'id'
-        ? 'Menampilkan repositori contoh. Masukkan username GitHub publik di bagian atas untuk memuat repo secara langsung.'
-        : 'Showing sample repositories. Enter any public GitHub username above to load live repositories.';
     case 'rate-limit':
       return locale === 'id'
-        ? `Batas permintaan GitHub API tercapai — menampilkan snapshot repositori lokal @${displayUser}.`
-        : `GitHub API rate limit reached — showing local repository snapshot for @${displayUser}.`;
+        ? `Batas permintaan GitHub API sementara tercapai untuk @${username}. Silakan coba lagi beberapa saat atau buka profil GitHub secara langsung.`
+        : `GitHub API rate limit was temporarily reached for @${username}. Please retry shortly or browse the GitHub profile directly.`;
     case 'not-found':
       return locale === 'id'
-        ? `Akun GitHub @${displayUser} tidak ditemukan — menampilkan snapshot repositori lokal.`
-        : `GitHub user @${displayUser} was not found — showing local repository snapshot.`;
+        ? `Akun GitHub @${username} tidak ditemukan melalui GitHub API.`
+        : `GitHub account @${username} could not be found via the GitHub API.`;
     case 'empty':
       return locale === 'id'
-        ? `Belum ada repositori publik untuk @${displayUser} — menampilkan snapshot repositori lokal.`
-        : `No public repositories found for @${displayUser} — showing local repository snapshot.`;
+        ? `Belum ada repositori publik yang ditampilkan untuk @${username} saat ini.`
+        : `No public repositories are currently returned for @${username}.`;
     case 'network-error':
     default:
       return locale === 'id'
-        ? `Tidak dapat terhubung ke GitHub API untuk @${displayUser} — menampilkan snapshot repositori lokal.`
-        : `Unable to reach GitHub API for @${displayUser} — showing local repository snapshot.`;
+        ? `Data repositori langsung dari GitHub untuk @${username} belum dapat dimuat (koneksi offline atau dibatasi). Tidak ada data palsu yang ditampilkan.`
+        : `Live repository data from GitHub for @${username} could not be loaded (offline or restricted). No placeholder repository stats are shown.`;
   }
+}
+
+function StarIcon() {
+  return (
+    <svg
+      className="gp-meta-icon"
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M8 1.4l1.95 4.02 4.44.62-3.22 3.1.78 4.42L8 11.44l-3.95 2.12.78-4.42-3.22-3.1 4.44-.62L8 1.4z" />
+    </svg>
+  );
+}
+
+function ForkIcon() {
+  return (
+    <svg
+      className="gp-meta-icon"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="4.5" cy="3.5" r="1.65" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="11.5" cy="3.5" r="1.65" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="8" cy="12.5" r="1.65" stroke="currentColor" strokeWidth="1.4" />
+      <path
+        d="M4.5 5.2v1.3c0 1.4 1.2 2.2 3.5 2.2s3.5-.8 3.5-2.2V5.2M8 8.7v2.1"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function FramePlaceholderIcon() {
+  return (
+    <svg
+      className="gp-placeholder__icon"
+      viewBox="0 0 48 48"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect
+        x="5"
+        y="9"
+        width="38"
+        height="30"
+        rx="4"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <path
+        d="M5 17H43"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeOpacity="0.65"
+      />
+      <circle cx="11" cy="13" r="1.3" fill="currentColor" />
+      <circle cx="15.5" cy="13" r="1.3" fill="currentColor" />
+      <circle cx="20" cy="13" r="1.3" fill="currentColor" />
+      <path
+        d="M17 31L22.5 25L27 29.5L30.5 26L34 31H17Z"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <circle cx="29" cy="22.5" r="1.8" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
 }
 
 export function GithubProjects({ username }: GithubProjectsProps) {
   const { locale, pick } = useLanguage();
+  const { ref: sectionRef, isVisible } = useReveal<HTMLElement>({
+    threshold: 0,
+    rootMargin: '0px',
+  });
+
+  const activeUsername = (username ?? portfolioConfig.githubUsername).trim();
+  const inapin = portfolioConfig.inapinCaseStudy;
+
+  const excludedSet = useMemo(
+    () =>
+      new Set(
+        (portfolioConfig.excludedRepos ?? []).map((name) =>
+          name.trim().toLowerCase(),
+        ),
+      ),
+    [],
+  );
+
+  const otherProjects = useMemo(
+    () =>
+      portfolioConfig.otherProjects.filter(
+        (proj) =>
+          !excludedSet.has(proj.name.trim().toLowerCase()) &&
+          !excludedSet.has(proj.id.trim().toLowerCase()),
+      ),
+    [excludedSet],
+  );
+
+  const featuredTechPills = useMemo(() => {
+    const seen = new Set<string>();
+    const list: string[] = [];
+    for (const group of inapin.stack) {
+      for (const item of group.items) {
+        if (!seen.has(item)) {
+          seen.add(item);
+          list.push(item);
+        }
+        if (list.length >= 8) return list;
+      }
+    }
+    return list;
+  }, [inapin.stack]);
 
   const [loading, setLoading] = useState(true);
   const [result, setResult] =
     useState<GithubFetchResult<GithubProjectItem> | null>(null);
   const [activeLanguage, setActiveLanguage] = useState<string>('ALL');
+  const [refreshTick, setRefreshTick] = useState(0);
+  const forceRefreshRef = useRef(false);
 
   useEffect(() => {
     const controller = new AbortController();
     let cancelled = false;
+    const forceRefresh = forceRefreshRef.current;
+    forceRefreshRef.current = false;
     setLoading(true);
-    setActiveLanguage('ALL');
 
-    fetchGithubProjects(username, controller.signal)
+    fetchGithubProjects(activeUsername, {
+      signal: controller.signal,
+      forceRefresh,
+    })
       .then((data) => {
         if (cancelled || controller.signal.aborted) return;
         setResult(data);
@@ -135,9 +259,9 @@ export function GithubProjects({ username }: GithubProjectsProps) {
       .catch(() => {
         if (cancelled || controller.signal.aborted) return;
         setResult({
-          items: portfolioConfig.fallbackGithubProjects,
-          source: 'fallback',
-          username,
+          items: [],
+          source: 'unavailable',
+          username: activeUsername,
           reason: 'network-error',
           fetchedAt: new Date().toISOString(),
         });
@@ -148,537 +272,724 @@ export function GithubProjects({ username }: GithubProjectsProps) {
       cancelled = true;
       controller.abort();
     };
-  }, [username]);
+  }, [activeUsername, refreshTick]);
 
-  const projects = useMemo(() => result?.items ?? [], [result]);
+  const handleRefresh = useCallback(() => {
+    forceRefreshRef.current = true;
+    setRefreshTick((t) => t + 1);
+  }, []);
+
+  const liveRepos = useMemo(() => {
+    if (!result || result.source !== 'live') return [];
+    return result.items.filter(
+      (repo) => !excludedSet.has(repo.name.trim().toLowerCase()),
+    );
+  }, [result, excludedSet]);
 
   const languageCounts = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const project of projects) {
-      if (project.language) {
-        counts.set(project.language, (counts.get(project.language) ?? 0) + 1);
+    for (const repo of liveRepos) {
+      if (repo.language) {
+        counts.set(repo.language, (counts.get(repo.language) ?? 0) + 1);
       }
     }
     return Array.from(counts.entries()).sort(
       (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
     );
-  }, [projects]);
+  }, [liveRepos]);
 
-  const filteredProjects = useMemo(() => {
-    if (activeLanguage === 'ALL') return projects;
-    return projects.filter((p) => p.language === activeLanguage);
-  }, [projects, activeLanguage]);
-
-  const { featuredProjects, regularProjects } = useMemo(() => {
-    const featured: GithubProjectItem[] = [];
-    const regular: GithubProjectItem[] = [];
-    for (const item of filteredProjects) {
-      if (item.featured) {
-        featured.push(item);
-      } else {
-        regular.push(item);
-      }
+  useEffect(() => {
+    if (
+      activeLanguage !== 'ALL' &&
+      !languageCounts.some(([lang]) => lang === activeLanguage)
+    ) {
+      setActiveLanguage('ALL');
     }
-    return { featuredProjects: featured, regularProjects: regular };
-  }, [filteredProjects]);
+  }, [activeLanguage, languageCounts]);
 
-  const repoStats = useMemo(() => {
-    let totalStars = 0;
-    let totalForks = 0;
-    for (const project of projects) {
-      totalStars += project.stargazersCount;
-      totalForks += project.forksCount;
-    }
-    return {
-      totalRepos: projects.length,
-      totalStars,
-      totalForks,
-      totalLanguages: languageCounts.length,
-    };
-  }, [projects, languageCounts]);
+  const filteredRepos = useMemo(() => {
+    if (activeLanguage === 'ALL') return liveRepos;
+    return liveRepos.filter((repo) => repo.language === activeLanguage);
+  }, [liveRepos, activeLanguage]);
 
-  const activeSource = result?.source ?? 'fallback';
-  const activeDisplayUsername = result?.username || username;
-  const trimmedUsername = activeDisplayUsername.trim();
-  const safeProfileUrl =
-    trimmedUsername && !isPlaceholderUsername(trimmedUsername)
-      ? `https://github.com/${encodeURIComponent(trimmedUsername)}?tab=repositories`
-      : null;
-
-  const renderCard = (
-    project: GithubProjectItem,
-    index: number,
-    isFeatured: boolean,
-  ) => {
-    const descriptionText = project.description
-      ? pick(project.description).trim()
-      : '';
-    const repoHref = getSafeHttpUrl(project.htmlUrl);
-    const demoHref = getSafeHttpUrl(project.homepage);
-    const topics = Array.isArray(project.topics)
-      ? project.topics.slice(0, 5)
-      : [];
-    const langColor = getLanguageColor(project.language);
-    const missionCode = `MSN-${String(index + 1).padStart(2, '0')}`;
-
-    return (
-      <article
-        key={String(project.id)}
-        className={`gh-mission-card${
-          isFeatured ? ' gh-mission-card--featured' : ''
-        }`}
-      >
-        {isFeatured && (
-          <>
-            <div className="gh-mission-card__halftone" aria-hidden="true" />
-            <div className="gh-mission-card__corner-slash" aria-hidden="true" />
-          </>
-        )}
-
-        <div className="gh-mission-card__top">
-          {isFeatured ? (
-            <span className="gh-mission-rank gh-mission-rank--s">
-              <span>
-                ★{' '}
-                {pick({
-                  en: 'FEATURED // S-RANK',
-                  id: 'UNGGULAN // S-RANK',
-                })}
-              </span>
-            </span>
-          ) : (
-            <span className="gh-mission-rank gh-mission-rank--a">
-              <span>{missionCode} // A-RANK</span>
-            </span>
-          )}
-
-          {project.language && (
-            <span className="gh-mission-lang">
-              <span
-                className="gh-mission-lang__dot"
-                style={{ backgroundColor: langColor }}
-                aria-hidden="true"
-              />
-              {project.language}
-            </span>
-          )}
-        </div>
-
-        <h3 className="gh-mission-card__name">
-          {repoHref ? (
-            <a
-              href={repoHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="gh-mission-card__title-link"
-            >
-              {project.name}
-            </a>
-          ) : (
-            project.name
-          )}
-        </h3>
-
-        <p className="gh-mission-card__desc">
-          {descriptionText ||
-            pick({
-              en: 'Open-source repository engineered for clean architecture and performance.',
-              id: 'Repositori open-source yang dirancang untuk arsitektur bersih dan performa tinggi.',
-            })}
-        </p>
-
-        {topics.length > 0 && (
-          <ul
-            className="gh-mission-topics"
-            aria-label={pick({ en: 'Topics', id: 'Topik' })}
-          >
-            {topics.map((topic) => (
-              <li key={topic} className="gh-mission-topic">
-                #{topic}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div className="gh-mission-meta">
-          <div className="gh-mission-counters">
-            <span
-              className="gh-mission-counter"
-              title={pick({ en: 'Stars', id: 'Bintang' })}
-            >
-              <svg
-                className="gh-mission-counter__icon"
-                viewBox="0 0 16 16"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M8 1.4l1.95 4.02 4.44.62-3.22 3.1.78 4.42L8 11.44l-3.95 2.12.78-4.42-3.22-3.1 4.44-.62L8 1.4z" />
-              </svg>
-              {formatCompactCount(project.stargazersCount)}
-            </span>
-
-            <span
-              className="gh-mission-counter"
-              title={pick({ en: 'Forks', id: 'Fork' })}
-            >
-              <svg
-                className="gh-mission-counter__icon"
-                viewBox="0 0 16 16"
-                fill="none"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="4.5"
-                  cy="3.5"
-                  r="1.65"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                />
-                <circle
-                  cx="11.5"
-                  cy="3.5"
-                  r="1.65"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                />
-                <circle
-                  cx="8"
-                  cy="12.5"
-                  r="1.65"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                />
-                <path
-                  d="M4.5 5.2v1.3c0 1.4 1.2 2.2 3.5 2.2s3.5-.8 3.5-2.2V5.2M8 8.7v2.1"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinecap="round"
-                />
-              </svg>
-              {formatCompactCount(project.forksCount)}
-            </span>
-          </div>
-
-          <time className="gh-mission-updated" dateTime={project.updatedAt}>
-            {pick({ en: 'Updated', id: 'Diperbarui' })}{' '}
-            {formatUpdatedDate(project.updatedAt, locale)}
-          </time>
-        </div>
-
-        <div className="gh-mission-actions">
-          {repoHref && (
-            <a
-              href={repoHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="gh-mission-btn gh-mission-btn--repo"
-            >
-              <span>
-                <svg
-                  className="gh-mission-btn__icon"
-                  viewBox="0 0 16 16"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M8 1.3a6.7 6.7 0 00-2.12 13.06c.34.06.46-.14.46-.32v-1.15c-1.86.4-2.25-.9-2.25-.9-.3-.78-.75-.98-.75-.98-.6-.42.05-.41.05-.41.67.05 1.02.7 1.02.7.6 1.02 1.56.72 1.94.55.06-.43.24-.72.43-.89-1.49-.17-3.05-.75-3.05-3.32 0-.73.26-1.33.7-1.8-.07-.17-.3-.86.06-1.78 0 0 .56-.18 1.84.68a6.42 6.42 0 013.36 0c1.28-.86 1.84-.68 1.84-.68.36.92.13 1.61.06 1.78.44.47.7 1.07.7 1.8 0 2.58-1.56 3.15-3.06 3.31.24.21.46.62.46 1.25v1.85c0 .18.12.39.46.32A6.7 6.7 0 008 1.3z"
-                  />
-                </svg>
-                {pick({ en: 'View Repo', id: 'Lihat Repo' })}
-              </span>
-            </a>
-          )}
-
-          {demoHref && (
-            <a
-              href={demoHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="gh-mission-btn gh-mission-btn--demo"
-            >
-              <span>
-                {pick({ en: 'Live Demo', id: 'Demo Langsung' })}
-                <svg
-                  className="gh-mission-btn__icon"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M5 11L11.5 4.5M11.5 4.5H6.5M11.5 4.5V9.5"
-                    stroke="currentColor"
-                    strokeWidth="1.7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-            </a>
-          )}
-        </div>
-      </article>
-    );
-  };
+  const reposProfileUrl = `https://github.com/${encodeURIComponent(activeUsername)}?tab=repositories`;
+  const firstScreenshot = inapin.screenshots[0];
+  const isLive = result?.source === 'live' && liveRepos.length > 0;
+  const isEmptyLive = result?.source === 'live' && liveRepos.length === 0;
 
   return (
     <section
       id="projects"
-      className="gh-projects"
-      aria-labelledby="gh-projects-heading"
+      ref={sectionRef}
+      className={`gp-section${isVisible ? ' gp-section--visible' : ''}`}
+      aria-labelledby="gp-heading"
     >
-      {/* Diagonal Persona Header Slash & Halftone Accents */}
-      <div className="gh-projects__top-slash" aria-hidden="true" />
-      <div className="gh-projects__halftone-corner" aria-hidden="true" />
+      <div className="gp-section__slash" aria-hidden="true" />
+      <div className="gp-section__grid-bg" aria-hidden="true" />
 
-      <div className="gh-projects__inner">
-        <header className="gh-projects__header">
-          <div className="gh-projects__title-wrap">
-            <div className="gh-projects__kicker-row">
-              <span className="gh-projects__index-tag">
-                <span>04 // MISSIONS &amp; REPOSITORIES</span>
-              </span>
-              <span className="gh-projects__jp" lang="ja">
-                プロジェクト・ミッション
-              </span>
-            </div>
-
-            <h2 id="gh-projects-heading" className="gh-projects__title">
-              {pick({
-                en: 'GITHUB MISSIONS & REPOS',
-                id: 'MISI & REPOSITORI GITHUB',
-              })}
-            </h2>
-
-            <p className="gh-projects__subtitle">
-              {pick({
-                en: 'Selected engineering builds, open-source tooling, and interactive web applications synced directly from GitHub.',
-                id: 'Karya rekayasa pilihan, perkakas open-source, dan aplikasi web interaktif yang tersinkronisasi langsung dari GitHub.',
-              })}
-            </p>
-          </div>
-
-          <div className="gh-projects__status-col">
-            <div role="status" aria-live="polite">
-              {loading ? (
-                <span className="gh-proj-pill gh-proj-pill--loading">
-                  <span className="gh-proj-pill__dot" aria-hidden="true" />
-                  {pick({
-                    en: 'LOADING REPOSITORIES...',
-                    id: 'MEMUAT REPOSITORI...',
-                  })}
-                </span>
-              ) : activeSource === 'live' ? (
-                <span className="gh-proj-pill gh-proj-pill--live">
-                  <span className="gh-proj-pill__dot" aria-hidden="true" />
-                  {`LIVE GITHUB API · @${activeDisplayUsername}`}
-                </span>
-              ) : (
-                <span className="gh-proj-pill gh-proj-pill--fallback">
-                  <span className="gh-proj-pill__diamond" aria-hidden="true" />
-                  {result?.reason === 'placeholder'
-                    ? pick({
-                        en: 'DEMO / FALLBACK REPOS',
-                        id: 'REPO DEMO / FALLBACK',
-                      })
-                    : pick({
-                        en: `FALLBACK SNAPSHOT · @${activeDisplayUsername}`,
-                        id: `SNAPSHOT FALLBACK · @${activeDisplayUsername}`,
-                      })}
-                </span>
-              )}
-            </div>
-
-            {safeProfileUrl && !loading && (
-              <a
-                href={safeProfileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="gh-projects__profile-link"
-              >
+      <div className="gp-inner">
+        {/* Section Header */}
+        <header className="gp-header">
+          <div className="gp-kicker-row">
+            <span className="gp-index-tag">
+              <span>
                 {pick({
-                  en: `Explore all @${activeDisplayUsername} repos ↗`,
-                  id: `Jelajahi semua repo @${activeDisplayUsername} ↗`,
+                  en: '03 // PROJECTS & REPOSITORIES',
+                  id: '03 // PROYEK & REPOSITORI',
                 })}
-              </a>
-            )}
+              </span>
+            </span>
           </div>
+          <h2 id="gp-heading" className="gp-title">
+            {pick({
+              en: 'FEATURED WORK & GITHUB',
+              id: 'KARYA PILIHAN & GITHUB',
+            })}
+          </h2>
+          <p className="gp-subtitle">
+            {pick({
+              en: 'In-depth backend case study, active software builds, and live public repositories fetched directly from GitHub.',
+              id: 'Studi kasus backend mendalam, proyek perangkat lunak yang sedang berjalan, serta repositori publik langsung dari GitHub.',
+            })}
+          </p>
         </header>
 
-        {/* Fallback Info Strip */}
-        {!loading && activeSource === 'fallback' && (
-          <div className="gh-projects__notice" role="note">
-            <span className="gh-projects__notice-badge">INFO</span>
-            <p className="gh-projects__notice-text">
-              {getProjectsFallbackReason(result?.reason, username, locale)}
-            </p>
-          </div>
-        )}
+        {/* 1. Featured Case Study — INAPIN */}
+        <article
+          className="gp-featured"
+          aria-labelledby="gp-inapin-title"
+        >
+          <div className="gp-featured__accent" aria-hidden="true" />
 
-        {/* Skewed Persona Language Filter Bar */}
-        {!loading && projects.length > 0 && (
-          <div
-            className="gh-lang-bar"
-            role="tablist"
-            aria-label={pick({
-              en: 'Filter repositories by programming language',
-              id: 'Filter repositori berdasarkan bahasa pemrograman',
-            })}
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeLanguage === 'ALL'}
-              className={`gh-lang-tab${
-                activeLanguage === 'ALL' ? ' gh-lang-tab--active' : ''
-              }`}
-              onClick={() => setActiveLanguage('ALL')}
-            >
-              <span className="gh-lang-tab__inner">
-                {pick({ en: 'ALL', id: 'SEMUA' })}
-                <span className="gh-lang-tab__count">{projects.length}</span>
-              </span>
-            </button>
-
-            {languageCounts.map(([lang, count]) => (
-              <button
-                key={lang}
-                type="button"
-                role="tab"
-                aria-selected={activeLanguage === lang}
-                className={`gh-lang-tab${
-                  activeLanguage === lang ? ' gh-lang-tab--active' : ''
-                }`}
-                onClick={() => setActiveLanguage(lang)}
-              >
-                <span className="gh-lang-tab__inner">
-                  <span
-                    className="gh-lang-tab__dot"
-                    style={{ backgroundColor: getLanguageColor(lang) }}
-                    aria-hidden="true"
-                  />
-                  {lang}
-                  <span className="gh-lang-tab__count">{count}</span>
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* Content Grid */}
-        {loading ? (
-          <div
-            className="gh-projects__skeleton-grid"
-            aria-label={pick({
-              en: 'Loading repositories',
-              id: 'Memuat repositori',
-            })}
-          >
-            {[0, 1, 2, 3, 4, 5].map((idx) => (
-              <div key={idx} className="gh-proj-skeleton">
-                <div className="gh-proj-skeleton__pill" />
-                <div className="gh-proj-skeleton__title" />
-                <div className="gh-proj-skeleton__text" />
-                <div className="gh-proj-skeleton__text gh-proj-skeleton__text--short" />
-              </div>
-            ))}
-          </div>
-        ) : filteredProjects.length === 0 ? (
-          <div className="gh-projects__empty">
-            <p className="gh-projects__empty-text">
-              {pick({
-                en: 'No repositories match the selected language filter.',
-                id: 'Tidak ada repositori yang cocok dengan filter bahasa yang dipilih.',
-              })}
-            </p>
-            <button
-              type="button"
-              className="gh-projects__reset-filter"
-              onClick={() => setActiveLanguage('ALL')}
-            >
-              {pick({ en: 'Show All Repositories', id: 'Tampilkan Semua Repo' })}
-            </button>
-          </div>
-        ) : (
-          <div className="gh-projects__grids">
-            {featuredProjects.length > 0 && (
-              <div className="gh-projects__featured-grid">
-                {featuredProjects.map((project, idx) =>
-                  renderCard(project, idx, true),
-                )}
-              </div>
-            )}
-
-            {regularProjects.length > 0 && (
-              <div className="gh-projects__regular-grid">
-                {regularProjects.map((project, idx) =>
-                  renderCard(project, featuredProjects.length + idx, false),
-                )}
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Direct GitHub Repositories CTA Strip */}
-        {!loading && safeProfileUrl && (
-          <div className="gh-projects__cta-banner">
-            <div className="gh-projects__cta-info">
-              <div className="gh-projects__cta-stats">
-                <span className="gh-projects__cta-stat">
-                  <strong>{repoStats.totalRepos}</strong>{' '}
-                  {pick({ en: 'Repos', id: 'Repo' })}
-                </span>
-                <span className="gh-projects__cta-sep" aria-hidden="true">
-                  /
-                </span>
-                <span className="gh-projects__cta-stat">
-                  <strong>{repoStats.totalLanguages}</strong>{' '}
-                  {pick({ en: 'Languages', id: 'Bahasa' })}
-                </span>
-                <span className="gh-projects__cta-sep" aria-hidden="true">
-                  /
-                </span>
-                <span className="gh-projects__cta-stat">
-                  <strong>{formatCompactCount(repoStats.totalStars)}</strong>{' '}
-                  {pick({ en: 'Stars', id: 'Bintang' })}
-                </span>
-              </div>
-              <p className="gh-projects__cta-copy">
+          <div className="gp-featured__content">
+            <div className="gp-featured__badges">
+              <span className="gp-badge gp-badge--primary">
                 {pick({
-                  en: `Browse source code, commits, and full repository history directly on GitHub (@${activeDisplayUsername}).`,
-                  id: `Telusuri kode sumber, riwayat komit, dan seluruh repositori langsung di GitHub (@${activeDisplayUsername}).`,
+                  en: 'FEATURED CASE STUDY',
+                  id: 'STUDI KASUS UNGGULAN',
+                })}
+              </span>
+              <span className="gp-badge gp-badge--outline">
+                {pick(inapin.category)}
+              </span>
+              <span className="gp-badge gp-badge--status">
+                <span className="gp-badge__dot" aria-hidden="true" />
+                {pick(inapin.status)}
+              </span>
+            </div>
+
+            <h3 id="gp-inapin-title" className="gp-featured__title">
+              {inapin.title}
+            </h3>
+            <p className="gp-featured__subtitle">{pick(inapin.subtitle)}</p>
+            <p className="gp-featured__summary">{pick(inapin.summary)}</p>
+
+            <dl className="gp-featured__facts">
+              <div className="gp-fact">
+                <dt>{pick({ en: 'Role', id: 'Peran' })}</dt>
+                <dd>{pick(inapin.role)}</dd>
+              </div>
+              <div className="gp-fact">
+                <dt>{pick({ en: 'Team', id: 'Tim' })}</dt>
+                <dd>
+                  {locale === 'id'
+                    ? `${inapin.teamSize} anggota`
+                    : `${inapin.teamSize} members`}
+                </dd>
+              </div>
+              <div className="gp-fact">
+                <dt>{pick({ en: 'Period', id: 'Periode' })}</dt>
+                <dd>{pick(inapin.period)}</dd>
+              </div>
+            </dl>
+
+            <ul
+              className="gp-tech-list"
+              aria-label={pick({ en: 'Verified technologies', id: 'Teknologi terverifikasi' })}
+            >
+              {featuredTechPills.map((tech) => (
+                <li key={tech} className="gp-tech-pill">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+
+            <ul className="gp-featured__highlights">
+              {inapin.features.slice(0, 4).map((feature) => (
+                <li key={feature.title.en} className="gp-featured__highlight">
+                  <CheckIcon className="gp-featured__check" size={16} />
+                  <span>
+                    <strong>{pick(feature.title)}</strong>{' '}
+                    <span className="gp-featured__scope">
+                      ({pick(feature.roleScope)})
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="gp-featured__actions">
+              <RouteLink
+                to="/projects/inapin"
+                className="gp-btn gp-btn--primary"
+              >
+                <span>
+                  {pick({ en: 'Read Case Study', id: 'Baca Studi Kasus' })}
+                  <ArrowRightIcon size={16} />
+                </span>
+              </RouteLink>
+
+              <a
+                href={getSafeHttpUrl(inapin.repositoryUrl) ?? 'https://github.com/NielTur/Inapin'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="gp-btn gp-btn--secondary"
+              >
+                <span>
+                  <GitHubIcon size={16} />
+                  {pick({ en: 'View on GitHub', id: 'Lihat di GitHub' })}
+                  <ExternalLinkIcon size={14} />
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div className="gp-featured__media">
+            {firstScreenshot?.imageUrl ? (
+              <figure className="gp-featured__figure">
+                <img
+                  src={assetUrl(firstScreenshot.imageUrl)}
+                  alt={pick(firstScreenshot.label)}
+                  loading="lazy"
+                  decoding="async"
+                  className="gp-featured__img"
+                />
+                <figcaption className="gp-featured__caption">
+                  {pick(firstScreenshot.label)} — {pick(firstScreenshot.caption)}
+                </figcaption>
+              </figure>
+            ) : (
+              <div
+                className="gp-placeholder"
+                role="img"
+                aria-label={pick({
+                  en: 'INAPIN preview placeholder — genuine screenshots pending upload',
+                  id: 'Placeholder pratinjau INAPIN — tangkapan layar asli menyusul',
+                })}
+              >
+                <div className="gp-placeholder__grid" aria-hidden="true" />
+                <div className="gp-placeholder__body">
+                  <span className="gp-placeholder__tag">
+                    {pick({
+                      en: 'PREVIEW PLACEHOLDER',
+                      id: 'PLACEHOLDER PRATINJAU',
+                    })}
+                  </span>
+                  <FramePlaceholderIcon />
+                  <p className="gp-placeholder__heading">
+                    {pick({
+                      en: 'Screenshots Pending Upload',
+                      id: 'Tangkapan Layar Menyusul',
+                    })}
+                  </p>
+                  <p className="gp-placeholder__text">
+                    {pick({
+                      en: 'No fabricated UI mockups are shown here. Genuine captures of the local Laravel app will be added across 8 dedicated preview slots in the case study.',
+                      id: 'Tidak ada mockup UI palsu yang ditampilkan di sini. Tangkapan layar asli aplikasi Laravel lokal akan ditambahkan pada 8 slot pratinjau di halaman studi kasus.',
+                    })}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {inapin.architectureStats.length > 0 && (
+              <div className="gp-arch-strip">
+                {inapin.architectureStats.slice(0, 4).map((stat) => (
+                  <div key={stat.label.en} className="gp-arch-stat">
+                    <span className="gp-arch-stat__value">{stat.value}</span>
+                    <span className="gp-arch-stat__label">
+                      {pick(stat.label)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </article>
+
+        {/* 2. Other Selected Projects */}
+        {otherProjects.length > 0 && (
+          <div className="gp-block">
+            <div className="gp-block__head">
+              <h3 className="gp-block__title">
+                {pick({
+                  en: 'Other Selected Projects',
+                  id: 'Proyek Pilihan Lainnya',
+                })}
+              </h3>
+              <p className="gp-block__note">
+                {pick({
+                  en: 'Curated overview with verified repository scope and current status.',
+                  id: 'Ringkasan terkurasi dengan cakupan repositori dan status terkini yang terverifikasi.',
                 })}
               </p>
             </div>
 
+            <div className="gp-curated-grid">
+              {otherProjects.map((project) => {
+                const repoHref = getSafeHttpUrl(project.repositoryUrl);
+                const isInapin =
+                  project.id.toLowerCase() === 'inapin' ||
+                  project.name.toLowerCase() === 'inapin';
+                const liveHref = !isInapin
+                  ? getSafeHttpUrl(project.liveUrl)
+                  : null;
+                const statusLower = project.status.en.toLowerCase();
+                const isLiveStatus =
+                  statusLower === 'live' || statusLower.includes('deployed');
+
+                return (
+                  <article key={project.id} className="gp-curated-card">
+                    <div className="gp-curated-card__top">
+                      <span className="gp-badge gp-badge--outline">
+                        {pick(project.category)}
+                      </span>
+                      <span
+                        className={`gp-badge ${
+                          isLiveStatus ? 'gp-badge--live' : 'gp-badge--wip'
+                        }`}
+                      >
+                        <span className="gp-badge__dot" aria-hidden="true" />
+                        {pick(project.status)}
+                      </span>
+                    </div>
+
+                    <h4 className="gp-curated-card__name">
+                      {repoHref ? (
+                        <a
+                          href={repoHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="gp-card-title-link"
+                        >
+                          {project.name}
+                        </a>
+                      ) : (
+                        project.name
+                      )}
+                    </h4>
+
+                    <p className="gp-curated-card__desc">
+                      {pick(project.description)}
+                    </p>
+
+                    {project.highlights.length > 0 && (
+                      <ul className="gp-curated-card__list">
+                        {project.highlights.map((hl) => (
+                          <li key={hl.en}>{pick(hl)}</li>
+                        ))}
+                      </ul>
+                    )}
+
+                    <p className="gp-curated-card__contrib">
+                      <strong>
+                        {pick({ en: 'Note:', id: 'Catatan:' })}
+                      </strong>{' '}
+                      {pick(project.contribution)}
+                    </p>
+
+                    <ul className="gp-tech-list gp-tech-list--compact">
+                      {project.technologies.map((tech) => (
+                        <li key={tech} className="gp-tech-pill">
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="gp-card-actions">
+                      {project.caseStudyRoute && (
+                        <RouteLink
+                          to={project.caseStudyRoute}
+                          className="gp-btn gp-btn--primary gp-btn--sm"
+                        >
+                          <span>
+                            {pick({ en: 'Case Study', id: 'Studi Kasus' })}
+                            <ArrowRightIcon size={14} />
+                          </span>
+                        </RouteLink>
+                      )}
+                      {repoHref && (
+                        <a
+                          href={repoHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="gp-btn gp-btn--secondary gp-btn--sm"
+                        >
+                          <span>
+                            <GitHubIcon size={15} />
+                            {pick({ en: 'View Repo', id: 'Lihat Repo' })}
+                          </span>
+                        </a>
+                      )}
+                      {liveHref && (
+                        <a
+                          href={liveHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="gp-btn gp-btn--primary gp-btn--sm"
+                        >
+                          <span>
+                            {pick({ en: 'Live Site', id: 'Situs Aktif' })}
+                            <ExternalLinkIcon size={14} />
+                          </span>
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* 3. Live GitHub Repositories */}
+        <div className="gp-block">
+          <div className="gp-live-head">
+            <div className="gp-live-head__left">
+              <h3 className="gp-block__title">
+                {pick({
+                  en: 'Live GitHub Repositories',
+                  id: 'Repositori GitHub Langsung',
+                })}
+              </h3>
+              <span className="gp-live-head__handle">@{activeUsername}</span>
+            </div>
+
+            <div className="gp-live-head__controls">
+              <div role="status" aria-live="polite">
+                {loading ? (
+                  <span className="gp-status-pill gp-status-pill--loading">
+                    <span className="gp-status-pill__dot" aria-hidden="true" />
+                    {pick({ en: 'SYNCING...', id: 'MENYINKRONKAN...' })}
+                  </span>
+                ) : isLive ? (
+                  <span className="gp-status-pill gp-status-pill--live">
+                    <span className="gp-status-pill__dot" aria-hidden="true" />
+                    {`LIVE · ${liveRepos.length} ${locale === 'id' ? 'REPO' : liveRepos.length === 1 ? 'REPO' : 'REPOS'}`}
+                  </span>
+                ) : (
+                  <span className="gp-status-pill gp-status-pill--unavailable">
+                    <span className="gp-status-pill__dot" aria-hidden="true" />
+                    {pick({
+                      en: isEmptyLive ? 'NO REPOS' : 'UNAVAILABLE',
+                      id: isEmptyLive ? 'TIDAK ADA REPO' : 'TIDAK TERSEDIA',
+                    })}
+                  </span>
+                )}
+              </div>
+
+              <button
+                type="button"
+                className="gp-refresh-btn"
+                onClick={handleRefresh}
+                disabled={loading}
+                aria-label={pick({
+                  en: 'Refresh GitHub repositories',
+                  id: 'Muat ulang repositori GitHub',
+                })}
+              >
+                <RefreshIcon
+                  className={loading ? 'gp-spin' : undefined}
+                  size={15}
+                />
+                <span>{pick({ en: 'Refresh', id: 'Muat Ulang' })}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Language Filter Group (role="group" + aria-pressed) */}
+          {!loading && isLive && languageCounts.length > 0 && (
+            <div
+              className="gp-lang-bar"
+              role="group"
+              aria-label={pick({
+                en: 'Filter repositories by primary GitHub language',
+                id: 'Filter repositori berdasarkan bahasa utama GitHub',
+              })}
+            >
+              <button
+                type="button"
+                aria-pressed={activeLanguage === 'ALL'}
+                className={`gp-lang-btn${
+                  activeLanguage === 'ALL' ? ' gp-lang-btn--active' : ''
+                }`}
+                onClick={() => setActiveLanguage('ALL')}
+              >
+                <span className="gp-lang-btn__inner">
+                  {pick({ en: 'All', id: 'Semua' })}
+                  <span className="gp-lang-btn__count">{liveRepos.length}</span>
+                </span>
+              </button>
+
+              {languageCounts.map(([lang, count]) => (
+                <button
+                  key={lang}
+                  type="button"
+                  aria-pressed={activeLanguage === lang}
+                  className={`gp-lang-btn${
+                    activeLanguage === lang ? ' gp-lang-btn--active' : ''
+                  }`}
+                  onClick={() => setActiveLanguage(lang)}
+                >
+                  <span className="gp-lang-btn__inner">
+                    <span
+                      className="gp-lang-btn__dot"
+                      style={{ backgroundColor: getLanguageColor(lang) }}
+                      aria-hidden="true"
+                    />
+                    {lang}
+                    <span className="gp-lang-btn__count">{count}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {loading ? (
+            <div
+              className="gp-repo-grid"
+              aria-label={pick({
+                en: 'Loading live repositories',
+                id: 'Memuat repositori langsung',
+              })}
+            >
+              {[0, 1, 2].map((idx) => (
+                <div key={idx} className="gp-skeleton">
+                  <div className="gp-skeleton__pill" />
+                  <div className="gp-skeleton__title" />
+                  <div className="gp-skeleton__line" />
+                  <div className="gp-skeleton__line gp-skeleton__line--short" />
+                </div>
+              ))}
+            </div>
+          ) : !isLive ? (
+            <div className="gp-unavailable" role="status">
+              <p className="gp-unavailable__title">
+                {pick({
+                  en: 'Live Repository Feed Unavailable',
+                  id: 'Daftar Repositori Langsung Tidak Tersedia',
+                })}
+              </p>
+              <p className="gp-unavailable__text">
+                {getUnavailableMessage(
+                  isEmptyLive ? 'empty' : result?.reason,
+                  activeUsername,
+                  locale,
+                )}
+              </p>
+              <div className="gp-unavailable__actions">
+                <button
+                  type="button"
+                  className="gp-btn gp-btn--primary gp-btn--sm"
+                  onClick={handleRefresh}
+                >
+                  <span>
+                    <RefreshIcon size={14} />
+                    {pick({ en: 'Retry', id: 'Coba Lagi' })}
+                  </span>
+                </button>
+                <a
+                  href={reposProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="gp-btn gp-btn--secondary gp-btn--sm"
+                >
+                  <span>
+                    <GitHubIcon size={15} />
+                    {pick({
+                      en: `Open @${activeUsername} on GitHub`,
+                      id: `Buka @${activeUsername} di GitHub`,
+                    })}
+                    <ExternalLinkIcon size={14} />
+                  </span>
+                </a>
+              </div>
+            </div>
+          ) : (
+            <div className="gp-repo-grid">
+              {filteredRepos.map((repo, idx) => {
+                const repoHref = getSafeHttpUrl(repo.htmlUrl);
+                const isInapin = repo.name.trim().toLowerCase() === 'inapin';
+                const overrideUrl =
+                  portfolioConfig.repoHomepageOverrides?.[repo.name];
+                const liveHref = !isInapin
+                  ? getSafeHttpUrl(overrideUrl ?? repo.homepage)
+                  : null;
+                const descText = repo.description
+                  ? pick(repo.description).trim()
+                  : '';
+                const dateLabel = formatDate(
+                  repo.pushedAt ?? repo.updatedAt,
+                  locale,
+                );
+                const topics = Array.isArray(repo.topics)
+                  ? repo.topics.slice(0, 5)
+                  : [];
+
+                return (
+                  <article key={String(repo.id)} className="gp-repo-card">
+                    <div className="gp-repo-card__top">
+                      <span className="gp-repo-code">
+                        PRJ-{String(idx + 1).padStart(2, '0')}
+                      </span>
+                      {repo.language && (
+                        <span className="gp-repo-lang">
+                          <span
+                            className="gp-lang-btn__dot"
+                            style={{
+                              backgroundColor: getLanguageColor(repo.language),
+                            }}
+                            aria-hidden="true"
+                          />
+                          {repo.language}
+                        </span>
+                      )}
+                    </div>
+
+                    <h4 className="gp-repo-card__name">
+                      {repoHref ? (
+                        <a
+                          href={repoHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="gp-card-title-link"
+                        >
+                          {repo.name}
+                        </a>
+                      ) : (
+                        repo.name
+                      )}
+                    </h4>
+
+                    <p className="gp-repo-card__desc">
+                      {descText ||
+                        pick({
+                          en: 'No repository description set on GitHub yet.',
+                          id: 'Belum ada deskripsi repositori di GitHub.',
+                        })}
+                    </p>
+
+                    {topics.length > 0 && (
+                      <ul
+                        className="gp-tech-list gp-tech-list--compact"
+                        aria-label={pick({ en: 'Topics', id: 'Topik' })}
+                      >
+                        {topics.map((topic) => (
+                          <li key={topic} className="gp-tech-pill">
+                            #{topic}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    <div className="gp-repo-card__meta">
+                      <div className="gp-repo-counters">
+                        <span
+                          className="gp-repo-counter"
+                          title={pick({ en: 'Stars', id: 'Bintang' })}
+                        >
+                          <StarIcon />
+                          {formatCompactCount(repo.stargazersCount)}
+                        </span>
+                        <span
+                          className="gp-repo-counter"
+                          title={pick({ en: 'Forks', id: 'Fork' })}
+                        >
+                          <ForkIcon />
+                          {formatCompactCount(repo.forksCount)}
+                        </span>
+                      </div>
+
+                      {dateLabel && (
+                        <time
+                          className="gp-repo-date"
+                          dateTime={repo.pushedAt ?? repo.updatedAt}
+                        >
+                          {pick({ en: 'Pushed', id: 'Push' })} {dateLabel}
+                        </time>
+                      )}
+                    </div>
+
+                    <div className="gp-card-actions">
+                      {repoHref && (
+                        <a
+                          href={repoHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="gp-btn gp-btn--secondary gp-btn--sm"
+                        >
+                          <span>
+                            <GitHubIcon size={15} />
+                            {pick({ en: 'View Repo', id: 'Lihat Repo' })}
+                          </span>
+                        </a>
+                      )}
+                      {isInapin && (
+                        <RouteLink
+                          to="/projects/inapin"
+                          className="gp-btn gp-btn--primary gp-btn--sm"
+                        >
+                          <span>
+                            {pick({ en: 'Case Study', id: 'Studi Kasus' })}
+                            <ArrowRightIcon size={14} />
+                          </span>
+                        </RouteLink>
+                      )}
+                      {liveHref && (
+                        <a
+                          href={liveHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="gp-btn gp-btn--primary gp-btn--sm"
+                        >
+                          <span>
+                            {pick({ en: 'Live Site', id: 'Situs Aktif' })}
+                            <ExternalLinkIcon size={14} />
+                          </span>
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Direct GitHub Profile CTA Strip */}
+          <div className="gp-cta-banner">
+            <p className="gp-cta-banner__text">
+              {pick({
+                en: `Explore full source code, commit history, and repositories directly on GitHub (@${activeUsername}).`,
+                id: `Telusuri kode sumber lengkap, riwayat komit, dan seluruh repositori langsung di GitHub (@${activeUsername}).`,
+              })}
+            </p>
             <a
-              href={safeProfileUrl}
+              href={reposProfileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="gh-projects__cta-btn"
+              className="gp-btn gp-btn--cyan"
             >
               <span>
-                <svg
-                  className="gh-mission-btn__icon"
-                  viewBox="0 0 16 16"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M8 1.3a6.7 6.7 0 00-2.12 13.06c.34.06.46-.14.46-.32v-1.15c-1.86.4-2.25-.9-2.25-.9-.3-.78-.75-.98-.75-.98-.6-.42.05-.41.05-.41.67.05 1.02.7 1.02.7.6 1.02 1.56.72 1.94.55.06-.43.24-.72.43-.89-1.49-.17-3.05-.75-3.05-3.32 0-.73.26-1.33.7-1.8-.07-.17-.3-.86.06-1.78 0 0 .56-.18 1.84.68a6.42 6.42 0 013.36 0c1.28-.86 1.84-.68 1.84-.68.36.92.13 1.61.06 1.78.44.47.7 1.07.7 1.8 0 2.58-1.56 3.15-3.06 3.31.24.21.46.62.46 1.25v1.85c0 .18.12.39.46.32A6.7 6.7 0 008 1.3z"
-                  />
-                </svg>
+                <GitHubIcon size={16} />
                 {pick({
-                  en: `Open @${activeDisplayUsername} on GitHub ↗`,
-                  id: `Buka Repo @${activeDisplayUsername} di GitHub ↗`,
+                  en: `View All @${activeUsername} Repos`,
+                  id: `Lihat Semua Repo @${activeUsername}`,
                 })}
+                <ExternalLinkIcon size={14} />
               </span>
             </a>
           </div>
-        )}
+        </div>
       </div>
     </section>
   );
