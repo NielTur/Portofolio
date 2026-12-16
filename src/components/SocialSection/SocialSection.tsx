@@ -6,7 +6,6 @@ import {
   CheckIcon,
   CopyIcon,
   ExternalLinkIcon,
-  GitHubIcon,
   LinkedInIcon,
   MailIcon,
 } from '../Icons/Icons';
@@ -45,8 +44,6 @@ function fallbackCopyText(text: string): boolean {
 
 function PlatformIcon({ platform }: { platform: SocialPlatform }) {
   switch (platform) {
-    case 'github':
-      return <GitHubIcon size={20} />;
     case 'linkedin':
       return <LinkedInIcon size={20} />;
     case 'email':
@@ -70,9 +67,12 @@ export function SocialSection() {
     rootMargin: '0px 0px -20px 0px',
   });
 
-  // Keep Contact focused on professional channels; Instagram sits subtly in Footer.
+  // Keep Contact focused on Email & LinkedIn (GitHub is already linked across Projects/Activity/Footer; Instagram stays subtle in Footer).
   const socials = useMemo(
-    () => portfolioConfig.socials.filter((item) => item.platform !== 'instagram'),
+    () =>
+      portfolioConfig.socials.filter(
+        (item) => item.platform !== 'instagram' && item.platform !== 'github',
+      ),
     [],
   );
 

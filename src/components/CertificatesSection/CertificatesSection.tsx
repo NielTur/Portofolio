@@ -6,6 +6,7 @@ import { useReveal } from '../../hooks/useReveal';
 import { assetUrl } from '../../utils/assets';
 import {
   CheckIcon,
+  ChevronDownIcon,
   CloseIcon,
   CopyIcon,
   ExternalLinkIcon,
@@ -16,6 +17,8 @@ import type {
   LocalizedText,
 } from '../../types/portfolio';
 import './CertificatesSection.css';
+
+const INITIAL_VISIBLE = 4;
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -46,6 +49,11 @@ function cleanUrl(url?: string): string | null {
   if (!url) return null;
   const trimmed = url.trim();
   return trimmed.length > 0 ? trimmed : null;
+}
+
+function isImageDocumentUrl(url: string | null): boolean {
+  if (!url) return false;
+  return /\.(png|jpe?g|webp)(\?.*)?$/i.test(url);
 }
 
 function copyToClipboard(text: string): Promise<boolean> {
@@ -139,8 +147,13 @@ export function CertificatesSection() {
   });
 
   const certificates = portfolioConfig.certificates;
+  const [showAll, setShowAll] = useState(false);
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
   const [copiedCredId, setCopiedCredId] = useState(false);
+
+  const canExpand = certificates.length > INITIAL_VISIBLE;
+  const visibleCerts = showAll ? certificates : certificates.slice(0, INITIAL_VISIBLE);
+  const hiddenCount = Math.max(0, certificates.length - INITIAL_VISIBLE);
 
   const modalRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -251,6 +264,7 @@ export function CertificatesSection() {
   const selectedVerifyUrl = selectedCert ? cleanUrl(selectedCert.credentialUrl) : null;
   const selectedRawDocUrl = selectedCert ? cleanUrl(selectedCert.documentUrl) : null;
   const selectedDocHref = selectedRawDocUrl ? assetUrl(selectedRawDocUrl) : null;
+  const selectedIsImage = isImageDocumentUrl(selectedRawDocUrl);
   const selectedIsOfficialRecordOnly = Boolean(
     selectedCert && !selectedVerifyUrl && !selectedRawDocUrl,
   );
@@ -261,11 +275,18 @@ export function CertificatesSection() {
     heading: locale === 'id' ? 'Sertifikasi & Kredensial' : 'Certifications',
     subtitle:
       locale === 'id'
-        ? 'Kredensial teknis pilihan yang relevan dengan basis data, perangkat lunak, keamanan IT, dan AI.'
-        : 'Selected verified credentials relevant to databases, software engineering, IT security, and AI.',
+        ? 'Empat kredensial teknis utama ditampilkan awal; klik Lihat Semua untuk seluruh arsip terverifikasi.'
+        : 'Four core technical credentials shown first; expand to inspect the full verified archive.',
     viewPdf: locale === 'id' ? 'Lihat PDF' : 'View PDF',
+    viewCert: locale === 'id' ? 'Lihat Sertifikat' : 'View Certificate',
     verifyCredly: locale === 'id' ? 'Verifikasi' : 'Verify',
     detailsBtn: locale === 'id' ? 'Detail' : 'Details',
+    showAll:
+      locale === 'id'
+        ? `Lihat Semua (${certificates.length})`
+        : `View All (${certificates.length})`,
+    showFewer:
+      locale === 'id' ? 'Tampilkan Lebih Sedikit' : 'Show Fewer',
     officialDjkiChip:
       locale === 'id' ? 'Tercatat Resmi · DJKI' : 'Officially Registered · DJKI',
     officialDjkiModalNote:
@@ -312,10 +333,11 @@ export function CertificatesSection() {
         </header>
 
         <div className="certs-grid">
-          {certificates.map((cert) => {
+          {visibleCerts.map((cert) => {
             const verifyUrl = cleanUrl(cert.credentialUrl);
             const rawDocUrl = cleanUrl(cert.documentUrl);
             const docHref = rawDocUrl ? assetUrl(rawDocUrl) : null;
+            const isImageDoc = isImageDocumentUrl(rawDocUrl);
             const isOfficialOnly = !verifyUrl && !docHref;
 
             return (
@@ -358,7 +380,7 @@ export function CertificatesSection() {
                         className="cert-btn cert-btn--primary"
                       >
                         <DocumentIcon />
-                        <span>{t.viewPdf}</span>
+                        <span>{isImageDoc ? t.viewCert : t.viewPdf}</span>
                         <ExternalLinkIcon size={12} />
                       </a>
                     )}
@@ -388,6 +410,28 @@ export function CertificatesSection() {
             );
           })}
         </div>
+
+        {canExpand && (
+          <div className="certs-expand-bar">
+            <span className="certs-expand-line" aria-hidden="true" />
+            <button
+              type="button"
+              className="certs-expand-btn"
+              aria-expanded={showAll}
+              onClick={() => setShowAll((prev) => !prev)}
+            >
+              <span className="certs-expand-btn__inner">
+                <span>{showAll ? t.showFewer : t.showAll}</span>
+                {!showAll && <span className="certs-expand-badge">+{hiddenCount}</span>}
+                <ChevronDownIcon
+                  size={14}
+                  className={`certs-expand-chevron${showAll ? ' is-expanded' : ''}`}
+                />
+              </span>
+            </button>
+            <span className="certs-expand-line" aria-hidden="true" />
+          </div>
+        )}
       </div>
 
       {selectedCert &&
@@ -441,6 +485,18 @@ export function CertificatesSection() {
                   </div>
                 )}
 
+                {selectedDocHref && selectedIsImage && (
+                  <figure className="cert-modal__preview">
+                    <img
+                      src={selectedDocHref}
+                      alt={pick(selectedCert.title)}
+                      className="cert-modal__preview-img"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
+                )}
+
                 <dl className="cert-modal__meta-grid">
                   <div className="cert-modal__meta-item">
                     <dt>{t.issuerLabel}</dt>
@@ -492,7 +548,7 @@ export function CertificatesSection() {
                     className="cert-btn cert-btn--primary"
                   >
                     <DocumentIcon />
-                    <span>{t.viewPdf}</span>
+                    <span>{selectedIsImage ? t.viewCert : t.viewPdf}</span>
                     <ExternalLinkIcon size={12} />
                   </a>
                 )}

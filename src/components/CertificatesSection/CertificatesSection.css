@@ -306,6 +306,79 @@
   color: #7eefff;
 }
 
+/* Expand / Collapse Bar */
+.certs-expand-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.05rem;
+}
+
+.certs-expand-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.3), transparent);
+}
+
+.certs-expand-btn {
+  padding: 0.44rem 1.05rem;
+  border-radius: 6px;
+  border: 1.5px solid rgba(0, 217, 255, 0.42);
+  background: #0c1c35;
+  color: #e6f0ff;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transform: skewX(-10deg);
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.certs-expand-btn:hover {
+  background: #176bff;
+  border-color: #00d9ff;
+  color: #ffffff;
+  transform: skewX(-10deg) translateY(-1px);
+}
+
+.certs-expand-btn__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transform: skewX(10deg);
+}
+
+.certs-expand-badge {
+  padding: 0.04rem 0.36rem;
+  border-radius: 999px;
+  background: rgba(0, 217, 255, 0.16);
+  color: #7eefff;
+  font-size: 0.66rem;
+}
+
+.certs-expand-chevron {
+  transition: transform 0.2s var(--ease-snappy);
+}
+
+.certs-expand-chevron.is-expanded {
+  transform: rotate(180deg);
+}
+
+.cert-modal__preview {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 217, 255, 0.24);
+  background: #050b1a;
+}
+
+.cert-modal__preview-img {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+  display: block;
+}
+
 /* Accessible Portaled Modal */
 .cert-modal-backdrop {
   position: fixed;
@@ -651,6 +724,27 @@
 
 [data-theme='light'] .cert-modal__footer {
   border-top-color: rgba(8, 21, 43, 0.12);
+}
+
+[data-theme='light'] .certs-expand-line {
+  background: linear-gradient(90deg, transparent, rgba(8, 21, 43, 0.2), transparent);
+}
+
+[data-theme='light'] .certs-expand-btn {
+  background: #ffffff;
+  border-color: rgba(8, 21, 43, 0.28);
+  color: #08152b;
+}
+
+[data-theme='light'] .certs-expand-btn:hover {
+  background: #08152b;
+  border-color: #08152b;
+  color: #ffffff;
+}
+
+[data-theme='light'] .certs-expand-badge {
+  background: #eef3ff;
+  color: #0f4ec4;
 }
 
 /* Responsive */

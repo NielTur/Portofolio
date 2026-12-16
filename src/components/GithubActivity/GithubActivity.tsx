@@ -2,11 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { portfolioConfig } from '../../data/portfolio.config';
 import { useLanguage } from '../../context/LanguageContext';
 import { useReveal } from '../../hooks/useReveal';
-import {
-  ExternalLinkIcon,
-  GitHubIcon,
-  RefreshIcon,
-} from '../Icons/Icons';
+import { ExternalLinkIcon, GitHubIcon, RefreshIcon } from '../Icons/Icons';
 import {
   fetchGithubPushActivity,
   type GithubFetchResult,
@@ -22,7 +18,7 @@ interface DayBucket {
   dateKey: string;
   items: GithubPushActivityItem[];
   commitCount: number;
-  repoCount: number;
+  repoNames: string[];
 }
 
 interface CalendarCell {
@@ -39,51 +35,14 @@ const WEEKDAYS: Record<Locale, string[]> = {
 };
 
 const MONTH_FULL: Record<Locale, string[]> = {
-  en: [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ],
-  id: [
-    'Januari',
-    'Februari',
-    'Maret',
-    'April',
-    'Mei',
-    'Juni',
-    'Juli',
-    'Agustus',
-    'September',
-    'Oktober',
-    'November',
-    'Desember',
-  ],
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  id: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'],
 };
 
 const MONTH_SHORT: Record<Locale, string[]> = {
   en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   id: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
 };
-
-type CommitTagKind = 'feat' | 'fix' | 'style' | 'docs' | 'refactor' | 'chore';
-
-const COMMIT_TAG_SET = new Set<CommitTagKind>([
-  'feat',
-  'fix',
-  'style',
-  'docs',
-  'refactor',
-  'chore',
-]);
 
 function pad2(n: number): string {
   return String(n).padStart(2, '0');
@@ -99,21 +58,6 @@ function parseIsoDate(iso?: string): Date | null {
   return Number.isNaN(parsed.getTime()) ? null : parsed;
 }
 
-function getSafeHttpUrl(raw?: string): string | null {
-  if (!raw) return null;
-  const trimmed = raw.trim();
-  if (!trimmed) return null;
-  try {
-    const parsed = new URL(trimmed);
-    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-      return parsed.toString();
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
 function shortRepoName(fullName: string): string {
   const parts = fullName.split('/');
   return parts[parts.length - 1] || fullName;
@@ -126,13 +70,12 @@ function getItemCommitCount(item: GithubPushActivityItem): number {
   return item.commits.length > 0 ? item.commits.length : 1;
 }
 
-function formatDayHeading(dateKey: string, locale: Locale, withWeekday = false): string {
+function formatDayHeading(dateKey: string, locale: Locale): string {
   const [yStr, mStr, dStr] = dateKey.split('-');
   const d = new Date(Number(yStr), Number(mStr) - 1, Number(dStr));
   if (Number.isNaN(d.getTime())) return dateKey;
   try {
     return new Intl.DateTimeFormat(locale === 'id' ? 'id-ID' : 'en-US', {
-      weekday: withWeekday ? 'short' : undefined,
       month: 'short',
       day: 'numeric',
       year: 'numeric',
@@ -142,105 +85,9 @@ function formatDayHeading(dateKey: string, locale: Locale, withWeekday = false):
   }
 }
 
-function formatTime(iso: string | undefined, locale: Locale): string {
-  const d = parseIsoDate(iso);
-  if (!d) return '';
-  try {
-    return new Intl.DateTimeFormat(locale === 'id' ? 'id-ID' : 'en-US', {
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(d);
-  } catch {
-    return '';
-  }
-}
-
-function parseCommitPrefix(rawMessage: string): {
-  tag: CommitTagKind | null;
-  text: string;
-} {
-  const line = (rawMessage || '').split('\n')[0].trim();
-  const match = /^([a-z]+)(?:\([^)]+\))?:\s+(.+)$/i.exec(line);
-  if (match) {
-    const kind = match[1].toLowerCase() as CommitTagKind;
-    if (COMMIT_TAG_SET.has(kind)) {
-      return { tag: kind, text: match[2].trim() };
-    }
-  }
-  return { tag: null, text: line };
-}
-
 function formatCountLabel(count: number, locale: Locale): string {
   if (locale === 'id') return `${count} update`;
   return `${count} ${count === 1 ? 'commit' : 'commits'}`;
-}
-
-function getUnavailableCopy(
-  reason: GithubFetchResult<GithubPushActivityItem>['reason'],
-  username: string,
-  locale: Locale,
-): { title: string; body: string } {
-  switch (reason) {
-    case 'empty':
-      return locale === 'id'
-        ? {
-            title: 'Belum Ada Pembaruan Publik',
-            body: `Belum ada komit publik yang ditemukan untuk @${username}.`,
-          }
-        : {
-            title: 'No Public Updates Yet',
-            body: `No public commits were returned for @${username}.`,
-          };
-    case 'rate-limit':
-      return locale === 'id'
-        ? {
-            title: 'Batas Akses GitHub Tercapai',
-            body: `Permintaan ke GitHub sementara dibatasi. Coba muat ulang beberapa saat lagi atau buka profil GitHub langsung.`,
-          }
-        : {
-            title: 'GitHub Rate Limit Reached',
-            body: `Requests to GitHub are temporarily rate-limited. Try again shortly or open the GitHub profile directly.`,
-          };
-    case 'not-found':
-      return locale === 'id'
-        ? {
-            title: 'Akun GitHub Tidak Ditemukan',
-            body: `Akun @${username} tidak ditemukan melalui GitHub API publik.`,
-          }
-        : {
-            title: 'GitHub Account Not Found',
-            body: `The account @${username} could not be found via the public GitHub API.`,
-          };
-    case 'network-error':
-    default:
-      return locale === 'id'
-        ? {
-            title: 'Update GitHub Sedang Tidak Tersedia',
-            body: `Gagal memuat riwayat langsung untuk @${username} (offline atau dibatasi). Tidak ada data palsu yang ditampilkan.`,
-          }
-        : {
-            title: 'Live GitHub Updates Unavailable',
-            body: `Could not load live history for @${username} (offline or restricted). No placeholder data is shown.`,
-          };
-  }
-}
-
-function RepoIcon() {
-  return (
-    <svg
-      className="ga-repo-card__icon"
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M3 2.5C3 1.95 3.45 1.5 4 1.5H12.5V14.5H4C3.45 14.5 3 14.05 3 13.5V2.5Z"
-        stroke="currentColor"
-        strokeWidth="1.4"
-      />
-      <path d="M3 11.5H12.5" stroke="currentColor" strokeWidth="1.4" />
-    </svg>
-  );
 }
 
 export function GithubActivity({ username }: GithubActivityProps) {
@@ -264,7 +111,6 @@ export function GithubActivity({ username }: GithubActivityProps) {
   const [viewMonth, setViewMonth] = useState(now.getMonth());
   const [selectedDateKey, setSelectedDateKey] = useState<string | null>(null);
   const [activeRepo, setActiveRepo] = useState<string>('ALL');
-  const [expandedCardIds, setExpandedCardIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     const controller = new AbortController();
@@ -274,7 +120,6 @@ export function GithubActivity({ username }: GithubActivityProps) {
     setLoading(true);
     setSelectedDateKey(null);
     setActiveRepo('ALL');
-    setExpandedCardIds({});
 
     fetchGithubPushActivity(activeUsername, {
       signal: controller.signal,
@@ -313,26 +158,20 @@ export function GithubActivity({ username }: GithubActivityProps) {
     [result],
   );
 
-  const isLiveWithItems = result?.source === 'live' && allItems.length > 0;
-  const isEmptyLive = result?.source === 'live' && allItems.length === 0;
+  const isLive = result?.source === 'live';
+  const isLiveWithItems = isLive && allItems.length > 0;
+  const isEmptyLive = isLive && allItems.length === 0;
 
-  // Unique repos ordered by most recent commit
   const repoOptions = useMemo(() => {
-    const seen = new Map<string, { short: string; commits: number }>();
+    const seen = new Map<string, string>();
     for (const item of allItems) {
-      const key = item.repoName;
-      const count = getItemCommitCount(item);
-      const prev = seen.get(key);
-      if (prev) {
-        prev.commits += count;
-      } else {
-        seen.set(key, { short: shortRepoName(key), commits: count });
+      if (!seen.has(item.repoName)) {
+        seen.set(item.repoName, shortRepoName(item.repoName));
       }
     }
     return Array.from(seen.entries());
   }, [allItems]);
 
-  // Filter items by selected repository so calendar, stats, and feed always stay in sync
   const scopedItems = useMemo(() => {
     if (activeRepo === 'ALL') return allItems;
     return allItems.filter((item) => item.repoName === activeRepo);
@@ -360,45 +199,39 @@ export function GithubActivity({ username }: GithubActivityProps) {
     }
   }, [latestDate]);
 
-  // Group scoped items into local-date buckets
   const dayBuckets = useMemo(() => {
-    const map = new Map<string, { items: GithubPushActivityItem[]; commits: number; repos: Set<string> }>();
+    const map = new Map<
+      string,
+      { items: GithubPushActivityItem[]; commits: number; repos: Set<string> }
+    >();
     for (const item of scopedItems) {
       const d = parseIsoDate(item.createdAt);
       if (!d) continue;
       const key = toLocalDateKey(d);
       const c = getItemCommitCount(item);
+      const repoShort = shortRepoName(item.repoName);
       const existing = map.get(key);
       if (existing) {
         existing.items.push(item);
         existing.commits += c;
-        existing.repos.add(item.repoName);
+        existing.repos.add(repoShort);
       } else {
-        map.set(key, {
-          items: [item],
-          commits: c,
-          repos: new Set([item.repoName]),
-        });
+        map.set(key, { items: [item], commits: c, repos: new Set([repoShort]) });
       }
     }
-    const resultMap = new Map<string, DayBucket>();
+    const out = new Map<string, DayBucket>();
     for (const [dateKey, val] of map.entries()) {
-      resultMap.set(dateKey, {
+      out.set(dateKey, {
         dateKey,
         items: val.items,
         commitCount: val.commits,
-        repoCount: val.repos.size,
+        repoNames: Array.from(val.repos),
       });
     }
-    return resultMap;
+    return out;
   }, [scopedItems]);
 
-  // Calendar grid & peak/active-day counts for the visible month
-  const {
-    calendarCells,
-    peakDateKeyInMonth,
-    monthActiveDays,
-  } = useMemo(() => {
+  const { calendarCells, peakDateKeyInMonth, monthActiveDays, monthCommits } = useMemo(() => {
     const firstDayWeekday = new Date(viewYear, viewMonth, 1).getDay();
     const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
 
@@ -417,6 +250,7 @@ export function GithubActivity({ username }: GithubActivityProps) {
     let peakCount = 0;
     let minCount = Infinity;
     let activeDays = 0;
+    let commitsSum = 0;
 
     for (let day = 1; day <= daysInMonth; day += 1) {
       const dateKey = `${viewYear}-${pad2(viewMonth + 1)}-${pad2(day)}`;
@@ -425,6 +259,7 @@ export function GithubActivity({ username }: GithubActivityProps) {
 
       if (bucket) {
         activeDays += 1;
+        commitsSum += bucket.commitCount;
         if (bucket.commitCount > peakCount) {
           peakCount = bucket.commitCount;
           peakKey = dateKey;
@@ -434,49 +269,21 @@ export function GithubActivity({ username }: GithubActivityProps) {
         }
       }
 
-      cells.push({
-        key: dateKey,
-        day,
-        dateKey,
-        weekday,
-        bucket,
-      });
+      cells.push({ key: dateKey, day, dateKey, weekday, bucket });
     }
 
-    // Only crown a "busiest day" when the month has at least 2 active days with differing activity.
     const verifiedPeak = activeDays >= 2 && peakCount > minCount ? peakKey : null;
-
     return {
       calendarCells: cells,
       peakDateKeyInMonth: verifiedPeak,
       monthActiveDays: activeDays,
+      monthCommits: commitsSum,
     };
   }, [viewYear, viewMonth, dayBuckets]);
 
-  // Date-grouped feed for the right panel
-  const visibleDateGroups = useMemo(() => {
-    if (selectedDateKey) {
-      const bucket = dayBuckets.get(selectedDateKey);
-      return bucket ? [bucket] : [];
-    }
-    return Array.from(dayBuckets.values()).sort((a, b) =>
-      b.dateKey.localeCompare(a.dateKey),
-    );
-  }, [dayBuckets, selectedDateKey]);
-
-  const visibleSummary = useMemo(() => {
-    let commits = 0;
-    const repos = new Set<string>();
-    for (const group of visibleDateGroups) {
-      commits += group.commitCount;
-      for (const it of group.items) repos.add(it.repoName);
-    }
-    return { commits, repos: repos.size };
-  }, [visibleDateGroups]);
-
+  const selectedBucket = selectedDateKey ? dayBuckets.get(selectedDateKey) ?? null : null;
   const prevMonthIdx = viewMonth === 0 ? 11 : viewMonth - 1;
   const nextMonthIdx = viewMonth === 11 ? 0 : viewMonth + 1;
-  const isLive = result?.source === 'live';
 
   const handlePrevMonth = () => {
     if (viewMonth === 0) {
@@ -508,18 +315,23 @@ export function GithubActivity({ username }: GithubActivityProps) {
     setSelectedDateKey(null);
   };
 
-  const toggleExpandCard = (id: string) => {
-    setExpandedCardIds((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
-  };
-
-  const unavailableCopy = getUnavailableCopy(
-    isEmptyLive ? 'empty' : result?.reason,
-    activeUsername,
-    locale,
-  );
+  const statusNote =
+    !loading && !isLiveWithItems
+      ? result?.reason === 'rate-limit'
+        ? pick({
+            en: 'GitHub API rate limit reached. Try again shortly.',
+            id: 'Batas permintaan GitHub API tercapai. Coba lagi nanti.',
+          })
+        : isEmptyLive
+          ? pick({
+              en: 'No public commits returned yet.',
+              id: 'Belum ada commit publik yang tercatat.',
+            })
+          : pick({
+              en: 'Live GitHub history unavailable (offline or restricted).',
+              id: 'Riwayat GitHub langsung belum tersedia (offline atau dibatasi).',
+            })
+      : null;
 
   return (
     <section
@@ -529,15 +341,14 @@ export function GithubActivity({ username }: GithubActivityProps) {
       aria-labelledby="ga-heading"
     >
       <div className="ga-inner">
-        {/* Compact Single-Row Secondary Header */}
         <header className="ga-top">
           <div className="ga-heading-block">
             <h2 id="ga-heading" className="ga-title">
               <GitHubIcon size={17} />
               <span>
                 {pick({
-                  en: 'Recent GitHub Activity',
-                  id: 'Aktivitas GitHub Terbaru',
+                  en: 'GitHub Activity Calendar',
+                  id: 'Kalender Aktivitas GitHub',
                 })}
               </span>
             </h2>
@@ -581,10 +392,9 @@ export function GithubActivity({ username }: GithubActivityProps) {
               onClick={handleRefresh}
               disabled={loading}
               aria-label={pick({
-                en: 'Refresh GitHub updates',
-                id: 'Muat ulang update GitHub',
+                en: 'Refresh GitHub activity',
+                id: 'Muat ulang aktivitas GitHub',
               })}
-              title={pick({ en: 'Refresh', id: 'Muat Ulang' })}
             >
               <RefreshIcon className={loading ? 'ga-spin' : undefined} size={13} />
               <span>{pick({ en: 'Refresh', id: 'Muat Ulang' })}</span>
@@ -592,457 +402,228 @@ export function GithubActivity({ username }: GithubActivityProps) {
           </div>
         </header>
 
-        {/* Split Calendar + Feed Stage */}
-        <div className="ga-stage">
-          {/* LEFT PANEL: Curved Cobalt Calendar */}
-          <div className="ga-cal-canvas">
-            <div className="ga-cal-canvas__sheen" aria-hidden="true" />
+        {/* Full-Width Cobalt Calendar */}
+        <div className="ga-cal-canvas">
+          <div className="ga-cal-canvas__sheen" aria-hidden="true" />
 
-            <div className="ga-cal-head">
-              <div
-                className="ga-cal-month-nav"
+          <div className="ga-cal-head">
+            <div
+              className="ga-cal-month-nav"
+              aria-label={pick({
+                en: 'Calendar month navigation',
+                id: 'Navigasi bulan kalender',
+              })}
+            >
+              <button
+                type="button"
+                className="ga-cal-nav-btn"
+                onClick={handlePrevMonth}
                 aria-label={pick({
-                  en: 'Calendar month navigation',
-                  id: 'Navigasi bulan kalender',
+                  en: `Previous month (${MONTH_FULL.en[prevMonthIdx]})`,
+                  id: `Bulan sebelumnya (${MONTH_FULL.id[prevMonthIdx]})`,
+                })}
+              >
+                <span aria-hidden="true">‹</span>
+                <span>{MONTH_SHORT[locale][prevMonthIdx]}</span>
+              </button>
+
+              <div className="ga-cal-current-month" aria-live="polite">
+                <span className="ga-cal-current-month__name">
+                  {MONTH_FULL[locale][viewMonth]}
+                </span>
+                <span className="ga-cal-current-month__year">{viewYear}</span>
+              </div>
+
+              <button
+                type="button"
+                className="ga-cal-nav-btn"
+                onClick={handleNextMonth}
+                aria-label={pick({
+                  en: `Next month (${MONTH_FULL.en[nextMonthIdx]})`,
+                  id: `Bulan berikutnya (${MONTH_FULL.id[nextMonthIdx]})`,
+                })}
+              >
+                <span>{MONTH_SHORT[locale][nextMonthIdx]}</span>
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
+
+            {!loading && repoOptions.length >= 2 && (
+              <div
+                className="ga-repo-filters"
+                role="group"
+                aria-label={pick({
+                  en: 'Filter calendar by repository',
+                  id: 'Filter kalender berdasarkan repositori',
                 })}
               >
                 <button
                   type="button"
-                  className="ga-cal-nav-btn"
-                  onClick={handlePrevMonth}
-                  aria-label={pick({
-                    en: `Previous month (${MONTH_FULL.en[prevMonthIdx]})`,
-                    id: `Bulan sebelumnya (${MONTH_FULL.id[prevMonthIdx]})`,
-                  })}
+                  aria-pressed={activeRepo === 'ALL'}
+                  className={`ga-repo-chip${activeRepo === 'ALL' ? ' ga-repo-chip--active' : ''}`}
+                  onClick={() => handleSelectRepo('ALL')}
                 >
-                  <span aria-hidden="true">‹</span>
-                  <span>{MONTH_SHORT[locale][prevMonthIdx]}</span>
+                  {pick({ en: 'All', id: 'Semua' })}
                 </button>
-
-                <div className="ga-cal-current-month" aria-live="polite">
-                  <span className="ga-cal-current-month__name">
-                    {MONTH_FULL[locale][viewMonth]}
-                  </span>
-                  <span className="ga-cal-current-month__year">{viewYear}</span>
-                </div>
-
-                <button
-                  type="button"
-                  className="ga-cal-nav-btn"
-                  onClick={handleNextMonth}
-                  aria-label={pick({
-                    en: `Next month (${MONTH_FULL.en[nextMonthIdx]})`,
-                    id: `Bulan berikutnya (${MONTH_FULL.id[nextMonthIdx]})`,
-                  })}
-                >
-                  <span>{MONTH_SHORT[locale][nextMonthIdx]}</span>
-                  <span aria-hidden="true">›</span>
-                </button>
-              </div>
-            </div>
-
-            <div className="ga-cal-weekdays" aria-hidden="true">
-              {WEEKDAYS[locale].map((dayLabel, idx) => (
-                <div
-                  key={dayLabel}
-                  className={`ga-cal-weekday${
-                    idx === 0
-                      ? ' ga-cal-weekday--sun'
-                      : idx === 6
-                        ? ' ga-cal-weekday--sat'
-                        : ''
-                  }`}
-                >
-                  {dayLabel}
-                </div>
-              ))}
-            </div>
-
-            <div
-              className="ga-cal-grid"
-              role="group"
-              aria-label={pick({
-                en: 'Activity dates',
-                id: 'Tanggal aktivitas',
-              })}
-            >
-              {calendarCells.map((cell) => {
-                const { day, dateKey, bucket } = cell;
-                if (day === null || !dateKey) {
-                  return (
-                    <div
-                      key={cell.key}
-                      className="ga-cal-cell ga-cal-cell--empty"
-                      aria-hidden="true"
-                    />
-                  );
-                }
-
-                const dayTypeClass =
-                  cell.weekday === 0
-                    ? 'ga-cal-day--sun'
-                    : cell.weekday === 6
-                      ? 'ga-cal-day--sat'
-                      : '';
-
-                if (!bucket) {
-                  return (
-                    <div key={cell.key} className="ga-cal-cell">
-                      <span className={`ga-cal-day ga-cal-day--idle ${dayTypeClass}`}>
-                        {day}
-                      </span>
-                    </div>
-                  );
-                }
-
-                const isSelected = selectedDateKey === dateKey;
-                const isPeak = dateKey === peakDateKeyInMonth;
-                const countLabel = formatCountLabel(bucket.commitCount, locale);
-
-                return (
-                  <div key={cell.key} className="ga-cal-cell">
-                    <button
-                      type="button"
-                      className={`ga-cal-day ga-cal-day--active${
-                        isPeak ? ' ga-cal-day--peak' : ''
-                      }${isSelected ? ' ga-cal-day--selected' : ''}`}
-                      onClick={() =>
-                        setSelectedDateKey((prev) => (prev === dateKey ? null : dateKey))
-                      }
-                      aria-pressed={isSelected}
-                      aria-label={
-                        locale === 'id'
-                          ? `${day} ${MONTH_FULL.id[viewMonth]} ${viewYear}: ${countLabel}${isPeak ? ', paling aktif bulan ini' : ''}`
-                          : `${MONTH_FULL.en[viewMonth]} ${day}, ${viewYear}: ${countLabel}${isPeak ? ', busiest day this month' : ''}`
-                      }
-                      title={`${formatDayHeading(dateKey, locale)} · ${countLabel}${
-                        isPeak ? (locale === 'id' ? ' · Paling aktif' : ' · Busiest day') : ''
-                      }`}
-                    >
-                      <span className="ga-cal-day__num">{day}</span>
-                      <span className="ga-cal-day__count" aria-hidden="true">
-                        {bucket.commitCount}
-                      </span>
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-
-            {!loading && isLive && monthActiveDays === 0 && latestDate && (
-              <div className="ga-cal-jump-row">
-                <span className="ga-cal-jump-row__text">
-                  {locale === 'id'
-                    ? `Belum ada update di ${MONTH_FULL.id[viewMonth]} ${viewYear}.`
-                    : `No updates recorded in ${MONTH_FULL.en[viewMonth]} ${viewYear}.`}
-                </span>
-                <button
-                  type="button"
-                  className="ga-cal-jump-btn"
-                  onClick={handleJumpToLatest}
-                >
-                  {locale === 'id'
-                    ? `Ke ${MONTH_SHORT.id[latestDate.getMonth()]} ${latestDate.getFullYear()}`
-                    : `Jump to ${MONTH_SHORT.en[latestDate.getMonth()]} ${latestDate.getFullYear()}`}
-                </button>
+                {repoOptions.map(([repoKey, shortName]) => (
+                  <button
+                    key={repoKey}
+                    type="button"
+                    aria-pressed={activeRepo === repoKey}
+                    className={`ga-repo-chip${activeRepo === repoKey ? ' ga-repo-chip--active' : ''}`}
+                    onClick={() => handleSelectRepo(repoKey)}
+                  >
+                    {shortName}
+                  </button>
+                ))}
               </div>
             )}
-
-            <div className="ga-cal-footer">
-              <div className="ga-cal-legend" aria-hidden="true">
-                <span className="ga-cal-legend__item">
-                  <span className="ga-cal-legend__swatch ga-cal-legend__swatch--active" />
-                  {pick({ en: 'Updated', id: 'Ada update' })}
-                </span>
-                <span className="ga-cal-legend__item">
-                  <span className="ga-cal-legend__swatch ga-cal-legend__swatch--peak" />
-                  {pick({ en: 'Busiest day', id: 'Paling aktif' })}
-                </span>
-                <span className="ga-cal-legend__item">
-                  <span className="ga-cal-legend__swatch ga-cal-legend__swatch--selected" />
-                  {pick({ en: 'Selected', id: 'Dipilih' })}
-                </span>
-              </div>
-            </div>
           </div>
 
-          {/* RIGHT PANEL: Clean Date-Grouped Activity Feed */}
-          <div className="ga-feed-panel">
-            <div className="ga-feed-header">
-              <div className="ga-feed-header__row">
-                <div className="ga-feed-header__title-wrap">
-                  <h3 className="ga-feed-header__title">
-                    {selectedDateKey
-                      ? formatDayHeading(selectedDateKey, locale, true)
-                      : pick({ en: 'Recent Updates', id: 'Update Terbaru' })}
-                  </h3>
-                  {isLiveWithItems && (
-                    <p className="ga-feed-header__meta">
-                      {formatCountLabel(visibleSummary.commits, locale)} ·{' '}
-                      {locale === 'id'
-                        ? `${visibleSummary.repos} proyek`
-                        : `${visibleSummary.repos} ${visibleSummary.repos === 1 ? 'project' : 'projects'}`}
-                    </p>
-                  )}
-                </div>
-
-                {selectedDateKey && (
-                  <button
-                    type="button"
-                    className="ga-feed-clear-btn"
-                    onClick={() => setSelectedDateKey(null)}
-                  >
-                    {pick({ en: 'Show all ×', id: 'Semua ×' })}
-                  </button>
-                )}
+          <div className="ga-cal-weekdays" aria-hidden="true">
+            {WEEKDAYS[locale].map((dayLabel, idx) => (
+              <div
+                key={dayLabel}
+                className={`ga-cal-weekday${
+                  idx === 0
+                    ? ' ga-cal-weekday--sun'
+                    : idx === 6
+                      ? ' ga-cal-weekday--sat'
+                      : ''
+                }`}
+              >
+                {dayLabel}
               </div>
+            ))}
+          </div>
 
-              {!loading && repoOptions.length >= 2 && (
-                <div
-                  className="ga-repo-filters"
-                  role="group"
-                  aria-label={pick({
-                    en: 'Filter activity by repository',
-                    id: 'Filter aktivitas berdasarkan proyek',
-                  })}
+          <div
+            className="ga-cal-grid"
+            role="group"
+            aria-label={pick({ en: 'Activity dates', id: 'Tanggal aktivitas' })}
+          >
+            {calendarCells.map((cell) => {
+              const { day, dateKey, bucket } = cell;
+              if (day === null || !dateKey) {
+                return (
+                  <div
+                    key={cell.key}
+                    className="ga-cal-tile ga-cal-tile--empty"
+                    aria-hidden="true"
+                  />
+                );
+              }
+
+              const dayTypeClass =
+                cell.weekday === 0
+                  ? ' ga-cal-tile--sun'
+                  : cell.weekday === 6
+                    ? ' ga-cal-tile--sat'
+                    : '';
+
+              if (!bucket) {
+                return (
+                  <div key={cell.key} className={`ga-cal-tile ga-cal-tile--idle${dayTypeClass}`}>
+                    <span className="ga-cal-day__num">{day}</span>
+                  </div>
+                );
+              }
+
+              const isSelected = selectedDateKey === dateKey;
+              const isPeak = dateKey === peakDateKeyInMonth;
+              const countLabel = formatCountLabel(bucket.commitCount, locale);
+              const repoListText = bucket.repoNames.join(', ');
+
+              return (
+                <button
+                  key={cell.key}
+                  type="button"
+                  className={`ga-cal-tile ga-cal-tile--active${
+                    isPeak ? ' ga-cal-tile--peak' : ''
+                  }${isSelected ? ' ga-cal-tile--selected' : ''}`}
+                  onClick={() =>
+                    setSelectedDateKey((prev) => (prev === dateKey ? null : dateKey))
+                  }
+                  aria-pressed={isSelected}
+                  aria-label={
+                    locale === 'id'
+                      ? `${day} ${MONTH_FULL.id[viewMonth]} ${viewYear}: ${countLabel} (${repoListText})${isPeak ? ', paling aktif bulan ini' : ''}`
+                      : `${MONTH_FULL.en[viewMonth]} ${day}, ${viewYear}: ${countLabel} (${repoListText})${isPeak ? ', busiest day this month' : ''}`
+                  }
+                  title={`${formatDayHeading(dateKey, locale)} · ${countLabel} · ${repoListText}`}
                 >
-                  <button
-                    type="button"
-                    aria-pressed={activeRepo === 'ALL'}
-                    className={`ga-repo-chip${activeRepo === 'ALL' ? ' ga-repo-chip--active' : ''}`}
-                    onClick={() => handleSelectRepo('ALL')}
-                  >
-                    {pick({ en: 'All', id: 'Semua' })}
-                  </button>
-                  {repoOptions.map(([repoKey, meta]) => (
-                    <button
-                      key={repoKey}
-                      type="button"
-                      aria-pressed={activeRepo === repoKey}
-                      className={`ga-repo-chip${activeRepo === repoKey ? ' ga-repo-chip--active' : ''}`}
-                      onClick={() => handleSelectRepo(repoKey)}
-                    >
-                      {meta.short}
-                    </button>
-                  ))}
-                </div>
-              )}
+                  <span className="ga-cal-day__num">{day}</span>
+                  <span className="ga-cal-day__count" aria-hidden="true">
+                    <span className="ga-cal-day__count-full">{countLabel}</span>
+                    <span className="ga-cal-day__count-short">{bucket.commitCount}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="ga-cal-footer">
+            <div className="ga-cal-legend" aria-hidden="true">
+              <span className="ga-cal-legend__item">
+                <span className="ga-cal-legend__swatch ga-cal-legend__swatch--active" />
+                {pick({ en: 'Updated', id: 'Ada update' })}
+              </span>
+              <span className="ga-cal-legend__item">
+                <span className="ga-cal-legend__swatch ga-cal-legend__swatch--peak" />
+                {pick({ en: 'Busiest day', id: 'Paling aktif' })}
+              </span>
+              <span className="ga-cal-legend__item">
+                <span className="ga-cal-legend__swatch ga-cal-legend__swatch--selected" />
+                {pick({ en: 'Selected', id: 'Dipilih' })}
+              </span>
             </div>
 
-            <div className="ga-feed-list">
-              {loading ? (
-                <div
-                  className="ga-skeletons"
-                  aria-label={pick({
-                    en: 'Loading GitHub updates',
-                    id: 'Memuat update GitHub',
-                  })}
-                >
-                  {[0, 1, 2].map((idx) => (
-                    <div key={idx} className="ga-skeleton-card">
-                      <div className="ga-skeleton-card__bar" />
-                      <div className="ga-skeleton-card__line ga-skeleton-card__line--wide" />
-                      <div className="ga-skeleton-card__line" />
-                    </div>
-                  ))}
-                </div>
-              ) : !isLiveWithItems ? (
-                <div className="ga-empty-state" role="status">
-                  <p className="ga-empty-state__title">{unavailableCopy.title}</p>
-                  <p className="ga-empty-state__text">{unavailableCopy.body}</p>
-                  <div className="ga-empty-state__actions">
-                    <button
-                      type="button"
-                      className="ga-action-btn ga-action-btn--primary"
-                      onClick={handleRefresh}
-                    >
-                      <RefreshIcon size={14} />
-                      {pick({ en: 'Retry', id: 'Coba Lagi' })}
-                    </button>
-                    <a
-                      href={profileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="ga-action-btn ga-action-btn--secondary"
-                    >
-                      <GitHubIcon size={14} />
-                      {pick({ en: 'Open GitHub', id: 'Buka GitHub' })}
-                      <ExternalLinkIcon size={12} />
-                    </a>
-                  </div>
-                </div>
-              ) : visibleDateGroups.length === 0 ? (
-                <div className="ga-empty-state">
-                  <p className="ga-empty-state__title">
-                    {pick({
-                      en: 'No updates on this date.',
-                      id: 'Tidak ada update pada tanggal ini.',
-                    })}
-                  </p>
+            <div className="ga-cal-readout" aria-live="polite">
+              {selectedBucket ? (
+                <>
+                  <span className="ga-cal-readout__text">
+                    <strong>{formatDayHeading(selectedBucket.dateKey, locale)}</strong>
+                    {' · '}
+                    {formatCountLabel(selectedBucket.commitCount, locale)}
+                    {' · '}
+                    {selectedBucket.repoNames.join(', ')}
+                  </span>
                   <button
                     type="button"
-                    className="ga-action-btn ga-action-btn--secondary"
-                    onClick={() => {
-                      setSelectedDateKey(null);
-                      if (scopedItems.length === 0) setActiveRepo('ALL');
-                    }}
+                    className="ga-cal-readout__btn"
+                    onClick={() => setSelectedDateKey(null)}
+                    aria-label={pick({ en: 'Clear selected date', id: 'Hapus pilihan tanggal' })}
                   >
-                    {pick({ en: 'Show all updates', id: 'Tampilkan semua update' })}
+                    ×
                   </button>
-                </div>
-              ) : (
-                visibleDateGroups.map((group) => {
-                  const isPeakGroup = group.dateKey === peakDateKeyInMonth;
-                  return (
-                    <div key={group.dateKey} className="ga-day-group">
-                      {!selectedDateKey && (
-                        <div className="ga-day-group__head">
-                          <span className="ga-day-group__date">
-                            {formatDayHeading(group.dateKey, locale)}
-                          </span>
-                          <span className="ga-day-group__count">
-                            {formatCountLabel(group.commitCount, locale)}
-                          </span>
-                          {isPeakGroup && (
-                            <span className="ga-day-group__peak">
-                              {pick({ en: 'Busiest day', id: 'Paling aktif' })}
-                            </span>
-                          )}
-                        </div>
-                      )}
-
-                      <div className="ga-day-group__cards">
-                        {group.items.map((item) => {
-                          const safeRepoUrl = getSafeHttpUrl(item.repoUrl);
-                          const displayRepo = shortRepoName(item.repoName);
-                          const count = getItemCommitCount(item);
-                          const isExpanded = Boolean(expandedCardIds[item.id]);
-                          const visibleCommits = isExpanded
-                            ? item.commits
-                            : item.commits.slice(0, 2);
-                          const hiddenCount = Math.max(0, item.commits.length - 2);
-
-                          return (
-                            <article key={item.id} className="ga-repo-card">
-                              <header className="ga-repo-card__head">
-                                {safeRepoUrl ? (
-                                  <a
-                                    href={safeRepoUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="ga-repo-card__title"
-                                  >
-                                    <RepoIcon />
-                                    <span>{displayRepo}</span>
-                                    <ExternalLinkIcon size={12} />
-                                  </a>
-                                ) : (
-                                  <span className="ga-repo-card__title">
-                                    <RepoIcon />
-                                    <span>{displayRepo}</span>
-                                  </span>
-                                )}
-                                <span className="ga-repo-card__badge">
-                                  {formatCountLabel(count, locale)}
-                                </span>
-                              </header>
-
-                              {visibleCommits.length > 0 ? (
-                                <ul className="ga-commit-list">
-                                  {visibleCommits.map((commit, idx) => {
-                                    const safeCommitUrl = getSafeHttpUrl(commit.url);
-                                    const shortSha = (commit.sha || '').slice(0, 7);
-                                    const { tag, text } = parseCommitPrefix(commit.message);
-                                    const timeLabel = formatTime(commit.committedAt, locale);
-
-                                    return (
-                                      <li
-                                        key={`${item.id}-${commit.sha || idx}`}
-                                        className="ga-commit-row"
-                                      >
-                                        <span className="ga-commit-row__bullet" aria-hidden="true" />
-                                        <span className="ga-commit-row__content">
-                                          {tag && (
-                                            <span className={`ga-commit-tag ga-commit-tag--${tag}`}>
-                                              {tag}
-                                            </span>
-                                          )}
-                                          <span className="ga-commit-row__msg">
-                                            {text ||
-                                              pick({
-                                                en: 'Repository update',
-                                                id: 'Pembaruan repositori',
-                                              })}
-                                          </span>
-                                        </span>
-                                        <span className="ga-commit-row__meta">
-                                          {timeLabel && (
-                                            <time
-                                              className="ga-commit-row__time"
-                                              dateTime={commit.committedAt}
-                                            >
-                                              {timeLabel}
-                                            </time>
-                                          )}
-                                          {safeCommitUrl && shortSha && (
-                                            <a
-                                              href={safeCommitUrl}
-                                              target="_blank"
-                                              rel="noopener noreferrer"
-                                              className="ga-commit-row__sha"
-                                              title={pick({
-                                                en: 'Inspect commit on GitHub',
-                                                id: 'Lihat komit di GitHub',
-                                              })}
-                                            >
-                                              {shortSha}
-                                            </a>
-                                          )}
-                                        </span>
-                                      </li>
-                                    );
-                                  })}
-                                </ul>
-                              ) : (
-                                <p className="ga-commit-fallback">
-                                  {pick({
-                                    en: 'Code updated on GitHub.',
-                                    id: 'Kode diperbarui di GitHub.',
-                                  })}{' '}
-                                  {safeRepoUrl && (
-                                    <a
-                                      href={safeRepoUrl}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                    >
-                                      {pick({ en: 'View repository ↗', id: 'Lihat repo ↗' })}
-                                    </a>
-                                  )}
-                                </p>
-                              )}
-
-                              {hiddenCount > 0 && (
-                                <button
-                                  type="button"
-                                  className="ga-commit-toggle"
-                                  onClick={() => toggleExpandCard(item.id)}
-                                  aria-expanded={isExpanded}
-                                >
-                                  {isExpanded
-                                    ? pick({ en: 'Show less', id: 'Tampilkan lebih sedikit' })
-                                    : locale === 'id'
-                                      ? `+${hiddenCount} update lainnya`
-                                      : `+${hiddenCount} more ${hiddenCount === 1 ? 'commit' : 'commits'}`}
-                                </button>
-                              )}
-                            </article>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  );
-                })
-              )}
+                </>
+              ) : statusNote ? (
+                <span className="ga-cal-readout__muted">{statusNote}</span>
+              ) : !loading && isLive && monthActiveDays === 0 && latestDate ? (
+                <>
+                  <span className="ga-cal-readout__muted">
+                    {locale === 'id'
+                      ? `Belum ada update di ${MONTH_FULL.id[viewMonth]}.`
+                      : `No updates in ${MONTH_FULL.en[viewMonth]}.`}
+                  </span>
+                  <button
+                    type="button"
+                    className="ga-cal-jump-btn"
+                    onClick={handleJumpToLatest}
+                  >
+                    {locale === 'id'
+                      ? `Ke ${MONTH_SHORT.id[latestDate.getMonth()]} ${latestDate.getFullYear()}`
+                      : `Jump to ${MONTH_SHORT.en[latestDate.getMonth()]} ${latestDate.getFullYear()}`}
+                  </button>
+                </>
+              ) : isLiveWithItems ? (
+                <span className="ga-cal-readout__muted">
+                  {formatCountLabel(monthCommits, locale)} ·{' '}
+                  {locale === 'id'
+                    ? `${monthActiveDays} hari aktif di ${MONTH_SHORT.id[viewMonth]}`
+                    : `${monthActiveDays} active ${monthActiveDays === 1 ? 'day' : 'days'} in ${MONTH_SHORT.en[viewMonth]}`}
+                </span>
+              ) : null}
             </div>
           </div>
         </div>

@@ -1,10 +1,10 @@
 /* ==========================================================================
-   GithubActivity — Clean, Readable Cobalt Calendar & Date-Grouped Commit Feed
+   GithubActivity — Full-Width Cobalt Activity Calendar (Secondary Element)
    Palette: #050B1A / #08152B / #0C1C35 / #176BFF / #00D9FF / #F4F7FF / #A8B6CC
    Semantic cues (3 calm hues only):
-     - Updated day / Active Days : Emerald (#34D399 / #10B981)
-     - Busiest day of month      : Amber-Gold (#FDE047 -> #F59E0B)
-     - Selected / Commits / Info : Pure White + Cyan (#FFFFFF / #00D9FF)
+     - Updated day : Emerald (#34D399 / #10B981)
+     - Busiest day : Amber-Gold (#FDE047 -> #F59E0B)
+     - Selected    : Pure White + Cyan (#FFFFFF / #00E5FF)
    ========================================================================== */
 
 .ga-section {
@@ -21,10 +21,10 @@
   max-width: 1180px;
   margin: 0 auto;
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(14px);
   transition:
-    opacity 0.5s var(--ease-snappy, ease),
-    transform 0.5s var(--ease-snappy, ease);
+    opacity 0.45s var(--ease-snappy),
+    transform 0.45s var(--ease-snappy);
 }
 
 .ga-section--visible .ga-inner {
@@ -32,7 +32,7 @@
   transform: translateY(0);
 }
 
-/* ---------- Compact Single-Row Secondary Header ---------- */
+/* Header */
 .ga-top {
   display: flex;
   flex-wrap: wrap;
@@ -46,52 +46,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem 0.85rem;
+  gap: 0.45rem 0.8rem;
   min-width: 0;
-}
-
-.ga-kicker-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.55rem;
-}
-
-.ga-index-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.24rem 0.8rem;
-  background: #0c1c35;
-  border: 1.5px solid rgba(0, 217, 255, 0.42);
-  color: #00d9ff;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  transform: skewX(-10deg);
-  box-shadow: 3px 3px 0 rgba(23, 107, 255, 0.45);
-}
-
-.ga-index-tag > span {
-  transform: skewX(10deg);
-}
-
-.ga-handle-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #7eefff;
-  text-decoration: none;
-  transition: color 0.16s ease;
-}
-
-.ga-handle-link:hover {
-  color: #f4f7ff;
-  text-decoration: underline;
 }
 
 .ga-title {
@@ -108,29 +64,37 @@
   color: #e6f0ff;
 }
 
-.ga-subtitle {
-  margin: 0.45rem 0 0;
-  max-width: 62ch;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: #a8b6cc;
+.ga-handle-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #7eefff;
+  text-decoration: none;
+}
+
+.ga-handle-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
 }
 
 .ga-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .ga-status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.42rem;
-  padding: 0.32rem 0.78rem;
+  gap: 0.38rem;
+  padding: 0.26rem 0.68rem;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.71rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -154,8 +118,8 @@
 }
 
 .ga-status-pill__dot {
-  width: 6.5px;
-  height: 6.5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: currentColor;
   flex-shrink: 0;
@@ -164,17 +128,17 @@
 .ga-refresh-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
-  padding: 0.36rem 0.82rem;
-  border-radius: 8px;
+  gap: 0.34rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: 7px;
   border: 1px solid rgba(148, 163, 184, 0.32);
   background: #0c1c35;
   color: #e6f0ff;
   font-family: var(--font-mono);
-  font-size: 0.73rem;
+  font-size: 0.7rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .ga-refresh-btn:hover:not(:disabled) {
@@ -198,30 +162,19 @@
   }
 }
 
-/* ---------- Split Stage ---------- */
-.ga-stage {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  background: #0c1c35;
-  border: 1.5px solid rgba(0, 217, 255, 0.22);
-  border-radius: 16px;
-  box-shadow: 4px 4px 0 rgba(23, 107, 255, 0.32);
-  overflow: hidden;
-}
-
-/* ---------- LEFT PANEL: Curved Cobalt Calendar ---------- */
+/* Full-Width Calendar Canvas */
 .ga-cal-canvas {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 0.95rem 1.45rem 0.9rem 1.15rem;
+  padding: clamp(1rem, 2vw, 1.35rem) clamp(0.95rem, 2.2vw, 1.5rem);
+  border-radius: 16px;
+  border: 1.5px solid rgba(0, 217, 255, 0.24);
+  box-shadow: 4px 4px 0 rgba(23, 107, 255, 0.32);
   color: #f4f7ff;
   background:
-    radial-gradient(ellipse 85% 34% at 40% 0%, rgba(0, 217, 255, 0.24) 0%, rgba(23, 107, 255, 0.16) 44%, transparent 74%),
-    linear-gradient(168deg, #1248bf 0%, #0b2a73 36%, #071942 74%, #050b1a 100%);
-  border-top-right-radius: 36px 64px;
-  border-bottom-right-radius: 96px 120px;
+    radial-gradient(ellipse 75% 42% at 50% 0%, rgba(0, 217, 255, 0.22) 0%, rgba(23, 107, 255, 0.15) 48%, transparent 78%),
+    linear-gradient(170deg, #103ea8 0%, #0a2666 36%, #071942 74%, #050b1a 100%);
   overflow: hidden;
   isolation: isolate;
 }
@@ -233,41 +186,41 @@
   z-index: -1;
   background: repeating-linear-gradient(
     -26deg,
-    rgba(255, 255, 255, 0.024) 0px,
-    rgba(255, 255, 255, 0.024) 2px,
+    rgba(255, 255, 255, 0.022) 0px,
+    rgba(255, 255, 255, 0.022) 2px,
     transparent 2px,
-    transparent 28px
+    transparent 30px
   );
 }
 
 .ga-cal-head {
   display: flex;
   flex-direction: column;
-  margin-bottom: 0.6rem;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
 }
 
 .ga-cal-month-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
 .ga-cal-nav-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.24rem;
-  padding: 0.26rem 0.55rem;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(5, 11, 26, 0.5);
+  gap: 0.28rem;
+  padding: 0.32rem 0.68rem;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(5, 11, 26, 0.52);
   color: #f4f7ff;
-  border-radius: 7px;
+  border-radius: 8px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
   cursor: pointer;
-  transition: background-color 0.16s ease, border-color 0.16s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .ga-cal-nav-btn:hover {
@@ -278,15 +231,13 @@
 .ga-cal-current-month {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.42rem;
-  text-align: center;
-  min-width: 0;
+  gap: 0.48rem;
 }
 
 .ga-cal-current-month__name {
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
   line-height: 1.05;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -295,26 +246,50 @@
 
 .ga-cal-current-month__year {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #9ef4ff;
 }
 
-.ga-cal-hint {
-  margin: 0;
-  text-align: center;
-  font-size: 0.76rem;
-  color: rgba(226, 238, 255, 0.78);
+.ga-repo-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.38rem;
+}
+
+.ga-repo-chip {
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(5, 11, 26, 0.48);
+  color: #dbe8fa;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ga-repo-chip:hover {
+  border-color: #00d9ff;
+  color: #ffffff;
+}
+
+.ga-repo-chip--active {
+  background: #00d9ff;
+  border-color: #00d9ff;
+  color: #050b1a;
 }
 
 /* Weekdays */
 .ga-cal-weekdays {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.2rem;
-  margin-bottom: 0.45rem;
-  padding-bottom: 0.45rem;
+  gap: 0.35rem;
+  margin-bottom: 0.4rem;
+  padding-bottom: 0.35rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
@@ -322,9 +297,9 @@
   text-align: center;
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   letter-spacing: 0.06em;
-  color: rgba(244, 247, 255, 0.85);
+  color: rgba(244, 247, 255, 0.86);
 }
 
 .ga-cal-weekday--sun {
@@ -335,174 +310,135 @@
   color: #7dd3fc;
 }
 
-/* Calendar Grid */
+/* Wide Rectangular Calendar Grid */
 .ga-cal-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.16rem 0.12rem;
-  margin-bottom: 0.6rem;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
 }
 
-.ga-cal-cell {
+.ga-cal-tile {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 34px;
-}
-
-.ga-cal-day {
-  position: relative;
-  display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1px;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.78rem;
-  line-height: 1;
-  color: rgba(226, 238, 255, 0.44);
-  border: 0;
+  gap: 2px;
+  min-height: 46px;
+  padding: 0.25rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
   background: transparent;
-  padding: 0;
+  color: rgba(226, 238, 255, 0.48);
+  font-family: var(--font-body);
+  min-width: 0;
 }
 
-.ga-cal-day--sun {
-  color: rgba(252, 165, 165, 0.56);
+.ga-cal-tile--empty {
+  background: transparent;
 }
 
-.ga-cal-day--sat {
-  color: rgba(125, 211, 252, 0.56);
-}
-
-.ga-cal-day--idle {
+.ga-cal-tile--idle {
+  background: rgba(5, 11, 26, 0.28);
+  border-color: rgba(255, 255, 255, 0.06);
   user-select: none;
 }
 
-/* Updated day: Emerald outline */
-.ga-cal-day--active {
+.ga-cal-tile--sun {
+  color: rgba(252, 165, 165, 0.6);
+}
+
+.ga-cal-tile--sat {
+  color: rgba(125, 211, 252, 0.6);
+}
+
+.ga-cal-tile--active {
   cursor: pointer;
   color: #ffffff;
   font-weight: 700;
   background: rgba(6, 95, 70, 0.58);
-  border: 2px solid #34d399;
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.32);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  border: 1.5px solid #34d399;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.28);
+  transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
 }
 
-.ga-cal-day--active:hover {
-  transform: scale(1.08);
-  background: rgba(16, 185, 129, 0.42);
-  box-shadow: 0 0 16px rgba(52, 211, 153, 0.52);
+.ga-cal-tile--active:hover {
+  transform: translateY(-1px);
+  background: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.45);
 }
 
 .ga-cal-day__num {
-  font-size: 0.76rem;
+  font-size: 0.84rem;
+  font-weight: 700;
   line-height: 1;
 }
 
 .ga-cal-day__count {
   font-family: var(--font-mono);
-  font-size: 0.54rem;
+  font-size: 0.6rem;
   font-weight: 700;
   line-height: 1;
   color: #a7f3d0;
+  white-space: nowrap;
 }
 
-/* Busiest day: Solid amber-gold */
-.ga-cal-day--peak {
+.ga-cal-day__count-short {
+  display: none;
+}
+
+/* Busiest day */
+.ga-cal-tile--peak {
   background: linear-gradient(145deg, #fde047 0%, #f59e0b 100%);
-  border: 2px solid #fef3c7;
+  border: 1.5px solid #fef3c7;
   color: #050b1a;
-  box-shadow: 0 0 16px rgba(251, 191, 36, 0.55);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.5);
 }
 
-.ga-cal-day--peak:hover {
+.ga-cal-tile--peak:hover {
   background: linear-gradient(145deg, #fef08a 0%, #fbbf24 100%);
-  box-shadow: 0 0 20px rgba(251, 191, 36, 0.72);
 }
 
-.ga-cal-day--peak .ga-cal-day__count {
+.ga-cal-tile--peak .ga-cal-day__count {
   color: #451a03;
 }
 
-/* Selected day: Crisp white rounded square + cyan ring */
-.ga-cal-day--selected {
-  border-radius: 12px;
+/* Selected day */
+.ga-cal-tile--selected {
   background: #ffffff;
   border: 2px solid #00e5ff;
   color: #050b1a;
-  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.32), 0 0 16px rgba(0, 229, 255, 0.58);
+  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.3), 0 0 14px rgba(0, 229, 255, 0.52);
 }
 
-.ga-cal-day--selected:hover {
+.ga-cal-tile--selected:hover {
   background: #f0fbff;
 }
 
-.ga-cal-day--selected .ga-cal-day__count {
+.ga-cal-tile--selected .ga-cal-day__count {
   color: #0f4ec4;
 }
 
-.ga-cal-day--peak.ga-cal-day--selected .ga-cal-day__count {
-  color: #b45309;
-}
-
-/* Jump prompt on empty month */
-.ga-cal-jump-row {
+/* Footer: Legend + Inline Readout */
+.ga-cal-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.55rem;
-  padding: 0.55rem 0.8rem;
-  margin-bottom: 0.9rem;
-  background: rgba(5, 11, 26, 0.56);
-  border: 1px solid rgba(0, 217, 255, 0.35);
-  border-radius: 10px;
-}
-
-.ga-cal-jump-row__text {
-  font-size: 0.8rem;
-  color: #e6f0ff;
-}
-
-.ga-cal-jump-btn {
-  padding: 0.28rem 0.68rem;
-  border: 1px solid #00d9ff;
-  border-radius: 7px;
-  background: rgba(0, 217, 255, 0.16);
-  color: #7eefff;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.ga-cal-jump-btn:hover {
-  background: #00d9ff;
-  color: #050b1a;
-}
-
-/* Footer: Compact Legend Only */
-.ga-cal-footer {
-  display: flex;
-  align-items: center;
-  padding-top: 0.5rem;
+  gap: 0.55rem 1rem;
+  padding-top: 0.6rem;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .ga-cal-legend {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 0.35rem 0.75rem;
-  padding: 0.28rem 0.58rem;
+  gap: 0.35rem 0.85rem;
+  padding: 0.28rem 0.65rem;
   border-radius: 8px;
-  background: rgba(5, 11, 26, 0.56);
+  background: rgba(5, 11, 26, 0.54);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 500;
   color: #e6f0ff;
 }
@@ -510,25 +446,25 @@
 .ga-cal-legend__item {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.36rem;
 }
 
 .ga-cal-legend__swatch {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
   flex-shrink: 0;
 }
 
 .ga-cal-legend__swatch--active {
-  border-radius: 50%;
+  border-radius: 3px;
   background: rgba(6, 95, 70, 0.65);
-  border: 2px solid #34d399;
+  border: 1.5px solid #34d399;
 }
 
 .ga-cal-legend__swatch--peak {
-  border-radius: 50%;
+  border-radius: 3px;
   background: linear-gradient(145deg, #fde047 0%, #f59e0b 100%);
-  border: 1.5px solid #fef3c7;
+  border: 1px solid #fef3c7;
 }
 
 .ga-cal-legend__swatch--selected {
@@ -537,625 +473,65 @@
   border: 2px solid #00e5ff;
 }
 
-.ga-cal-stats-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 0.42rem;
-  max-width: 430px;
-}
-
-.ga-cal-stats-scope {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: rgba(203, 221, 250, 0.8);
-}
-
-.ga-cal-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.55rem;
-}
-
-.ga-cal-stat {
-  display: flex;
-  flex-direction: column;
-  padding: 0.58rem 0.68rem;
-  background: rgba(5, 11, 26, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-top: 3px solid #00d9ff;
-  border-radius: 10px;
-  min-width: 0;
-}
-
-.ga-cal-stat--commits {
-  border-top-color: #00d9ff;
-}
-
-.ga-cal-stat--days {
-  border-top-color: #10b981;
-}
-
-.ga-cal-stat--repos {
-  border-top-color: #3b82f6;
-}
-
-.ga-cal-stat__value {
-  font-family: var(--font-display);
-  font-size: 1.65rem;
-  line-height: 1;
-  color: #38e8ff;
-}
-
-.ga-cal-stat--days .ga-cal-stat__value {
-  color: #34d399;
-}
-
-.ga-cal-stat--repos .ga-cal-stat__value {
-  color: #60a5fa;
-}
-
-.ga-cal-stat__label {
-  margin-top: 0.2rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #f4f7ff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.ga-cal-stat__sub {
-  margin-top: 0.1rem;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  color: #94a9c9;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* ---------- RIGHT PANEL: Date-Grouped Feed ---------- */
-.ga-feed-panel {
-  display: flex;
-  flex-direction: column;
-  padding: 0.95rem 1.15rem 0.9rem;
-  background: #0c1c35;
-  color: #f4f7ff;
-  min-width: 0;
-}
-
-.ga-feed-header {
-  display: flex;
-  flex-direction: column;
-  gap: 0.48rem;
-  padding-bottom: 0.58rem;
-  margin-bottom: 0.62rem;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
-}
-
-.ga-feed-header__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.45rem;
-}
-
-.ga-feed-header__title-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.65rem;
-  min-width: 0;
-}
-
-.ga-feed-header__title {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 1.08rem;
-  line-height: 1.1;
-  letter-spacing: 0.02em;
-  color: #f4f7ff;
-}
-
-.ga-feed-header__meta {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: #a8b6cc;
-}
-
-.ga-feed-clear-btn {
-  padding: 0.32rem 0.72rem;
-  border-radius: 7px;
-  border: 1px solid rgba(0, 217, 255, 0.55);
-  background: rgba(0, 217, 255, 0.12);
-  color: #7eefff;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.ga-feed-clear-btn:hover {
-  background: #00d9ff;
-  color: #050b1a;
-}
-
-/* Repo filter chips */
-.ga-repo-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.42rem;
-}
-
-.ga-repo-chip {
-  padding: 0.28rem 0.72rem;
-  border-radius: 999px;
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  background: rgba(5, 11, 26, 0.45);
-  color: #cbd5e1;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.ga-repo-chip:hover {
-  border-color: rgba(0, 217, 255, 0.55);
-  color: #f4f7ff;
-}
-
-.ga-repo-chip--active {
-  background: #176bff;
-  border-color: #38bdf8;
-  color: #ffffff;
-}
-
-/* Scrollable Feed List */
-.ga-feed-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.68rem;
-  flex: 1 1 auto;
-  min-height: 0;
-  max-height: 238px;
-  overflow-y: auto;
-  padding-right: 0.35rem;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
-}
-
-.ga-feed-list::-webkit-scrollbar {
-  width: 6px;
-}
-
-.ga-feed-list::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.ga-feed-list::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.32);
-  border-radius: 99px;
-}
-
-.ga-feed-list::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 217, 255, 0.5);
-}
-
-/* Day Group */
-.ga-day-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  flex-shrink: 0;
-}
-
-.ga-day-group__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.ga-day-group__date {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: #e6f0ff;
-}
-
-.ga-day-group__count {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: #94a9c9;
-}
-
-.ga-day-group__peak {
-  padding: 0.08rem 0.48rem;
-  border-radius: 999px;
-  background: rgba(251, 191, 36, 0.16);
-  border: 1px solid rgba(251, 191, 36, 0.45);
-  color: #fde68a;
-  font-size: 0.68rem;
-  font-weight: 700;
-}
-
-.ga-day-group__cards {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-/* Calm Repo Card */
-.ga-repo-card {
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 12px;
-  background: #08152b;
-  overflow: hidden;
-  transition: border-color 0.16s ease;
-}
-
-.ga-repo-card:hover {
-  border-color: rgba(0, 217, 255, 0.4);
-}
-
-.ga-repo-card__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  padding: 0.62rem 0.9rem;
-  background: rgba(255, 255, 255, 0.03);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-}
-
-.ga-repo-card__title {
+.ga-cal-readout {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.42rem;
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 0.92rem;
-  color: #f4f7ff;
-  text-decoration: none;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-a.ga-repo-card__title:hover {
-  color: #7eefff;
-}
-
-.ga-repo-card__icon {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-  color: #60a5fa;
-}
-
-.ga-repo-card__badge {
-  flex-shrink: 0;
-  padding: 0.14rem 0.52rem;
-  border-radius: 999px;
-  background: rgba(0, 217, 255, 0.12);
-  border: 1px solid rgba(0, 217, 255, 0.3);
-  color: #7eefff;
+  gap: 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-size: 0.7rem;
 }
 
-/* Commit Rows */
-.ga-commit-list {
-  list-style: none;
-  margin: 0;
-  padding: 0.3rem 0;
-}
-
-.ga-commit-row {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 0.55rem;
-  padding: 0.42rem 0.9rem;
-}
-
-.ga-commit-row + .ga-commit-row {
-  border-top: 1px solid rgba(148, 163, 184, 0.08);
-}
-
-.ga-commit-row__bullet {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #34d399;
-  transform: translateY(-2px);
-}
-
-.ga-commit-row__content {
-  display: inline;
-  min-width: 0;
-  font-size: 0.86rem;
-  line-height: 1.45;
+.ga-cal-readout__text {
   color: #e6f0ff;
-  overflow-wrap: anywhere;
 }
 
-.ga-commit-tag {
-  display: inline-block;
-  margin-right: 0.42rem;
-  padding: 0.04rem 0.38rem;
-  border-radius: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  vertical-align: 1px;
+.ga-cal-readout__text strong {
+  color: #7eefff;
 }
 
-.ga-commit-tag--feat {
+.ga-cal-readout__muted {
+  color: rgba(203, 221, 250, 0.82);
+}
+
+.ga-cal-readout__btn,
+.ga-cal-jump-btn {
+  padding: 0.16rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 217, 255, 0.5);
   background: rgba(0, 217, 255, 0.14);
-  color: #67e8f9;
-}
-
-.ga-commit-tag--fix {
-  background: rgba(16, 185, 129, 0.16);
-  color: #6ee7b7;
-}
-
-.ga-commit-tag--style {
-  background: rgba(59, 130, 246, 0.18);
-  color: #93c5fd;
-}
-
-.ga-commit-tag--refactor,
-.ga-commit-tag--docs {
-  background: rgba(251, 191, 36, 0.14);
-  color: #fde68a;
-}
-
-.ga-commit-tag--chore {
-  background: rgba(148, 163, 184, 0.16);
-  color: #cbd5e1;
-}
-
-.ga-commit-row__meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-shrink: 0;
-}
-
-.ga-commit-row__time {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: #7e93b5;
-}
-
-.ga-commit-row__sha {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
   color: #7eefff;
-  text-decoration: none;
-  padding: 0.08rem 0.34rem;
-  border-radius: 4px;
-  background: rgba(0, 217, 255, 0.08);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.ga-commit-row__sha:hover {
+.ga-cal-readout__btn:hover,
+.ga-cal-jump-btn:hover {
   background: #00d9ff;
   color: #050b1a;
 }
 
-.ga-commit-fallback {
-  margin: 0;
-  padding: 0.65rem 0.9rem;
-  font-size: 0.84rem;
-  color: #a8b6cc;
-}
-
-.ga-commit-fallback a {
-  color: #7eefff;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.ga-commit-fallback a:hover {
-  text-decoration: underline;
-}
-
-.ga-commit-toggle {
-  display: block;
-  width: 100%;
-  padding: 0.44rem 0.9rem;
-  border: 0;
-  border-top: 1px solid rgba(148, 163, 184, 0.12);
-  background: rgba(255, 255, 255, 0.02);
-  color: #7eefff;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.ga-commit-toggle:hover {
-  background: rgba(0, 217, 255, 0.08);
-}
-
-/* Skeletons (GPU-safe opacity pulse only) */
-.ga-skeletons {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.ga-skeleton-card {
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  border-radius: 12px;
-  padding-bottom: 0.8rem;
-  background: #08152b;
-  overflow: hidden;
-  animation: gaPulse 1.4s ease-in-out infinite;
-}
-
-.ga-skeleton-card__bar {
-  height: 36px;
-  margin-bottom: 0.65rem;
-  background: rgba(148, 163, 184, 0.1);
-}
-
-.ga-skeleton-card__line {
-  height: 11px;
-  width: 62%;
-  margin: 0.48rem 0.9rem 0;
-  border-radius: 4px;
-  background: rgba(148, 163, 184, 0.14);
-}
-
-.ga-skeleton-card__line--wide {
-  width: 84%;
-}
-
-@keyframes gaPulse {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-/* Empty / Unavailable State */
-.ga-empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  padding: 2.5rem 1.25rem;
-  text-align: center;
-  border: 1px dashed rgba(148, 163, 184, 0.32);
-  border-radius: 12px;
-  background: #08152b;
-}
-
-.ga-empty-state__title {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #f4f7ff;
-}
-
-.ga-empty-state__text {
-  margin: 0;
-  max-width: 380px;
-  font-size: 0.86rem;
-  line-height: 1.5;
-  color: #a8b6cc;
-}
-
-.ga-empty-state__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.55rem;
-  margin-top: 0.35rem;
-}
-
-.ga-action-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-  padding: 0.44rem 0.88rem;
-  border-radius: 7px;
-  border: 1px solid transparent;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.ga-action-btn--primary {
-  background: #176bff;
-  border-color: #176bff;
-  color: #ffffff;
-}
-
-.ga-action-btn--primary:hover {
-  background: #00d9ff;
-  border-color: #00d9ff;
-  color: #050b1a;
-}
-
-.ga-action-btn--secondary {
-  background: transparent;
-  border-color: rgba(148, 163, 184, 0.38);
-  color: #f4f7ff;
-}
-
-.ga-action-btn--secondary:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: #00d9ff;
-  color: #7eefff;
-}
-
-/* ==========================================================================
-   Light Theme ([data-theme='light'])
-   ========================================================================== */
+/* Light Theme */
 [data-theme='light'] .ga-section {
   background: #eef3ff;
   color: #050b1a;
   border-bottom-color: rgba(8, 21, 43, 0.1);
 }
 
-[data-theme='light'] .ga-index-tag {
-  background: #08152b;
-  color: #00d9ff;
-  border-color: #08152b;
-}
-
-[data-theme='light'] .ga-handle-link {
-  color: #1254cc;
-}
-
-[data-theme='light'] .ga-handle-link:hover {
-  color: #050b1a;
-}
-
 [data-theme='light'] .ga-title {
   color: #050b1a;
 }
 
-[data-theme='light'] .ga-subtitle {
-  color: #465675;
+[data-theme='light'] .ga-handle-link {
+  color: #0f4ec4;
 }
 
 [data-theme='light'] .ga-status-pill--live {
   background: rgba(5, 150, 105, 0.1);
   border-color: rgba(5, 150, 105, 0.32);
   color: #046c4e;
-}
-
-[data-theme='light'] .ga-status-pill--loading {
-  background: rgba(23, 107, 255, 0.1);
-  border-color: rgba(23, 107, 255, 0.28);
-  color: #1254cc;
 }
 
 [data-theme='light'] .ga-status-pill--unavailable {
@@ -1176,237 +552,33 @@ a.ga-repo-card__title:hover {
   color: #ffffff;
 }
 
-[data-theme='light'] .ga-stage {
-  background: #ffffff;
-  border-color: rgba(8, 21, 43, 0.14);
-  box-shadow:
-    0 20px 48px rgba(8, 21, 43, 0.1),
-    6px 6px 0 #176bff;
+[data-theme='light'] .ga-cal-canvas {
+  border-color: rgba(8, 21, 43, 0.18);
+  box-shadow: 4px 4px 0 #176bff;
 }
 
-[data-theme='light'] .ga-feed-panel {
-  background: #ffffff;
-  color: #050b1a;
-}
-
-[data-theme='light'] .ga-feed-header {
-  border-bottom-color: rgba(8, 21, 43, 0.1);
-}
-
-[data-theme='light'] .ga-feed-header__title {
-  color: #050b1a;
-}
-
-[data-theme='light'] .ga-feed-header__meta {
-  color: #4b5d7a;
-}
-
-[data-theme='light'] .ga-feed-clear-btn {
-  background: #eef3ff;
-  border-color: #176bff;
-  color: #1254cc;
-}
-
-[data-theme='light'] .ga-feed-clear-btn:hover {
-  background: #176bff;
-  color: #ffffff;
-}
-
-[data-theme='light'] .ga-repo-chip {
-  background: #f4f7ff;
-  border-color: rgba(8, 21, 43, 0.16);
-  color: #334155;
-}
-
-[data-theme='light'] .ga-repo-chip:hover {
-  border-color: #176bff;
-  color: #050b1a;
-}
-
-[data-theme='light'] .ga-repo-chip--active {
-  background: #08152b;
-  border-color: #08152b;
-  color: #ffffff;
-}
-
-[data-theme='light'] .ga-day-group__date {
-  color: #050b1a;
-}
-
-[data-theme='light'] .ga-day-group__count {
-  color: #64748b;
-}
-
-[data-theme='light'] .ga-day-group__peak {
-  background: #fef3c7;
-  border-color: rgba(217, 119, 6, 0.4);
-  color: #92400e;
-}
-
-[data-theme='light'] .ga-repo-card {
-  background: #f9fbff;
-  border-color: rgba(8, 21, 43, 0.12);
-}
-
-[data-theme='light'] .ga-repo-card:hover {
-  border-color: rgba(23, 107, 255, 0.38);
-}
-
-[data-theme='light'] .ga-repo-card__head {
-  background: #eef3ff;
-  border-bottom-color: rgba(8, 21, 43, 0.08);
-}
-
-[data-theme='light'] .ga-repo-card__title {
-  color: #050b1a;
-}
-
-[data-theme='light'] a.ga-repo-card__title:hover {
-  color: #1254cc;
-}
-
-[data-theme='light'] .ga-repo-card__icon {
-  color: #176bff;
-}
-
-[data-theme='light'] .ga-repo-card__badge {
-  background: #ffffff;
-  border-color: rgba(23, 107, 255, 0.28);
-  color: #1254cc;
-}
-
-[data-theme='light'] .ga-commit-row + .ga-commit-row {
-  border-top-color: rgba(8, 21, 43, 0.07);
-}
-
-[data-theme='light'] .ga-commit-row__content {
-  color: #1e293b;
-}
-
-[data-theme='light'] .ga-commit-tag--feat {
-  background: #e0f2fe;
-  color: #0369a1;
-}
-
-[data-theme='light'] .ga-commit-tag--fix {
-  background: #d1fae5;
-  color: #047857;
-}
-
-[data-theme='light'] .ga-commit-tag--style {
-  background: #dbeafe;
-  color: #1d4ed8;
-}
-
-[data-theme='light'] .ga-commit-tag--refactor,
-[data-theme='light'] .ga-commit-tag--docs {
-  background: #fef3c7;
-  color: #92400e;
-}
-
-[data-theme='light'] .ga-commit-tag--chore {
-  background: #e2e8f0;
-  color: #334155;
-}
-
-[data-theme='light'] .ga-commit-row__time {
-  color: #64748b;
-}
-
-[data-theme='light'] .ga-commit-row__sha {
-  background: #e8f0ff;
-  color: #1254cc;
-}
-
-[data-theme='light'] .ga-commit-row__sha:hover {
-  background: #176bff;
-  color: #ffffff;
-}
-
-[data-theme='light'] .ga-commit-fallback {
-  color: #4b5d7a;
-}
-
-[data-theme='light'] .ga-commit-fallback a {
-  color: #1254cc;
-}
-
-[data-theme='light'] .ga-commit-toggle {
-  border-top-color: rgba(8, 21, 43, 0.08);
-  background: #f4f7ff;
-  color: #1254cc;
-}
-
-[data-theme='light'] .ga-commit-toggle:hover {
-  background: #e6eeff;
-}
-
-[data-theme='light'] .ga-skeleton-card {
-  background: #f8faff;
-  border-color: rgba(8, 21, 43, 0.1);
-}
-
-[data-theme='light'] .ga-skeleton-card__bar,
-[data-theme='light'] .ga-skeleton-card__line {
-  background: rgba(8, 21, 43, 0.08);
-}
-
-[data-theme='light'] .ga-empty-state {
-  background: #f8faff;
-  border-color: rgba(8, 21, 43, 0.2);
-}
-
-[data-theme='light'] .ga-empty-state__title {
-  color: #050b1a;
-}
-
-[data-theme='light'] .ga-empty-state__text {
-  color: #4b5d7a;
-}
-
-[data-theme='light'] .ga-action-btn--secondary {
-  border-color: #08152b;
-  color: #08152b;
-}
-
-[data-theme='light'] .ga-action-btn--secondary:hover {
-  background: #08152b;
-  color: #ffffff;
-}
-
-/* ==========================================================================
-   Responsive & Reduced Motion
-   ========================================================================== */
-@media (max-width: 960px) {
-  .ga-stage {
-    grid-template-columns: 1fr;
+/* Responsive */
+@media (max-width: 640px) {
+  .ga-cal-grid,
+  .ga-cal-weekdays {
+    gap: 0.22rem;
   }
 
-  .ga-cal-canvas {
-    padding: 0.95rem 1rem 0.9rem;
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 36px 24px;
+  .ga-cal-tile {
+    min-height: 38px;
+    border-radius: 8px;
   }
 
-  .ga-feed-panel {
-    padding: 0.95rem 1rem;
+  .ga-cal-day__num {
+    font-size: 0.78rem;
   }
 
-  .ga-feed-list {
-    max-height: 270px;
-    overflow-y: auto;
-    padding-right: 0.2rem;
-  }
-}
-
-@media (max-width: 520px) {
-  .ga-commit-row {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 0.25rem 0.5rem;
+  .ga-cal-day__count-full {
+    display: none;
   }
 
-  .ga-commit-row__meta {
-    grid-column: 2;
+  .ga-cal-day__count-short {
+    display: inline;
   }
 }
 
@@ -1415,65 +587,22 @@ a.ga-repo-card__title:hover {
     padding: 0.9rem 0.95rem 2.2rem;
   }
 
-  .ga-stage {
-    border-radius: 14px;
-    box-shadow: 3px 3px 0 rgba(23, 107, 255, 0.32);
-  }
-
-  [data-theme='light'] .ga-stage {
-    box-shadow: 3px 3px 0 rgba(23, 107, 255, 0.24);
-  }
-
   .ga-cal-canvas {
-    padding: 0.85rem 0.75rem;
-  }
-
-  .ga-cal-cell {
-    min-height: 32px;
-  }
-
-  .ga-cal-day {
-    width: 31px;
-    height: 31px;
-  }
-
-  .ga-cal-day__num {
-    font-size: 0.86rem;
-  }
-
-  .ga-cal-day__count {
-    font-size: 0.56rem;
-  }
-
-  .ga-cal-stats {
-    gap: 0.4rem;
-  }
-
-  .ga-cal-stat {
-    padding: 0.48rem 0.48rem;
-  }
-
-  .ga-cal-stat__value {
-    font-size: 1.38rem;
-  }
-
-  .ga-cal-stat__label {
-    font-size: 0.66rem;
-  }
-
-  .ga-feed-panel {
-    padding: 1.15rem 0.9rem;
+    border-radius: 14px;
+    padding: 0.85rem 0.65rem;
+    box-shadow: 3px 3px 0 rgba(23, 107, 255, 0.32);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ga-inner {
+  .ga-inner,
+  .ga-cal-tile--active {
     opacity: 1;
     transform: none;
+    transition: none;
   }
 
-  .ga-spin,
-  .ga-skeleton-card {
+  .ga-spin {
     animation: none;
   }
 }

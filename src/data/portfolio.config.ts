@@ -335,6 +335,7 @@ export const portfolioConfig: PortfolioConfig = {
       id: 'php',
       name: 'PHP',
       category: 'languages',
+      proficiency: 'practical',
       summary: {
         en: 'Server-side logic, OOP controllers, validation, and transactional workflows.',
         id: 'Logika sisi server, controller OOP, validasi, dan alur transaksional.',
@@ -349,6 +350,7 @@ export const portfolioConfig: PortfolioConfig = {
       id: 'laravel',
       name: 'Laravel',
       category: 'frameworks',
+      proficiency: 'practical',
       summary: {
         en: 'Multi-guard auth, Eloquent ORM, REST APIs, migrations, and schedulers.',
         id: 'Autentikasi multi-guard, Eloquent ORM, REST API, migrasi, dan scheduler.',
@@ -363,6 +365,7 @@ export const portfolioConfig: PortfolioConfig = {
       id: 'mysql',
       name: 'MySQL',
       category: 'database',
+      proficiency: 'practical',
       summary: {
         en: 'Relational schemas, foreign keys, availability queries, and migrations.',
         id: 'Skema relasional, foreign key, kueri ketersediaan, dan migrasi data.',
@@ -377,6 +380,7 @@ export const portfolioConfig: PortfolioConfig = {
       id: 'javascript',
       name: 'JavaScript',
       category: 'languages',
+      proficiency: 'practical',
       summary: {
         en: 'Client-side interactivity, async requests, and UI integrations like Leaflet.',
         id: 'Interaktivitas klien, permintaan asinkron, dan integrasi UI seperti Leaflet.',
@@ -384,13 +388,14 @@ export const portfolioConfig: PortfolioConfig = {
       iconKey: 'javascript',
       projects: [
         { label: 'INAPIN', to: '/projects/inapin' },
-        { label: 'GitHub', to: 'https://github.com/NielTur', external: true },
+        { label: 'Portfolio', to: 'https://niel-porto.vercel.app', external: true },
       ],
     },
     {
       id: 'git',
       name: 'Git',
       category: 'tools',
+      proficiency: 'practical',
       summary: {
         en: 'Version control, branching, commit history, and GitHub collaboration.',
         id: 'Kontrol versi, manajemen branch, riwayat commit, dan kolaborasi GitHub.',
@@ -400,6 +405,72 @@ export const portfolioConfig: PortfolioConfig = {
         { label: 'INAPIN', to: '/projects/inapin' },
         { label: 'KlikBeres', to: '/projects/klikberes' },
       ],
+    },
+    {
+      id: 'html',
+      name: 'HTML',
+      category: 'languages',
+      proficiency: 'practical',
+      summary: {
+        en: 'Semantic markup, accessible forms, and structured Laravel Blade templates.',
+        id: 'Markup semantik, formulir aksesibel, dan template Laravel Blade terstruktur.',
+      },
+      iconKey: 'html',
+      projects: [
+        { label: 'INAPIN', to: '/projects/inapin' },
+        { label: 'Portfolio', to: 'https://niel-porto.vercel.app', external: true },
+      ],
+    },
+    {
+      id: 'flutter',
+      name: 'Flutter',
+      category: 'frameworks',
+      proficiency: 'working',
+      summary: {
+        en: 'Cross-platform mobile UI screens and reusable widgets in multi-app builds.',
+        id: 'Layar antarmuka mobile lintas platform dan widget reusable di proyek multi-app.',
+      },
+      iconKey: 'flutter',
+      projects: [{ label: 'KlikBeres', to: '/projects/klikberes' }],
+    },
+    {
+      id: 'dart',
+      name: 'Dart',
+      category: 'languages',
+      proficiency: 'working',
+      summary: {
+        en: 'Strongly typed logic, async flows, and modular data models for Flutter.',
+        id: 'Logika bertipe kuat, alur asinkron, dan model data modular untuk Flutter.',
+      },
+      iconKey: 'dart',
+      projects: [{ label: 'KlikBeres', to: '/projects/klikberes' }],
+    },
+    {
+      id: 'vscode',
+      name: 'Visual Studio Code',
+      category: 'tools',
+      proficiency: 'practical',
+      summary: {
+        en: 'Daily editor for PHP/Laravel, TypeScript, Blade, SQL, and Git workflows.',
+        id: 'Editor harian untuk PHP/Laravel, TypeScript, Blade, SQL, dan alur Git.',
+      },
+      iconKey: 'vscode',
+      projects: [
+        { label: 'INAPIN', to: '/projects/inapin' },
+        { label: 'KlikBeres', to: '/projects/klikberes' },
+      ],
+    },
+    {
+      id: 'google-antigravity',
+      name: 'Google Antigravity',
+      category: 'tools',
+      proficiency: 'working',
+      summary: {
+        en: 'Agentic development environment for planning, exploration, and iteration.',
+        id: 'Lingkungan pengembangan agentic untuk perencanaan, eksplorasi, dan iterasi.',
+      },
+      iconKey: 'antigravity',
+      projects: [{ label: 'Portfolio', to: 'https://niel-porto.vercel.app', external: true }],
     },
   ],
 
@@ -1636,9 +1707,8 @@ export const portfolioConfig: PortfolioConfig = {
   ],
 
   /**
-   * 4 curated, verified technical credentials prioritized for backend and
-   * software development relevance. Unused files in public/certificates/ are
-   * preserved on disk.
+   * 14 verified credentials ordered with the 4 most relevant backend/software
+   * credentials first (shown by default); the remaining 10 expand via toggle.
    */
   certificates: [
     {
@@ -1708,6 +1778,176 @@ export const portfolioConfig: PortfolioConfig = {
       description: {
         id: 'Lencana digital resmi IBM SkillsBuild terverifikasi di Credly (12 Des 2026) atas pencapaian merancang dan membangun AI agent secara terstruktur.',
         en: 'Official IBM SkillsBuild digital badge verified on Credly (12 Dec 2026) for designing and building AI agents.',
+      },
+    },
+    {
+      id: 'asean-ai-ready',
+      title: {
+        id: 'AI Ready ASEAN — 15 Modul Pembelajaran AI (12 Jam)',
+        en: 'AI Ready ASEAN — 15 AI Learning Modules (12 Hours)',
+      },
+      issuer: 'ASEAN Foundation · Google.org',
+      issueDate: '2026-07',
+      credentialId: 'AICLASS-ASEAN-2026',
+      documentUrl: 'certificates/asean-ai-ready-2026.pdf',
+      category: 'ai',
+      skills: ['Generative AI', 'AI Prompts', 'AI Ethics & Safety', 'AI Tools'],
+      description: {
+        id: 'Menyelesaikan seluruh 15 bab (12 jam pembelajaran) di AIClassASEAN.org yang didukung oleh Google.org (30 Jul 2026), mencakup Generative AI, Prompt Engineering, Privasi Data & Keamanan AI, serta pembuatan perkakas berbasis AI sederhana.',
+        en: 'Completed all 15 chapters (12 learning hours) on AIClassASEAN.org supported by Google.org (30 Jul 2026), covering Generative AI, Prompt Engineering, Data Privacy & AI Safety, and building simple AI-based tools.',
+      },
+    },
+    {
+      id: 'ibm-intelligent-ai-agent',
+      title: {
+        id: 'Intelligent by Design: Build an AI Agent',
+        en: 'Intelligent by Design: Build an AI Agent',
+      },
+      issuer: 'IBM SkillsBuild',
+      issueDate: '2026-12',
+      credentialId: 'ALM-COURSE_3946359',
+      documentUrl: 'certificates/ibm-intelligent-by-design-ai-agent-2026.pdf',
+      category: 'ai',
+      skills: ['AI Agent Design', 'Agentic Architecture', '3h 30m'],
+      description: {
+        id: 'Sertifikat penyelesaian IBM SkillsBuild (12 Des 2026, durasi 3 jam 30 menit) yang membahas prinsip terstruktur untuk merancang dan membangun AI agent.',
+        en: 'IBM SkillsBuild completion certificate (12 Dec 2026, 3 hrs 30 mins) covering structured principles for designing and building AI agents.',
+      },
+    },
+    {
+      id: 'ibm-intro-llm',
+      title: {
+        id: 'Introduction to Large Language Models',
+        en: 'Introduction to Large Language Models',
+      },
+      issuer: 'IBM SkillsBuild',
+      issueDate: '2026-12',
+      credentialId: 'ALM-COURSE_4058915',
+      documentUrl: 'certificates/ibm-intro-llm-2026.pdf',
+      category: 'ai',
+      skills: ['Large Language Models', 'NLP', 'Generative AI'],
+      description: {
+        id: 'Sertifikat penyelesaian IBM SkillsBuild (11 Des 2026, durasi 1 jam 30 menit) yang membahas konsep fundamental dan penerapan Large Language Models.',
+        en: 'IBM SkillsBuild completion certificate (11 Dec 2026, 1 hr 30 mins) covering foundational concepts and applications of Large Language Models.',
+      },
+    },
+    {
+      id: 'ibm-ai-agent-bob',
+      title: {
+        id: 'Build an AI Agent Using IBM Bob',
+        en: 'Build an AI Agent Using IBM Bob',
+      },
+      issuer: 'IBM SkillsBuild',
+      issueDate: '2026-12',
+      credentialId: 'ALM-COURSE_4089710',
+      documentUrl: 'certificates/ibm-build-ai-agent-bob-2026.pdf',
+      category: 'ai',
+      skills: ['IBM Bob', 'AI Agents', 'AI Dev Workflow'],
+      description: {
+        id: 'Kursus praktik IBM SkillsBuild (12 Des 2026, durasi 25 menit) membangun AI agent yang berfungsi menggunakan IBM Bob.',
+        en: 'Hands-on IBM SkillsBuild course (12 Dec 2026, 25 mins) building a working AI agent with IBM Bob.',
+      },
+    },
+    {
+      id: 'ibm-lab-troubleshoot-bob',
+      title: {
+        id: 'Lab: Troubleshoot Your Code Using IBM Bob',
+        en: 'Lab: Troubleshoot Your Code Using IBM Bob',
+      },
+      issuer: 'IBM SkillsBuild',
+      issueDate: '2026-12',
+      credentialId: 'ALM-COURSE_4071307',
+      documentUrl: 'certificates/ibm-lab-troubleshoot-bob-2026.pdf',
+      category: 'ai',
+      skills: ['AI Debugging', 'Code Troubleshooting', 'IBM Bob'],
+      description: {
+        id: 'Laboratorium praktik IBM SkillsBuild (11 Des 2026, durasi 30 menit) yang berfokus pada analisis masalah dan debugging kode berbantuan AI menggunakan IBM Bob.',
+        en: 'Hands-on IBM SkillsBuild lab (11 Dec 2026, 30 mins) focused on AI-assisted code troubleshooting and debugging using IBM Bob.',
+      },
+    },
+    {
+      id: 'ubsi-brin-research',
+      title: {
+        id: 'Kunjungan Peneliti Muda — BRIN Kawasan Sains & Teknologi Samaun Samadikun',
+        en: 'Young Researcher Visit — BRIN Samaun Samadikun Science & Tech Park',
+      },
+      issuer: 'Universitas Bina Sarana Informatika (FTI)',
+      issueDate: '2025-12',
+      credentialId: 'UBSI-BRIN-2025',
+      documentUrl: 'certificates/ubsi-brin-peneliti-muda-2025.pdf',
+      category: 'seminar',
+      skills: ['Applied Research', 'BRIN', 'Science & Technology'],
+      description: {
+        id: 'Kunjungan akademik Peneliti Muda ke BRIN Kawasan Sains & Teknologi Samaun Samadikun pada 14 Des 2025 yang diselenggarakan oleh Fakultas Teknik & Informatika UBSI.',
+        en: 'Young Researcher academic visit to BRIN Kawasan Sains & Teknologi Samaun Samadikun on 14 Dec 2025 organized by Faculty of Engineering & Informatics, UBSI.',
+      },
+    },
+    {
+      id: 'tempo-journalist',
+      title: {
+        id: 'News Coverage and Journalist Class',
+        en: 'News Coverage and Journalist Class',
+      },
+      issuer: 'KLIK TEMPO · Tempo',
+      issueDate: '2025-10',
+      credentialId: 'TEMPO-KLIK-2025',
+      documentUrl: 'certificates/tempo-news-coverage-journalist-2025.png',
+      category: 'seminar',
+      skills: ['Communication', 'Media Literacy', 'Editorial Writing'],
+      description: {
+        id: 'Sertifikat penyelesaian dari KLIK TEMPO (20 Okt 2025) untuk kelas News Coverage and Journalist Class guna memperkuat keterampilan penulisan terstruktur dan komunikasi.',
+        en: 'Certificate of Completion from KLIK TEMPO (20 Oct 2025) for News Coverage and Journalist Class, strengthening structured writing and communication skills.',
+      },
+    },
+    {
+      id: 'ubsi-digital-transformation',
+      title: {
+        id: 'Seminar "Akselerasi Transformasi Digital Mewujudkan Indonesia Baru Yang Maju & Mandiri"',
+        en: 'Seminar: Accelerating Digital Transformation for an Advanced Indonesia',
+      },
+      issuer: 'Universitas Bina Sarana Informatika (FTI)',
+      issueDate: '2024-12',
+      credentialId: 'UBSI-DIGITAL-2024',
+      documentUrl: 'certificates/ubsi-transformasi-digital-2024.pdf',
+      category: 'seminar',
+      skills: ['Digital Transformation', 'IT Ecosystem', 'Seminar'],
+      description: {
+        id: 'Seminar teknologi pada 11 Des 2024 di Aula UBSI Kampus Kaliabang bersama pembicara Tejo Nugroho mengenai akselerasi transformasi digital nasional.',
+        en: 'Tech seminar held on 11 Dec 2024 at Aula UBSI Kampus Kaliabang with speaker Tejo Nugroho on accelerating national digital transformation.',
+      },
+    },
+    {
+      id: 'ubsi-capital-market',
+      title: {
+        id: 'Webinar Edukasi & Inklusi Pasar Modal',
+        en: 'Capital Market Education & Inclusion Webinar',
+      },
+      issuer: 'Universitas Bina Sarana Informatika (FTI)',
+      issueDate: '2024-10',
+      credentialId: 'UBSI-PASARMODAL-2024',
+      documentUrl: 'certificates/ubsi-edukasi-pasar-modal-2024.pdf',
+      category: 'seminar',
+      skills: ['Financial Literacy', 'Capital Market', 'Webinar'],
+      description: {
+        id: 'Webinar edukasi pasar modal dan inklusi keuangan yang diselenggarakan oleh Fakultas Teknik & Informatika UBSI pada 25 Okt 2024.',
+        en: 'Capital market education and financial inclusion webinar organized by FTI UBSI on 25 Oct 2024.',
+      },
+    },
+    {
+      id: 'ubsi-entrepreneur',
+      title: {
+        id: 'Seminar Wajib Entrepreneur — "Wiramuda Bangkit, Merubah Peluang menjadi Uang"',
+        en: 'Entrepreneurship Seminar — Turning Opportunities into Value',
+      },
+      issuer: 'BSI Entrepreneur Center · UBSI',
+      issueDate: '2024-10',
+      credentialId: 'BEC-SWE-2024',
+      documentUrl: 'certificates/ubsi-seminar-entrepreneur-2024.pdf',
+      category: 'seminar',
+      skills: ['Entrepreneurship', 'Business Mindset', 'Product Thinking'],
+      description: {
+        id: 'Seminar Wajib Entrepreneur yang diselenggarakan oleh Inkubator Bisnis / BSI Entrepreneur Center UBSI Bekasi pada 24 Okt 2024.',
+        en: 'Compulsory entrepreneurship seminar organized by Inkubator Bisnis / BSI Entrepreneur Center UBSI Bekasi on 24 Oct 2024.',
       },
     },
   ],
