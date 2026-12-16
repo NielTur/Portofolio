@@ -688,6 +688,12 @@ export function GithubProjects({ username }: GithubProjectsProps) {
                 const statusLower = project.status.en.toLowerCase();
                 const isLiveStatus =
                   statusLower === 'live' || statusLower.includes('deployed');
+                const isCompletedStatus = statusLower.includes('completed');
+                const statusBadgeClass = isLiveStatus
+                  ? 'gp-badge--live'
+                  : isCompletedStatus
+                    ? 'gp-badge--status'
+                    : 'gp-badge--wip';
                 const populatedShots = (project.screenshots ?? []).filter(
                   (slot) => Boolean(slot.imageUrl?.trim()),
                 );
@@ -705,11 +711,7 @@ export function GithubProjects({ username }: GithubProjectsProps) {
                       <span className="gp-badge gp-badge--outline">
                         {pick(project.category)}
                       </span>
-                      <span
-                        className={`gp-badge ${
-                          isLiveStatus ? 'gp-badge--live' : 'gp-badge--wip'
-                        }`}
-                      >
+                      <span className={`gp-badge ${statusBadgeClass}`}>
                         <span className="gp-badge__dot" aria-hidden="true" />
                         {pick(project.status)}
                       </span>

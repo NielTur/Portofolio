@@ -268,8 +268,8 @@ export const portfolioConfig: PortfolioConfig = {
           id: 'Mengimplementasikan validasi tumpang tindih tanggal booking, pembayaran Midtrans Snap sandbox, integrasi peta Leaflet, dan pembaruan status reservasi otomatis.',
         },
         {
-          en: 'Published and iterated on public repositories including Portofolio and ongoing full-stack work in jasa-rumahan.',
-          id: 'Memublikasikan dan mengembangkan repositori publik termasuk Portofolio serta pengembangan aktif jasa-rumahan.',
+          en: 'Published and maintained public repositories including Portofolio and the KlikBeres (jasa-rumahan) full-stack monorepo.',
+          id: 'Memublikasikan dan mengelola repositori publik termasuk Portofolio serta monorepo full-stack KlikBeres (jasa-rumahan).',
         },
       ],
       link: {
@@ -981,8 +981,8 @@ export const portfolioConfig: PortfolioConfig = {
         id: 'Marketplace Jasa Rumahan · Laravel & Flutter',
       },
       status: {
-        en: 'In Development',
-        id: 'Tahap Pengembangan',
+        en: 'Completed — Local Development',
+        id: 'Selesai — Pengembangan Lokal',
       },
       description: {
         en: 'A mobile home-cleaning and household-services marketplace (Android/iOS) uniting Customer, Mitra (service partner), and Web Admin inside one Laravel and Flutter monorepo.',
@@ -1008,8 +1008,8 @@ export const portfolioConfig: PortfolioConfig = {
         },
       ],
       contribution: {
-        en: 'Built as part of a 5-member UBSI academic team; public monorepo hosted under github.com/NielTur (currently listed as in development).',
-        id: 'Dibangun sebagai bagian dari tim akademik UBSI beranggotakan 5 orang; monorepo publik tersedia di github.com/NielTur (saat ini berstatus tahap pengembangan).',
+        en: 'Built and presented as part of a 5-member UBSI academic team (no revisions requested); public monorepo hosted under github.com/NielTur (local development, not publicly deployed).',
+        id: 'Dibangun dan dipresentasikan sebagai bagian dari tim akademik UBSI beranggotakan 5 orang (tanpa permintaan revisi dari dosen); monorepo publik tersedia di github.com/NielTur (pengembangan lokal, belum dideploy publik).',
       },
       repositoryUrl: 'https://github.com/NielTur/jasa-rumahan',
       screenshots: [
