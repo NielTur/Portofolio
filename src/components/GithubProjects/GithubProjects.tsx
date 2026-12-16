@@ -15,7 +15,13 @@ import {
   type GithubFetchResult,
 } from '../../services/github';
 import { assetUrl } from '../../utils/assets';
-import type { GithubProjectItem, Locale } from '../../types/portfolio';
+import type {
+  CuratedProject,
+  GithubProjectItem,
+  Locale,
+  ProjectScreenshotSlot,
+} from '../../types/portfolio';
+import { ProjectGalleryModal } from './ProjectGalleryModal';
 import './GithubProjects.css';
 
 export interface GithubProjectsProps {
@@ -188,6 +194,84 @@ function FramePlaceholderIcon() {
   );
 }
 
+interface PreviewThumb {
+  slot: ProjectScreenshotSlot;
+  originalIndex: number;
+}
+
+function pickRepresentativeScreenshots(
+  slots: ProjectScreenshotSlot[],
+): PreviewThumb[] {
+  const populated: PreviewThumb[] = [];
+  slots.forEach((slot) => {
+    if (slot.imageUrl?.trim()) {
+      populated.push({ slot, originalIndex: populated.length });
+    }
+  });
+  if (populated.length <= 4) return populated;
+
+  const chosenIndices = new Set<number>();
+  const seenRoles = new Set<string>();
+
+  // First pass: one representative capture from each distinct role (e.g. Customer, Mitra, Admin)
+  for (let i = 0; i < populated.length && chosenIndices.size < 4; i += 1) {
+    const roleKey = populated[i].slot.role?.en.trim();
+    if (roleKey && !seenRoles.has(roleKey)) {
+      seenRoles.add(roleKey);
+      chosenIndices.add(i);
+    }
+  }
+
+  // Ensure at least one landscape capture is included when available
+  if (chosenIndices.size < 4) {
+    const landscapeIdx = populated.findIndex(
+      (entry, i) =>
+        entry.slot.orientation === 'landscape' && !chosenIndices.has(i),
+    );
+    if (landscapeIdx >= 0) {
+      chosenIndices.add(landscapeIdx);
+    }
+  }
+
+  // Fill remaining slots in original order
+  for (let i = 0; i < populated.length && chosenIndices.size < 4; i += 1) {
+    chosenIndices.add(i);
+  }
+
+  return Array.from(chosenIndices)
+    .sort((a, b) => a - b)
+    .map((i) => populated[i]);
+}
+
+function GalleryIcon() {
+  return (
+    <svg
+      className="gp-meta-icon"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect
+        x="1.75"
+        y="2.75"
+        width="12.5"
+        height="10.5"
+        rx="1.8"
+        stroke="currentColor"
+        strokeWidth="1.4"
+      />
+      <path
+        d="M3.75 10.75L6.5 7.8L8.8 10.1L10.4 8.5L12.25 10.75"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="10.2" cy="5.8" r="1" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function GithubProjects({ username }: GithubProjectsProps) {
   const { locale, pick } = useLanguage();
   const { ref: sectionRef, isVisible } = useReveal<HTMLElement>({
@@ -239,6 +323,23 @@ export function GithubProjects({ username }: GithubProjectsProps) {
   const [activeLanguage, setActiveLanguage] = useState<string>('ALL');
   const [refreshTick, setRefreshTick] = useState(0);
   const forceRefreshRef = useRef(false);
+  const [galleryState, setGalleryState] = useState<{
+    project: CuratedProject;
+    initialIndex: number;
+  } | null>(null);
+  const galleryTriggerRef = useRef<HTMLElement | null>(null);
+
+  const openProjectGallery = useCallback(
+    (
+      project: CuratedProject,
+      initialIndex: number,
+      triggerEl: HTMLElement | null,
+    ) => {
+      galleryTriggerRef.current = triggerEl;
+      setGalleryState({ project, initialIndex });
+    },
+    [],
+  );
 
   useEffect(() => {
     const controller = new AbortController();
@@ -313,7 +414,11 @@ export function GithubProjects({ username }: GithubProjectsProps) {
   }, [liveRepos, activeLanguage]);
 
   const reposProfileUrl = `https://github.com/${encodeURIComponent(activeUsername)}?tab=repositories`;
-  const firstScreenshot = inapin.screenshots[0];
+  const populatedInapinScreenshots = useMemo(
+    () => inapin.screenshots.filter((slot) => Boolean(slot.imageUrl?.trim())),
+    [inapin.screenshots],
+  );
+  const firstScreenshot = populatedInapinScreenshots[0] ?? inapin.screenshots[0];
   const isLive = result?.source === 'live' && liveRepos.length > 0;
   const isEmptyLive = result?.source === 'live' && liveRepos.length === 0;
 
@@ -456,18 +561,54 @@ export function GithubProjects({ username }: GithubProjectsProps) {
 
           <div className="gp-featured__media">
             {firstScreenshot?.imageUrl ? (
-              <figure className="gp-featured__figure">
-                <img
-                  src={assetUrl(firstScreenshot.imageUrl)}
-                  alt={pick(firstScreenshot.label)}
-                  loading="lazy"
-                  decoding="async"
-                  className="gp-featured__img"
-                />
-                <figcaption className="gp-featured__caption">
-                  {pick(firstScreenshot.label)} — {pick(firstScreenshot.caption)}
-                </figcaption>
-              </figure>
+              <RouteLink
+                to="/projects/inapin"
+                className="gp-featured__preview-link"
+                aria-label={pick({
+                  en: `Open INAPIN case study and view all ${populatedInapinScreenshots.length} genuine screenshots`,
+                  id: `Buka studi kasus INAPIN dan lihat seluruh ${populatedInapinScreenshots.length} tangkapan layar asli`,
+                })}
+              >
+                <figure className="gp-featured__figure">
+                  <div className="gp-featured__chrome" aria-hidden="true">
+                    <span className="gp-featured__dots">
+                      <span />
+                      <span />
+                      <span />
+                    </span>
+                    <span className="gp-featured__chrome-url">
+                      inapin / beranda
+                    </span>
+                    <span className="gp-featured__count-pill">
+                      {locale === 'id'
+                        ? `${populatedInapinScreenshots.length} TANGKAPAN LAYAR ASLI`
+                        : `${populatedInapinScreenshots.length} GENUINE CAPTURES`}
+                    </span>
+                  </div>
+                  <div className="gp-featured__img-wrap">
+                    <img
+                      src={assetUrl(firstScreenshot.imageUrl)}
+                      alt={pick(firstScreenshot.label)}
+                      loading="lazy"
+                      decoding="async"
+                      className="gp-featured__img"
+                    />
+                  </div>
+                  <figcaption className="gp-featured__caption">
+                    <span className="gp-featured__caption-text">
+                      <strong>{pick(firstScreenshot.label)}</strong> —{' '}
+                      {pick(firstScreenshot.caption)}
+                    </span>
+                    <span className="gp-featured__caption-cta">
+                      {pick({
+                        en: 'Open case study',
+                        id: 'Buka studi kasus',
+                      })}
+                      <ArrowRightIcon size={13} />
+                    </span>
+                  </figcaption>
+                </figure>
+              </RouteLink>
             ) : (
               <div
                 className="gp-placeholder"
@@ -494,8 +635,8 @@ export function GithubProjects({ username }: GithubProjectsProps) {
                   </p>
                   <p className="gp-placeholder__text">
                     {pick({
-                      en: 'No fabricated UI mockups are shown here. Genuine captures of the local Laravel app will be added across 8 dedicated preview slots in the case study.',
-                      id: 'Tidak ada mockup UI palsu yang ditampilkan di sini. Tangkapan layar asli aplikasi Laravel lokal akan ditambahkan pada 8 slot pratinjau di halaman studi kasus.',
+                      en: `No fabricated UI mockups are shown here. Genuine captures of the local Laravel app will be added across ${inapin.screenshots.length} dedicated preview slots in the case study.`,
+                      id: `Tidak ada mockup UI palsu yang ditampilkan di sini. Tangkapan layar asli aplikasi Laravel lokal akan ditambahkan pada ${inapin.screenshots.length} slot pratinjau di halaman studi kasus.`,
                     })}
                   </p>
                 </div>
@@ -547,6 +688,16 @@ export function GithubProjects({ username }: GithubProjectsProps) {
                 const statusLower = project.status.en.toLowerCase();
                 const isLiveStatus =
                   statusLower === 'live' || statusLower.includes('deployed');
+                const populatedShots = (project.screenshots ?? []).filter(
+                  (slot) => Boolean(slot.imageUrl?.trim()),
+                );
+                const previewThumbs = pickRepresentativeScreenshots(
+                  project.screenshots ?? [],
+                );
+                const remainingCount = Math.max(
+                  0,
+                  populatedShots.length - previewThumbs.length,
+                );
 
                 return (
                   <article key={project.id} className="gp-curated-card">
@@ -606,6 +757,70 @@ export function GithubProjects({ username }: GithubProjectsProps) {
                       ))}
                     </ul>
 
+                    {previewThumbs.length > 0 && (
+                      <div
+                        className="gp-thumb-strip"
+                        aria-label={pick({
+                          en: `${project.name} screenshot previews`,
+                          id: `Pratinjau tangkapan layar ${project.name}`,
+                        })}
+                      >
+                        {previewThumbs.map(({ slot, originalIndex }, idx) => {
+                          const isLastWithMore =
+                            idx === previewThumbs.length - 1 &&
+                            remainingCount > 0;
+                          const isLandscape = slot.orientation === 'landscape';
+                          return (
+                            <button
+                              key={slot.id}
+                              type="button"
+                              className={`gp-thumb-tile ${
+                                isLandscape
+                                  ? 'gp-thumb-tile--landscape'
+                                  : 'gp-thumb-tile--portrait'
+                              }`}
+                              onClick={(e) =>
+                                openProjectGallery(
+                                  project,
+                                  originalIndex,
+                                  e.currentTarget,
+                                )
+                              }
+                              aria-label={
+                                isLastWithMore
+                                  ? pick({
+                                      en: `Open ${project.name} gallery starting at ${slot.label.en} (+${remainingCount} more)`,
+                                      id: `Buka galeri ${project.name} mulai dari ${slot.label.id} (+${remainingCount} lainnya)`,
+                                    })
+                                  : pick({
+                                      en: `View ${project.name} screenshot: ${slot.label.en}`,
+                                      id: `Lihat tangkapan layar ${project.name}: ${slot.label.id}`,
+                                    })
+                              }
+                            >
+                              {slot.imageUrl && (
+                                <img
+                                  src={assetUrl(slot.imageUrl)}
+                                  alt={pick(slot.label)}
+                                  loading="lazy"
+                                  decoding="async"
+                                  className="gp-thumb-tile__img"
+                                />
+                              )}
+                              {isLastWithMore && (
+                                <span
+                                  className="gp-thumb-tile__more"
+                                  aria-hidden="true"
+                                >
+                                  +{remainingCount}
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+
                     <div className="gp-card-actions">
                       {project.caseStudyRoute && (
                         <RouteLink
@@ -617,6 +832,22 @@ export function GithubProjects({ username }: GithubProjectsProps) {
                             <ArrowRightIcon size={14} />
                           </span>
                         </RouteLink>
+                      )}
+                      {populatedShots.length > 0 && (
+                        <button
+                          type="button"
+                          className="gp-btn gp-btn--primary gp-btn--sm"
+                          onClick={(e) =>
+                            openProjectGallery(project, 0, e.currentTarget)
+                          }
+                        >
+                          <span>
+                            <GalleryIcon />
+                            {locale === 'id'
+                              ? `Lihat Screenshot (${populatedShots.length})`
+                              : `View Screenshots (${populatedShots.length})`}
+                          </span>
+                        </button>
                       )}
                       {repoHref && (
                         <a
@@ -991,6 +1222,17 @@ export function GithubProjects({ username }: GithubProjectsProps) {
           </div>
         </div>
       </div>
+
+      {galleryState && galleryState.project.screenshots && (
+        <ProjectGalleryModal
+          projectName={galleryState.project.name}
+          screenshots={galleryState.project.screenshots}
+          galleryNotice={galleryState.project.galleryNotice}
+          initialIndex={galleryState.initialIndex}
+          onClose={() => setGalleryState(null)}
+          triggerRef={galleryTriggerRef}
+        />
+      )}
     </section>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { portfolioConfig } from '../../data/portfolio.config';
 import { useLanguage } from '../../context/LanguageContext';
@@ -6,13 +6,14 @@ import { useRouter } from '../../context/RouterContext';
 import { useReveal } from '../../hooks/useReveal';
 import {
   ArrowLeftIcon,
+  ArrowRightIcon,
   CheckIcon,
   CloseIcon,
   ExternalLinkIcon,
   GitHubIcon,
 } from '../../components/Icons/Icons';
 import { assetUrl } from '../../utils/assets';
-import type { ProjectScreenshotSlot } from '../../types/portfolio';
+import type { LocalizedText } from '../../types/portfolio';
 import './InapinCaseStudyPage.css';
 
 interface ErdBoxColumn {
@@ -342,6 +343,9 @@ function splitRoleTokens(value: string): string[] {
     .filter(Boolean);
 }
 
+const LIGHTBOX_FOCUSABLE =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function InapinCaseStudyPage() {
   const { locale, pick } = useLanguage();
   const { navigateToSection } = useRouter();
@@ -354,36 +358,15 @@ export function InapinCaseStudyPage() {
   const repoUrl = cs.repositoryUrl || 'https://github.com/NielTur/Inapin';
 
   const [activeScope, setActiveScope] = useState<string>('ALL');
-  const [lightboxSlot, setLightboxSlot] =
-    useState<ProjectScreenshotSlot | null>(null);
+  const [activeGalleryRole, setActiveGalleryRole] = useState<string>('ALL');
+  const [lightboxSlotId, setLightboxSlotId] = useState<string | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const lightboxPanelRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
-
-  useEffect(() => {
-    if (!lightboxSlot) return;
-    closeBtnRef.current?.focus({ preventScroll: true });
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setLightboxSlot(null);
-      } else if (event.key === 'Tab') {
-        event.preventDefault();
-        closeBtnRef.current?.focus();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-      lastTriggerRef.current?.focus({ preventScroll: true });
-    };
-  }, [lightboxSlot]);
 
   const roleScopes = useMemo(() => {
     const map = new Map<
@@ -418,10 +401,132 @@ export function InapinCaseStudyPage() {
     );
   }, [cs.features, activeScope]);
 
-  const hasAnyScreenshot = useMemo(
-    () => cs.screenshots.some((slot) => Boolean(slot.imageUrl?.trim())),
+  const populatedCount = useMemo(
+    () => cs.screenshots.filter((slot) => Boolean(slot.imageUrl?.trim())).length,
     [cs.screenshots],
   );
+  const hasAnyScreenshot = populatedCount > 0;
+
+  const galleryRoleCounts = useMemo(() => {
+    const map = new Map<string, { label: LocalizedText; count: number }>();
+    for (const slot of cs.screenshots) {
+      if (!slot.role) continue;
+      const key = slot.role.en.trim();
+      if (!key) continue;
+      const existing = map.get(key);
+      if (existing) {
+        existing.count += 1;
+      } else {
+        map.set(key, { label: slot.role, count: 1 });
+      }
+    }
+    return Array.from(map.entries());
+  }, [cs.screenshots]);
+
+  const filteredScreenshots = useMemo(() => {
+    if (activeGalleryRole === 'ALL') return cs.screenshots;
+    return cs.screenshots.filter(
+      (slot) => slot.role?.en.trim() === activeGalleryRole,
+    );
+  }, [cs.screenshots, activeGalleryRole]);
+
+  const lightboxSlots = useMemo(
+    () => filteredScreenshots.filter((slot) => Boolean(slot.imageUrl?.trim())),
+    [filteredScreenshots],
+  );
+
+  const lightboxIndex = useMemo(() => {
+    if (!lightboxSlotId) return -1;
+    return lightboxSlots.findIndex((slot) => slot.id === lightboxSlotId);
+  }, [lightboxSlots, lightboxSlotId]);
+
+  const lightboxSlot = lightboxIndex >= 0 ? lightboxSlots[lightboxIndex] : null;
+  const isLightboxOpen = Boolean(lightboxSlot);
+
+  const handleLightboxPrev = useCallback(() => {
+    if (lightboxSlots.length <= 1 || lightboxIndex < 0) return;
+    const prevIdx =
+      (lightboxIndex - 1 + lightboxSlots.length) % lightboxSlots.length;
+    setLightboxSlotId(lightboxSlots[prevIdx].id);
+  }, [lightboxSlots, lightboxIndex]);
+
+  const handleLightboxNext = useCallback(() => {
+    if (lightboxSlots.length <= 1 || lightboxIndex < 0) return;
+    const nextIdx = (lightboxIndex + 1) % lightboxSlots.length;
+    setLightboxSlotId(lightboxSlots[nextIdx].id);
+  }, [lightboxSlots, lightboxIndex]);
+
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const triggerEl = lastTriggerRef.current;
+
+    const frameId = window.requestAnimationFrame(() => {
+      closeBtnRef.current?.focus({ preventScroll: true });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      document.body.style.overflow = prevOverflow;
+      triggerEl?.focus({ preventScroll: true });
+    };
+  }, [isLightboxOpen]);
+
+  useEffect(() => {
+    if (!lightboxSlot) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setLightboxSlotId(null);
+        return;
+      }
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        handleLightboxPrev();
+        return;
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        handleLightboxNext();
+        return;
+      }
+      if (event.key === 'Tab' && lightboxPanelRef.current) {
+        const focusables = Array.from(
+          lightboxPanelRef.current.querySelectorAll<HTMLElement>(
+            LIGHTBOX_FOCUSABLE,
+          ),
+        ).filter((el) => el.getClientRects().length > 0);
+        if (focusables.length === 0) {
+          event.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const current = document.activeElement as HTMLElement | null;
+        if (event.shiftKey) {
+          if (
+            !current ||
+            current === first ||
+            !lightboxPanelRef.current.contains(current)
+          ) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (
+          !current ||
+          current === last ||
+          !lightboxPanelRef.current.contains(current)
+        ) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxSlot, handleLightboxPrev, handleLightboxNext]);
 
   const quickLinks = useMemo(
     () => [
@@ -704,7 +809,7 @@ export function InapinCaseStudyPage() {
             </div>
           </section>
 
-          {/* 4. Application Preview (Screenshot Gallery — 8 Slots) */}
+          {/* 4. Application Preview (Screenshot Gallery) */}
           <section
             id="inapin-preview"
             className="cs-section"
@@ -720,23 +825,68 @@ export function InapinCaseStudyPage() {
               </h2>
             </div>
 
-            {!hasAnyScreenshot && (
+            {hasAnyScreenshot && cs.galleryNotice ? (
+              <div className="cs-notice cs-notice--verified" role="note">
+                <span className="cs-notice__tag cs-notice__tag--verified">
+                  {pick({ en: 'VERIFIED', id: 'ASLI' })}
+                </span>
+                <p className="cs-notice__text">{pick(cs.galleryNotice)}</p>
+              </div>
+            ) : !hasAnyScreenshot ? (
               <div className="cs-notice" role="note">
                 <span className="cs-notice__tag">
                   {pick({ en: 'PENDING', id: 'MENYUSUL' })}
                 </span>
                 <p className="cs-notice__text">
                   {pick({
-                    en: 'Genuine application screenshots have not been provided yet. The 8 frames below are labeled placeholders reserved for real captures of the local Laravel application — no fabricated mockups are displayed.',
-                    id: 'Tangkapan layar asli aplikasi belum ditambahkan. Ke-8 bingkai di bawah adalah placeholder berlabel yang disiapkan khusus untuk tangkapan layar asli aplikasi Laravel lokal — tanpa mockup palsu.',
+                    en: `Genuine application screenshots have not been provided yet. The ${cs.screenshots.length} frames below are labeled placeholders reserved for real captures of the local Laravel application — no fabricated mockups are displayed.`,
+                    id: `Tangkapan layar asli aplikasi belum ditambahkan. Ke-${cs.screenshots.length} bingkai di bawah adalah placeholder berlabel yang disiapkan khusus untuk tangkapan layar asli aplikasi Laravel lokal — tanpa mockup palsu.`,
                   })}
                 </p>
+              </div>
+            ) : null}
+
+            {galleryRoleCounts.length > 1 && (
+              <div
+                className="cs-filter-bar"
+                role="group"
+                aria-label={pick({
+                  en: 'Filter screenshots by user role',
+                  id: 'Filter tangkapan layar berdasarkan peran pengguna',
+                })}
+              >
+                <button
+                  type="button"
+                  aria-pressed={activeGalleryRole === 'ALL'}
+                  className={`cs-filter-btn${
+                    activeGalleryRole === 'ALL' ? ' cs-filter-btn--active' : ''
+                  }`}
+                  onClick={() => setActiveGalleryRole('ALL')}
+                >
+                  {pick({ en: 'All', id: 'Semua' })} ({cs.screenshots.length})
+                </button>
+                {galleryRoleCounts.map(([key, { label, count }]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    aria-pressed={activeGalleryRole === key}
+                    className={`cs-filter-btn${
+                      activeGalleryRole === key ? ' cs-filter-btn--active' : ''
+                    }`}
+                    onClick={() => setActiveGalleryRole(key)}
+                  >
+                    {pick(label)} ({count})
+                  </button>
+                ))}
               </div>
             )}
 
             <div className="cs-gallery-grid">
-              {cs.screenshots.map((slot, idx) => {
-                const slotNum = `${String(idx + 1).padStart(2, '0')}/${String(
+              {filteredScreenshots.map((slot) => {
+                const overallIdx = cs.screenshots.findIndex(
+                  (item) => item.id === slot.id,
+                );
+                const slotNum = `${String(overallIdx + 1).padStart(2, '0')}/${String(
                   cs.screenshots.length,
                 ).padStart(2, '0')}`;
                 const hasImage = Boolean(slot.imageUrl?.trim());
@@ -749,11 +899,11 @@ export function InapinCaseStudyPage() {
                         className="cs-slot__img-btn"
                         onClick={(e) => {
                           lastTriggerRef.current = e.currentTarget;
-                          setLightboxSlot(slot);
+                          setLightboxSlotId(slot.id);
                         }}
                         aria-label={pick({
-                          en: `Enlarge screenshot: ${slot.label.en}`,
-                          id: `Perbesar tangkapan layar: ${slot.label.id}`,
+                          en: `Enlarge screenshot ${slotNum}: ${slot.label.en}`,
+                          id: `Perbesar tangkapan layar ${slotNum}: ${slot.label.id}`,
                         })}
                       >
                         <img
@@ -771,14 +921,22 @@ export function InapinCaseStudyPage() {
                         <SlotPlaceholderIcon />
                         <span className="cs-slot__badge">
                           {pick({
-                            en: 'Screenshot Placeholder',
-                            id: 'Placeholder Screenshot',
+                            en: 'Screenshot Pending',
+                            id: 'Tangkapan Layar Menyusul',
                           })}
                         </span>
                       </div>
                     )}
 
                     <figcaption className="cs-slot__caption">
+                      <div className="cs-slot__meta-row">
+                        {slot.role && (
+                          <span className="cs-slot__role-chip">
+                            {pick(slot.role)}
+                          </span>
+                        )}
+                        <span className="cs-slot__num-badge">{slotNum}</span>
+                      </div>
                       <h3 className="cs-slot__title">{pick(slot.label)}</h3>
                       <p className="cs-slot__desc">{pick(slot.caption)}</p>
                     </figcaption>
@@ -910,6 +1068,17 @@ export function InapinCaseStudyPage() {
                       id: 'Disusun langsung dari migrasi Laravel terverifikasi di github.com/NielTur/Inapin. Tabel bawaan Laravel (users, password_reset_tokens, failed_jobs, personal_access_tokens) tidak ditampilkan agar ringkas.',
                     })}
                   </p>
+                  {cs.verification?.schemaEvolutionNote && (
+                    <p className="cs-erd-evolution">
+                      <strong>
+                        {pick({
+                          en: 'Schema note:',
+                          id: 'Catatan skema:',
+                        })}
+                      </strong>{' '}
+                      {pick(cs.verification.schemaEvolutionNote)}
+                    </p>
+                  )}
                 </div>
                 <span className="cs-erd-scroll-hint" aria-hidden="true">
                   {pick({
@@ -1053,6 +1222,105 @@ export function InapinCaseStudyPage() {
               </div>
             )}
 
+            {/* Methodology, Testing & Academic Output */}
+            {cs.verification && (
+              <div className="cs-panel cs-verification cs-mb">
+                <h3 className="cs-panel__title">
+                  {pick({
+                    en: 'Methodology, Testing & Academic Output',
+                    id: 'Metodologi, Pengujian & Luaran Akademik',
+                  })}
+                </h3>
+
+                <div className="cs-verif-top-grid">
+                  <div className="cs-verif-card">
+                    <span className="cs-verif-card__kicker">
+                      {pick({
+                        en: 'Methodology & UML',
+                        id: 'Metodologi & UML',
+                      })}
+                    </span>
+                    <p className="cs-verif-card__heading">
+                      {pick(cs.verification.methodology)}
+                    </p>
+                    <p className="cs-verif-card__sub">
+                      {pick(cs.verification.plannedDuration)}
+                    </p>
+                    <ul
+                      className="cs-pill-list cs-verif-pills"
+                      aria-label={pick({
+                        en: 'UML design artifacts',
+                        id: 'Artefak desain UML',
+                      })}
+                    >
+                      {cs.verification.umlArtifacts.map((artifact) => (
+                        <li key={artifact} className="cs-pill">
+                          {artifact}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="cs-verif-card">
+                    <div className="cs-verif-card__head-row">
+                      <span className="cs-verif-card__kicker">
+                        {pick({
+                          en: 'Journal Manuscript Submission',
+                          id: 'Pengajuan Naskah Jurnal',
+                        })}
+                      </span>
+                      <span className="cs-verif-status cs-verif-status--submitted">
+                        {pick(cs.verification.journalSubmission.status)}
+                      </span>
+                    </div>
+                    <p className="cs-verif-card__heading">
+                      {cs.verification.journalSubmission.journal}
+                    </p>
+                    <p className="cs-verif-card__sub">
+                      {pick(cs.verification.journalSubmission.note)}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="cs-verif-card cs-verif-card--testing">
+                  <div className="cs-verif-card__head-row">
+                    <div>
+                      <span className="cs-verif-card__kicker">
+                        {pick({
+                          en: 'Black Box Testing',
+                          id: 'Pengujian Black Box',
+                        })}
+                      </span>
+                      <p className="cs-verif-card__sub cs-verif-card__sub--tight">
+                        {pick(cs.verification.blackBoxNote)}
+                      </p>
+                    </div>
+                    <span className="cs-verif-status cs-verif-status--valid">
+                      {`${cs.verification.blackBoxTotal} / ${cs.verification.blackBoxTotal} Valid`}
+                    </span>
+                  </div>
+
+                  <div className="cs-bb-grid">
+                    {cs.verification.blackBoxBreakdown.map((item) => (
+                      <div key={item.role.en} className="cs-bb-item">
+                        <div className="cs-bb-item__head">
+                          <span className="cs-bb-item__role">
+                            {pick(item.role)}
+                          </span>
+                          <span className="cs-bb-item__count">
+                            {item.count}
+                          </span>
+                        </div>
+                        <p className="cs-bb-item__text">
+                          {pick(item.highlights)}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Engineering Reflections / Honest Trade-offs */}
             <div className="cs-panel cs-reflections">
               <h3 className="cs-panel__title">
@@ -1134,10 +1402,12 @@ export function InapinCaseStudyPage() {
                 </h3>
                 <p className="cs-status-box__val">
                   {hasAnyScreenshot
-                    ? pick({ en: 'Available above', id: 'Tersedia di atas' })
+                    ? locale === 'id'
+                      ? `${populatedCount} tangkapan layar asli di atas`
+                      : `${populatedCount} genuine captures above`
                     : pick({
-                        en: 'Screenshots pending upload (8 slots ready)',
-                        id: 'Tangkapan layar menyusul (8 slot siap)',
+                        en: `Screenshots pending upload (${cs.screenshots.length} slots ready)`,
+                        id: `Tangkapan layar menyusul (${cs.screenshots.length} slot siap)`,
                       })}
                 </p>
                 <p className="cs-status-box__note">
@@ -1178,7 +1448,7 @@ export function InapinCaseStudyPage() {
         </div>
       </div>
 
-      {/* Portaled Lightbox for Future Populated Screenshots */}
+      {/* Portaled Lightbox with Prev / Next & Full Focus Trap */}
       {lightboxSlot &&
         lightboxSlot.imageUrl &&
         createPortal(
@@ -1188,19 +1458,31 @@ export function InapinCaseStudyPage() {
             aria-modal="true"
             aria-labelledby="cs-lightbox-title"
             onClick={(e) => {
-              if (e.target === e.currentTarget) setLightboxSlot(null);
+              if (e.target === e.currentTarget) setLightboxSlotId(null);
             }}
           >
-            <div className="cs-lightbox__panel">
+            <div className="cs-lightbox__panel" ref={lightboxPanelRef}>
               <div className="cs-lightbox__head">
-                <h2 id="cs-lightbox-title" className="cs-lightbox__title">
-                  {pick(lightboxSlot.label)}
-                </h2>
+                <div className="cs-lightbox__head-meta">
+                  {lightboxSlot.role && (
+                    <span className="cs-slot__role-chip">
+                      {pick(lightboxSlot.role)}
+                    </span>
+                  )}
+                  <h2 id="cs-lightbox-title" className="cs-lightbox__title">
+                    {pick(lightboxSlot.label)}
+                  </h2>
+                  <span className="cs-lightbox__counter" aria-live="polite">
+                    {`${String(lightboxIndex + 1).padStart(2, '0')} / ${String(
+                      lightboxSlots.length,
+                    ).padStart(2, '0')}`}
+                  </span>
+                </div>
                 <button
                   ref={closeBtnRef}
                   type="button"
                   className="cs-lightbox__close"
-                  onClick={() => setLightboxSlot(null)}
+                  onClick={() => setLightboxSlotId(null)}
                   aria-label={pick({
                     en: 'Close preview',
                     id: 'Tutup pratinjau',
@@ -1209,11 +1491,45 @@ export function InapinCaseStudyPage() {
                   <CloseIcon size={18} />
                 </button>
               </div>
-              <img
-                src={assetUrl(lightboxSlot.imageUrl)}
-                alt={pick(lightboxSlot.label)}
-                className="cs-lightbox__img"
-              />
+
+              <div className="cs-lightbox__stage">
+                {lightboxSlots.length > 1 && (
+                  <button
+                    type="button"
+                    className="cs-lightbox__nav cs-lightbox__nav--prev"
+                    onClick={handleLightboxPrev}
+                    aria-label={pick({
+                      en: 'Previous screenshot',
+                      id: 'Tangkapan layar sebelumnya',
+                    })}
+                  >
+                    <ArrowLeftIcon size={18} />
+                  </button>
+                )}
+
+                <div className="cs-lightbox__img-frame">
+                  <img
+                    src={assetUrl(lightboxSlot.imageUrl)}
+                    alt={pick(lightboxSlot.label)}
+                    className="cs-lightbox__img"
+                  />
+                </div>
+
+                {lightboxSlots.length > 1 && (
+                  <button
+                    type="button"
+                    className="cs-lightbox__nav cs-lightbox__nav--next"
+                    onClick={handleLightboxNext}
+                    aria-label={pick({
+                      en: 'Next screenshot',
+                      id: 'Tangkapan layar berikutnya',
+                    })}
+                  >
+                    <ArrowRightIcon size={18} />
+                  </button>
+                )}
+              </div>
+
               <p className="cs-lightbox__caption">{pick(lightboxSlot.caption)}</p>
             </div>
           </div>,

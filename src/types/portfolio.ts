@@ -98,6 +98,27 @@ export interface ProjectScreenshotSlot {
   label: LocalizedText;
   caption: LocalizedText;
   imageUrl?: string;
+  role?: LocalizedText;
+  orientation?: 'landscape' | 'portrait';
+}
+
+export interface InapinVerificationSummary {
+  methodology: LocalizedText;
+  plannedDuration: LocalizedText;
+  umlArtifacts: string[];
+  blackBoxTotal: number;
+  blackBoxBreakdown: {
+    role: LocalizedText;
+    count: number;
+    highlights: LocalizedText;
+  }[];
+  blackBoxNote: LocalizedText;
+  journalSubmission: {
+    journal: string;
+    status: LocalizedText;
+    note: LocalizedText;
+  };
+  schemaEvolutionNote: LocalizedText;
 }
 
 export interface ErdColumn {
@@ -146,6 +167,8 @@ export interface InapinCaseStudy {
     label: string;
   }[];
   screenshots: ProjectScreenshotSlot[];
+  galleryNotice?: LocalizedText;
+  verification?: InapinVerificationSummary;
 }
 
 export interface CuratedProject {
@@ -160,6 +183,8 @@ export interface CuratedProject {
   repositoryUrl: string;
   liveUrl?: string;
   caseStudyRoute?: string;
+  screenshots?: ProjectScreenshotSlot[];
+  galleryNotice?: LocalizedText;
 }
 
 export interface GithubPushCommit {

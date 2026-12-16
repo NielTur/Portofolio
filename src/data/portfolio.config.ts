@@ -323,7 +323,7 @@ export const portfolioConfig: PortfolioConfig = {
       iconKey: 'php',
       projects: [
         { label: 'INAPIN', to: '/projects/inapin' },
-        { label: 'jasa-rumahan', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
+        { label: 'KlikBeres', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
       ],
     },
     {
@@ -367,7 +367,7 @@ export const portfolioConfig: PortfolioConfig = {
       },
       iconKey: 'dart',
       projects: [
-        { label: 'jasa-rumahan', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
+        { label: 'KlikBeres', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
       ],
     },
     {
@@ -382,7 +382,7 @@ export const portfolioConfig: PortfolioConfig = {
       iconKey: 'laravel',
       projects: [
         { label: 'INAPIN', to: '/projects/inapin' },
-        { label: 'jasa-rumahan', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
+        { label: 'KlikBeres', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
       ],
     },
     {
@@ -396,7 +396,7 @@ export const portfolioConfig: PortfolioConfig = {
       },
       iconKey: 'flutter',
       projects: [
-        { label: 'jasa-rumahan', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
+        { label: 'KlikBeres', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
       ],
     },
     {
@@ -411,7 +411,7 @@ export const portfolioConfig: PortfolioConfig = {
       iconKey: 'mysql',
       projects: [
         { label: 'INAPIN', to: '/projects/inapin' },
-        { label: 'jasa-rumahan', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
+        { label: 'KlikBeres', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
       ],
     },
     {
@@ -426,7 +426,7 @@ export const portfolioConfig: PortfolioConfig = {
       iconKey: 'github',
       projects: [
         { label: 'INAPIN', to: '/projects/inapin' },
-        { label: 'jasa-rumahan', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
+        { label: 'KlikBeres', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
         { label: 'Portfolio', to: 'https://github.com/NielTur/Portofolio', external: true },
       ],
     },
@@ -442,7 +442,7 @@ export const portfolioConfig: PortfolioConfig = {
       iconKey: 'vscode',
       projects: [
         { label: 'INAPIN', to: '/projects/inapin' },
-        { label: 'jasa-rumahan', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
+        { label: 'KlikBeres', to: 'https://github.com/NielTur/jasa-rumahan', external: true },
         { label: 'Portfolio', to: 'https://github.com/NielTur/Portofolio', external: true },
       ],
     },
@@ -503,8 +503,8 @@ export const portfolioConfig: PortfolioConfig = {
     ],
     background: [
       {
-        en: 'Built as a Semester 4 Information Systems project, INAPIN modeled the real operational rules of villa rentals: keeping unapproved listings off the public catalog, preventing double-booked date ranges, expiring unpaid reservations within 30 minutes, and keeping Customer, Owner, and Admin permissions strictly separated.',
-        id: 'Dibangun sebagai proyek Semester 4 Sistem Informasi, INAPIN memodelkan aturan operasional nyata penyewaan vila: menyembunyikan vila yang belum disetujui dari katalog publik, mencegah bentrok tanggal pemesanan, membatalkan reservasi belum dibayar dalam 30 menit, serta memisahkan hak akses Customer, Owner, dan Admin.',
+        en: 'Built as a Semester 4 Information Systems project using Agile/Scrum and UML modeling across a planned ~12-week schedule, INAPIN modeled the real operational rules of villa rentals: keeping unapproved listings off the public catalog, preventing double-booked date ranges, expiring unpaid reservations within 30 minutes, and keeping Customer, Owner, and Admin permissions strictly separated.',
+        id: 'Dibangun sebagai proyek Semester 4 Sistem Informasi menggunakan metodologi Agile/Scrum dan pemodelan UML dalam rencana jadwal ~12 minggu, INAPIN memodelkan aturan operasional nyata penyewaan vila: menyembunyikan vila yang belum disetujui dari katalog publik, mencegah bentrok tanggal pemesanan, membatalkan reservasi belum dibayar dalam 30 menit, serta memisahkan hak akses Customer, Owner, dan Admin.',
       },
       {
         en: 'The application is currently completed for local development and evaluation using Midtrans sandbox mode — no public production deployment is active yet.',
@@ -792,116 +792,342 @@ export const portfolioConfig: PortfolioConfig = {
     ],
     screenshots: [
       {
-        id: 'inapin-landing',
-        label: { en: 'Landing Page', id: 'Halaman Utama (Landing Page)' },
+        id: 'inapin-landing-page',
+        label: { en: 'Landing Page', id: 'Beranda / Landing Page' },
         caption: {
-          en: 'Screenshot placeholder — public entry page and quick villa search bar.',
-          id: 'Placeholder tangkapan layar — halaman publik utama dan pencarian cepat vila.',
+          en: 'Public home screen featuring the quick villa search bar and recommended villa listings (Rekomendasi Villa).',
+          id: 'Halaman beranda publik yang menampilkan bilah pencarian cepat vila dan daftar Rekomendasi Villa.',
         },
-        imageUrl: undefined,
+        imageUrl: 'images/inapin/landing-page.jpg',
+        role: { en: 'Customer', id: 'Customer' },
+        orientation: 'landscape',
       },
       {
-        id: 'inapin-auth',
-        label: { en: 'Login & Registration', id: 'Login & Registrasi' },
+        id: 'inapin-villa-catalog',
+        label: { en: 'Villa Catalog', id: 'Daftar Villa / Katalog' },
         caption: {
-          en: 'Screenshot placeholder — customer, owner, and admin role authentication views.',
-          id: 'Placeholder tangkapan layar — tampilan autentikasi untuk peran customer, owner, dan admin.',
+          en: 'Searchable villa directory paired with the left-hand price range and rating filter sidebar.',
+          id: 'Direktori vila yang dapat dicari lengkap dengan sidebar filter rentang harga dan rating.',
         },
-        imageUrl: undefined,
+        imageUrl: 'images/inapin/villa-catalog.jpg',
+        role: { en: 'Customer', id: 'Customer' },
+        orientation: 'landscape',
       },
       {
-        id: 'inapin-catalog',
-        label: { en: 'Villa Catalog', id: 'Katalog Vila' },
+        id: 'inapin-villa-details',
+        label: { en: 'Villa Details', id: 'Detail Villa' },
         caption: {
-          en: 'Screenshot placeholder — approved listings with date, location, price, capacity, and rating filters.',
-          id: 'Placeholder tangkapan layar — daftar vila disetujui dengan filter tanggal, lokasi, harga, kapasitas, dan rating.',
+          en: 'Listing detail view (Villa Sawah Jogja, Rp 900.000/night, 4.6 rating) showing pricing, overview, and booking entry.',
+          id: 'Tampilan detail properti (Villa Sawah Jogja, Rp 900.000/malam, rating 4.6) yang memuat harga, ringkasan, dan akses pemesanan.',
         },
-        imageUrl: undefined,
+        imageUrl: 'images/inapin/villa-details.jpg',
+        role: { en: 'Customer', id: 'Customer' },
+        orientation: 'landscape',
       },
       {
-        id: 'inapin-details',
-        label: { en: 'Villa Details', id: 'Detail Vila' },
+        id: 'inapin-booking-interface',
+        label: { en: 'Booking Form', id: 'Form Pemesanan' },
         caption: {
-          en: 'Screenshot placeholder — gallery, facilities, verified reviews, and Leaflet location map.',
-          id: 'Placeholder tangkapan layar — galeri, fasilitas, ulasan terverifikasi, dan peta lokasi Leaflet.',
+          en: 'Reservation checkout form with guest details (populated with dummy test data) and stay cost summary.',
+          id: 'Formulir pemesanan tamu (diisi data uji dummy) beserta ringkasan biaya menginap.',
         },
-        imageUrl: undefined,
+        imageUrl: 'images/inapin/booking-interface.jpg',
+        role: { en: 'Customer', id: 'Customer' },
+        orientation: 'landscape',
       },
       {
-        id: 'inapin-booking',
-        label: { en: 'Booking Interface', id: 'Antarmuka Booking' },
+        id: 'inapin-auth-owner',
+        label: { en: 'Owner Login', id: 'Masuk sebagai Owner' },
         caption: {
-          en: 'Screenshot placeholder — Flatpickr date selection, overlap check, and Midtrans Snap sandbox checkout.',
-          id: 'Placeholder tangkapan layar — pemilih tanggal Flatpickr, cek bentrok tanggal, dan checkout Midtrans Snap sandbox.',
+          en: 'Dedicated villa owner sign-in page with a direct call to action to register a new owner account.',
+          id: 'Halaman masuk khusus pemilik vila dilengkapi tombol pendaftaran akun owner baru.',
         },
-        imageUrl: undefined,
+        imageUrl: 'images/inapin/auth-owner.jpg',
+        role: { en: 'Owner', id: 'Owner' },
+        orientation: 'landscape',
       },
       {
-        id: 'inapin-customer-dashboard',
-        label: { en: 'Customer Dashboard', id: 'Dasbor Customer' },
+        id: 'inapin-auth-admin',
+        label: { en: 'Admin Login', id: 'Masuk sebagai Admin' },
         caption: {
-          en: 'Screenshot placeholder — profile management, reservation history, payment status, and post-checkout reviews.',
-          id: 'Placeholder tangkapan layar — profil, riwayat reservasi, status pembayaran, dan ulasan pasca-checkout.',
+          en: 'Super Admin authentication portal using the isolated admin guard (showing admin@inapin.com matching the repository).',
+          id: 'Portal autentikasi Super Admin menggunakan guard admin terpisah (menampilkan admin@inapin.com sesuai repositori).',
         },
-        imageUrl: undefined,
-      },
-      {
-        id: 'inapin-admin-dashboard',
-        label: { en: 'Admin Dashboard', id: 'Dasbor Admin' },
-        caption: {
-          en: 'Screenshot placeholder — villa approval queue, rejection notes, account management, and order overview.',
-          id: 'Placeholder tangkapan layar — antrean persetujuan vila, catatan penolakan, manajemen akun, dan ringkasan pesanan.',
-        },
-        imageUrl: undefined,
+        imageUrl: 'images/inapin/auth-admin.png',
+        role: { en: 'Admin', id: 'Admin' },
+        orientation: 'landscape',
       },
       {
         id: 'inapin-owner-dashboard',
-        label: { en: 'Owner Dashboard', id: 'Dasbor Owner' },
+        label: { en: 'Owner Dashboard', id: 'Dashboard Owner' },
         caption: {
-          en: 'Screenshot placeholder — villa CRUD, photo management, walk-in orders, and check-in/check-out controls.',
-          id: 'Placeholder tangkapan layar — CRUD vila, pengelolaan foto, pesanan walk-in, dan kontrol check-in/check-out.',
+          en: 'Owner overview workspace displaying four owner-scoped KPI summary cards and the recent bookings table.',
+          id: 'Dasbor ringkasan owner yang menampilkan empat kartu KPI milik owner dan tabel Pesanan Terbaru.',
         },
-        imageUrl: undefined,
+        imageUrl: 'images/inapin/owner-dashboard.png',
+        role: { en: 'Owner', id: 'Owner' },
+        orientation: 'landscape',
+      },
+      {
+        id: 'inapin-owner-add-villa',
+        label: { en: 'Add New Villa Form', id: 'Tambah Villa Baru' },
+        caption: {
+          en: 'Owner property creation form accompanied by a sidebar with map pinning and photo upload guidance.',
+          id: 'Formulir penambahan properti baru untuk owner disertai sidebar panduan peta lokasi dan unggah foto.',
+        },
+        imageUrl: 'images/inapin/owner-add-villa.jpg',
+        role: { en: 'Owner', id: 'Owner' },
+        orientation: 'landscape',
+      },
+      {
+        id: 'inapin-admin-dashboard',
+        label: { en: 'Super Admin Dashboard', id: 'Dashboard Super Admin' },
+        caption: {
+          en: 'Platform-wide administrator dashboard with four KPI cards and a consolidated recent orders table.',
+          id: 'Dasbor administrator skala platform dengan empat kartu KPI dan tabel gabungan Pesanan Terbaru.',
+        },
+        imageUrl: 'images/inapin/admin-dashboard.png',
+        role: { en: 'Admin', id: 'Admin' },
+        orientation: 'landscape',
+      },
+      {
+        id: 'inapin-admin-villa-moderation',
+        label: { en: 'Admin Villa Moderation', id: 'Data Villa & Moderasi Admin' },
+        caption: {
+          en: 'Moderation directory (Data Villa) featuring status filter tabs and three approved villa listings.',
+          id: 'Direktori moderasi (Data Villa) dengan filter status dan tiga daftar vila yang telah disetujui.',
+        },
+        imageUrl: 'images/inapin/admin-villa-moderation.png',
+        role: { en: 'Admin', id: 'Admin' },
+        orientation: 'landscape',
       },
     ],
+    galleryNotice: {
+      en: 'All 10 screenshots are extracted directly from the INAPIN academic report (local Laravel build running with dummy test data). During development, the UI displayed the VillaKu brand name (notice admin@inapin.com on the admin login matching the NielTur/Inapin repository). A Customer Dashboard capture was not included in the report and can be added later.',
+      id: 'Seluruh 10 tangkapan layar diekstrak langsung dari laporan akademik INAPIN (build Laravel lokal menggunakan data uji dummy). Selama pengembangan, antarmuka menampilkan nama merek VillaKu (perhatikan admin@inapin.com pada halaman login admin yang sesuai dengan repositori NielTur/Inapin). Tangkapan layar Dasbor Customer tidak disertakan dalam laporan dan dapat ditambahkan kemudian.',
+    },
+    verification: {
+      methodology: {
+        en: 'Agile / Scrum & UML Modeling',
+        id: 'Agile / Scrum & Pemodelan UML',
+      },
+      plannedDuration: {
+        en: '~12-week planned Semester 4 academic project (UBSI Kampus Kaliabang, 2026)',
+        id: 'Rencana proyek akademik Semester 4 selama ~12 minggu (UBSI Kampus Kaliabang, 2026)',
+      },
+      umlArtifacts: [
+        'ERD',
+        'LRS',
+        'Use Case Diagram',
+        'Activity Diagram',
+        'Class Diagram',
+        'Sequence Diagram',
+      ],
+      blackBoxTotal: 28,
+      blackBoxBreakdown: [
+        {
+          role: { en: 'Customer', id: 'Customer' },
+          count: 11,
+          highlights: {
+            en: 'Auth/register validation, catalog filters & sorting, 404/unapproved guard, booking & overlap validation, Midtrans Snap callback/expiry, cancellation, verified post-checkout reviews, and profile updates.',
+            id: 'Validasi login/registrasi, filter & pengurutan katalog, proteksi 404/vila belum disetujui, validasi booking & bentrok tanggal, callback/kedaluwarsa Midtrans Snap, pembatalan, ulasan terverifikasi pasca-checkout, dan pembaruan profil.',
+          },
+        },
+        {
+          role: { en: 'Owner', id: 'Owner' },
+          count: 11,
+          highlights: {
+            en: 'Auth & 16-digit NIK validation, owner-scoped stats, villa creation (>2 MB photo limit & geocoding), HTTP 403 cross-owner edit/delete protection, walk-in orders (cash/Midtrans), check-in/check-out status guards, and profile updates.',
+            id: 'Validasi login & NIK 16 digit, statistik khusus owner, pembuatan vila (batas foto >2 MB & geocoding), proteksi HTTP 403 ubah/hapus lintas owner, pesanan walk-in (tunai/Midtrans), guard status check-in/check-out, dan pembaruan profil.',
+          },
+        },
+        {
+          role: { en: 'Admin', id: 'Admin' },
+          count: 6,
+          highlights: {
+            en: 'Admin auth, platform-wide dashboard totals, customer & owner search/management, villa moderation (approve, reject with mandatory reason, deactivate, reactivate, delete), and global orders view.',
+            id: 'Autentikasi admin, total dasbor skala platform, pencarian & pengelolaan customer/owner, moderasi vila (setujui, tolak dengan alasan wajib, nonaktifkan, aktifkan kembali, hapus), serta tampilan pesanan global.',
+          },
+        },
+      ],
+      blackBoxNote: {
+        en: 'All 28 manual black-box test scenarios documented in the academic report were marked Valid (matching expected behavior) during local testing.',
+        id: 'Seluruh 28 skenario pengujian black-box manual yang didokumentasikan dalam laporan akademik tercatat Valid (sesuai perilaku yang diharapkan) selama pengujian lokal.',
+      },
+      journalSubmission: {
+        journal: 'INFORMASI (Jurnal Informatika dan Sistem Informasi)',
+        status: {
+          en: 'Submitted',
+          id: 'Dikirim (Submitted)',
+        },
+        note: {
+          en: 'Manuscript submitted via OJS (ojs.stmik-im.ac.id); currently awaiting editorial review (not yet accepted or published).',
+          id: 'Naskah telah dikirim melalui OJS (ojs.stmik-im.ac.id); saat ini menunggu proses peninjauan editorial (belum dinyatakan diterima atau terbit).',
+        },
+      },
+      schemaEvolutionNote: {
+        en: 'The initial UML design in the academic report planned a separate pembayaran table, whereas the verified Laravel migrations in NielTur/Inapin implement the 9 tables shown above (including ulasan and detail_pemesanan.id_pembayaran).',
+        id: 'Desain UML awal pada laporan akademik merencanakan tabel pembayaran terpisah, sedangkan migrasi Laravel terverifikasi di NielTur/Inapin mengimplementasikan 9 tabel di atas (termasuk ulasan dan detail_pemesanan.id_pembayaran).',
+      },
+    },
   },
 
   otherProjects: [
     {
       id: 'jasa-rumahan',
-      name: 'jasa-rumahan',
+      name: 'KlikBeres (jasa-rumahan)',
       category: {
-        en: 'Full-Stack Monorepo · Laravel & Flutter',
-        id: 'Monorepo Full-Stack · Laravel & Flutter',
+        en: 'Home-Services Marketplace · Laravel & Flutter',
+        id: 'Marketplace Jasa Rumahan · Laravel & Flutter',
       },
       status: {
         en: 'In Development',
         id: 'Tahap Pengembangan',
       },
       description: {
-        en: 'An active full-stack monorepo combining a Laravel backend with separate Flutter customer and service-partner (mitra) applications plus shared core packages for home services.',
-        id: 'Monorepo full-stack aktif yang menggabungkan backend Laravel dengan aplikasi Flutter terpisah untuk pelanggan dan mitra beserta paket inti bersama untuk layanan rumahan.',
+        en: 'A mobile home-cleaning and household-services marketplace (Android/iOS) uniting Customer, Mitra (service partner), and Web Admin inside one Laravel and Flutter monorepo.',
+        id: 'Marketplace mobile kebersihan rumah dan layanan rumah tangga (Android/iOS) yang menyatukan aplikasi Customer, Mitra, dan Admin Web dalam satu monorepo Laravel dan Flutter.',
       },
-      technologies: ['Laravel', 'PHP', 'MySQL', 'Flutter', 'Dart'],
+      technologies: ['Laravel', 'PHP', 'MySQL', 'Flutter', 'Dart', 'Midtrans'],
       highlights: [
         {
-          en: 'Structured Laravel backend directory with models, controllers, migrations, views, and tests.',
-          id: 'Direktori backend Laravel terstruktur berisi model, controller, migrasi, view, dan pengujian.',
+          en: '4 service categories (11 sub-services: house cleaning, lawn mowing, tree trimming, AC/electronics cleaning) with 1–3 services per order, Rumah/Apartemen property sizing, and 08:00–20:00 WIB scheduling.',
+          id: '4 kategori layanan (11 sub-layanan: bersih-bersih rumah, potong rumput, pangkas pohon, cuci AC/elektronik) dengan 1–3 layanan per pesanan, pilihan tipe Rumah/Apartemen, dan penjadwalan 08:00–20:00 WIB.',
         },
         {
-          en: 'Multi-app Flutter workspace: apps/customer_app, apps/mitra_app, and shared packages/core.',
-          id: 'Workspace Flutter multi-aplikasi: apps/customer_app, apps/mitra_app, dan paket bersama packages/core.',
+          en: 'Upfront Midtrans Payment Gateway checkout, automated Mitra matching (up to 3 attempts), and 4-stage live order tracking auto-refreshing every 10 seconds.',
+          id: 'Pembayaran di muka melalui Midtrans Payment Gateway, pencarian Mitra otomatis (maksimal 3 percobaan), dan pelacakan pesanan 4 tahap yang diperbarui otomatis setiap 10 detik.',
         },
         {
-          en: 'Repository includes architecture documentation and API specifications alongside ongoing commits.',
-          id: 'Repositori dilengkapi dokumentasi arsitektur dan spesifikasi API seiring pengembangan berjalan.',
+          en: 'Dedicated Mitra app with Online/Offline toggle, up to 5 active skills, timed incoming Paid order offers, Siap → OTW → Kerja → Selesai updates, and mandatory completion photo proof.',
+          id: 'Aplikasi Mitra khusus dengan tombol Online/Offline, hingga 5 keahlian aktif, tawaran pesanan masuk berstatus Paid dengan hitung mundur, pembaruan Siap → OTW → Kerja → Selesai, dan bukti foto penyelesaian wajib.',
+        },
+        {
+          en: 'Web Admin dashboard featuring KPI cards, 14-day bar, category doughnut, and 12-month trend charts, Excel (.xlsx) export, Mitra verification, and pricing/master-data CRUD.',
+          id: 'Dasbor Admin Web dilengkapi kartu KPI, grafik batang 14 hari, donat kategori, dan tren 12 bulan, ekspor Excel (.xlsx), verifikasi Mitra, serta CRUD harga dan master data.',
         },
       ],
       contribution: {
-        en: 'Public repository under github.com/NielTur currently in active development.',
-        id: 'Repositori publik di github.com/NielTur yang saat ini masih dalam tahap pengembangan aktif.',
+        en: 'Built as part of a 5-member UBSI academic team; public monorepo hosted under github.com/NielTur (currently listed as in development).',
+        id: 'Dibangun sebagai bagian dari tim akademik UBSI beranggotakan 5 orang; monorepo publik tersedia di github.com/NielTur (saat ini berstatus tahap pengembangan).',
       },
       repositoryUrl: 'https://github.com/NielTur/jasa-rumahan',
+      screenshots: [
+        {
+          id: 'klikberes-customer-home',
+          label: { en: 'Customer Home', id: 'Beranda Customer' },
+          caption: {
+            en: 'Customer mobile landing view featuring the promotional banner and four household service categories.',
+            id: 'Tampilan beranda mobile Customer yang menampilkan banner promo dan empat kategori layanan rumah tangga.',
+          },
+          imageUrl: 'images/klikberes/customer-home.jpg',
+          role: { en: 'Customer', id: 'Customer' },
+          orientation: 'portrait',
+        },
+        {
+          id: 'klikberes-customer-checkout',
+          label: { en: 'Order Checkout', id: 'Checkout Pesanan' },
+          caption: {
+            en: 'Service selection screen showing five house-cleaning items (pick 1–3) and Rumah/Apartemen property options.',
+            id: 'Layar pemilihan layanan yang menampilkan lima item Bersih-Bersih Rumah (pilih 1–3) serta opsi Rumah/Apartemen.',
+          },
+          imageUrl: 'images/klikberes/customer-checkout.jpg',
+          role: { en: 'Customer', id: 'Customer' },
+          orientation: 'portrait',
+        },
+        {
+          id: 'klikberes-customer-payment',
+          label: { en: 'Status & Midtrans Payment', id: 'Status & Pembayaran Midtrans' },
+          caption: {
+            en: 'Upfront payment prompt with the Bayar Sekarang (Midtrans) button and total order amount (Rp 175.000).',
+            id: 'Layar konfirmasi pembayaran di muka dengan tombol Bayar Sekarang (Midtrans) dan total pesanan (Rp 175.000).',
+          },
+          imageUrl: 'images/klikberes/customer-payment.jpg',
+          role: { en: 'Customer', id: 'Customer' },
+          orientation: 'portrait',
+        },
+        {
+          id: 'klikberes-customer-matching',
+          label: { en: 'Paid Status & Mitra Matching', id: 'Status Paid & Pencarian Mitra' },
+          caption: {
+            en: 'Post-payment waiting state (PAID) running automated Mitra matching (Sedang Mencari Mitra, max 3 attempts).',
+            id: 'Status pasca-pembayaran (PAID) yang menjalankan pencarian Mitra otomatis (Sedang Mencari Mitra, maksimal 3 percobaan).',
+          },
+          imageUrl: 'images/klikberes/customer-matching.jpg',
+          role: { en: 'Customer', id: 'Customer' },
+          orientation: 'portrait',
+        },
+        {
+          id: 'klikberes-customer-tracking',
+          label: { en: 'Live Order Tracking', id: 'Lacak Pesanan' },
+          caption: {
+            en: 'Four-stage order tracker (Bayar → Mitra → Kerja → Selesai) that refreshes status automatically every 10 seconds.',
+            id: 'Pelacak pesanan empat tahap (Bayar → Mitra → Kerja → Selesai) yang memperbarui status otomatis setiap 10 detik.',
+          },
+          imageUrl: 'images/klikberes/customer-tracking.jpg',
+          role: { en: 'Customer', id: 'Customer' },
+          orientation: 'portrait',
+        },
+        {
+          id: 'klikberes-mitra-home',
+          label: { en: 'Mitra Home', id: 'Beranda Mitra' },
+          caption: {
+            en: 'Service partner dashboard featuring the Online toggle, completed job count, monthly earnings, and active skills.',
+            id: 'Dasbor mitra layanan yang menampilkan tombol Online, jumlah pekerjaan selesai, pendapatan bulanan, dan keahlian aktif.',
+          },
+          imageUrl: 'images/klikberes/mitra-home.jpg',
+          role: { en: 'Mitra', id: 'Mitra' },
+          orientation: 'portrait',
+        },
+        {
+          id: 'klikberes-mitra-offer',
+          label: { en: 'Incoming Order Offer', id: 'Tawaran Pesanan Masuk' },
+          caption: {
+            en: 'Timed incoming Paid order offer (00:54 countdown shown) with Tolak and Terima Order actions.',
+            id: 'Tawaran pesanan masuk berstatus Paid dengan hitung mundur (00:54) serta tombol Tolak dan Terima Order.',
+          },
+          imageUrl: 'images/klikberes/mitra-offer.jpg',
+          role: { en: 'Mitra', id: 'Mitra' },
+          orientation: 'portrait',
+        },
+        {
+          id: 'klikberes-mitra-task',
+          label: { en: 'Mitra Task Details', id: 'Detail Tugas Mitra' },
+          caption: {
+            en: 'Active job view supporting Siap → OTW → Kerja → Selesai status transitions plus Telepon and Chat actions.',
+            id: 'Tampilan tugas aktif dengan transisi status Siap → OTW → Kerja → Selesai serta tombol Telepon dan Chat.',
+          },
+          imageUrl: 'images/klikberes/mitra-task.jpg',
+          role: { en: 'Mitra', id: 'Mitra' },
+          orientation: 'portrait',
+        },
+        {
+          id: 'klikberes-mitra-proof',
+          label: { en: 'Completion Photo Proof', id: 'Laporan Foto Penyelesaian' },
+          caption: {
+            en: 'Work completion submission screen allowing gallery or camera photo upload with an optional note.',
+            id: 'Layar pengiriman laporan penyelesaian pekerjaan dengan unggah foto dari galeri atau kamera serta catatan opsional.',
+          },
+          imageUrl: 'images/klikberes/mitra-proof.jpg',
+          role: { en: 'Mitra', id: 'Mitra' },
+          orientation: 'portrait',
+        },
+        {
+          id: 'klikberes-admin-dashboard',
+          label: { en: 'Web Admin Dashboard', id: 'Dashboard Admin Web' },
+          caption: {
+            en: 'Web administration panel with four KPI cards, 14-day bar chart, category doughnut, 12-month trend line, and Excel (.xlsx) export.',
+            id: 'Panel administrasi web dengan empat kartu KPI, grafik batang 14 hari, donat kategori, tren 12 bulan, dan ekspor Excel (.xlsx).',
+          },
+          imageUrl: 'images/klikberes/admin-dashboard.jpg',
+          role: { en: 'Admin', id: 'Admin' },
+          orientation: 'landscape',
+        },
+      ],
+      galleryNotice: {
+        en: 'Screenshots are taken from the KlikBeres user manual using dummy test data. The login flow uses the JasaRumahan label matching the GitHub repository, no public deployment is currently active, and dense account/order tables containing test phone numbers are omitted for privacy.',
+        id: 'Tangkapan layar diambil dari buku panduan pengguna KlikBeres menggunakan data uji dummy. Layar masuk memakai label JasaRumahan sesuai repositori GitHub, belum ada deployment publik yang aktif, dan tabel akun/pesanan yang memuat nomor telepon uji tidak ditampilkan demi privasi.',
+      },
     },
     {
       id: 'portofolio',
