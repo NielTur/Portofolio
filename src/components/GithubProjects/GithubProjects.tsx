@@ -682,9 +682,13 @@ export function GithubProjects({ username }: GithubProjectsProps) {
                 const isInapin =
                   project.id.toLowerCase() === 'inapin' ||
                   project.name.toLowerCase() === 'inapin';
-                const liveHref = !isInapin
-                  ? getSafeHttpUrl(project.liveUrl)
-                  : null;
+                const isKlikBeres =
+                  project.id.toLowerCase() === 'jasa-rumahan' ||
+                  project.id.toLowerCase() === 'klikberes';
+                const liveHref =
+                  !isInapin && !isKlikBeres
+                    ? getSafeHttpUrl(project.liveUrl)
+                    : null;
                 const statusLower = project.status.en.toLowerCase();
                 const isLiveStatus =
                   statusLower === 'live' || statusLower.includes('deployed');
@@ -718,7 +722,14 @@ export function GithubProjects({ username }: GithubProjectsProps) {
                     </div>
 
                     <h4 className="gp-curated-card__name">
-                      {repoHref ? (
+                      {project.caseStudyRoute ? (
+                        <RouteLink
+                          to={project.caseStudyRoute}
+                          className="gp-card-title-link"
+                        >
+                          {project.name}
+                        </RouteLink>
+                      ) : repoHref ? (
                         <a
                           href={repoHref}
                           target="_blank"
@@ -838,7 +849,11 @@ export function GithubProjects({ username }: GithubProjectsProps) {
                       {populatedShots.length > 0 && (
                         <button
                           type="button"
-                          className="gp-btn gp-btn--primary gp-btn--sm"
+                          className={`gp-btn ${
+                            project.caseStudyRoute
+                              ? 'gp-btn--secondary'
+                              : 'gp-btn--primary'
+                          } gp-btn--sm`}
                           onClick={(e) =>
                             openProjectGallery(project, 0, e.currentTarget)
                           }
@@ -1052,12 +1067,15 @@ export function GithubProjects({ username }: GithubProjectsProps) {
             <div className="gp-repo-grid">
               {filteredRepos.map((repo, idx) => {
                 const repoHref = getSafeHttpUrl(repo.htmlUrl);
-                const isInapin = repo.name.trim().toLowerCase() === 'inapin';
+                const repoLower = repo.name.trim().toLowerCase();
+                const isInapin = repoLower === 'inapin';
+                const isKlikBeres = repoLower === 'jasa-rumahan';
                 const overrideUrl =
                   portfolioConfig.repoHomepageOverrides?.[repo.name];
-                const liveHref = !isInapin
-                  ? getSafeHttpUrl(overrideUrl ?? repo.homepage)
-                  : null;
+                const liveHref =
+                  !isInapin && !isKlikBeres
+                    ? getSafeHttpUrl(overrideUrl ?? repo.homepage)
+                    : null;
                 const descText = repo.description
                   ? pick(repo.description).trim()
                   : '';
@@ -1170,6 +1188,17 @@ export function GithubProjects({ username }: GithubProjectsProps) {
                       {isInapin && (
                         <RouteLink
                           to="/projects/inapin"
+                          className="gp-btn gp-btn--primary gp-btn--sm"
+                        >
+                          <span>
+                            {pick({ en: 'Case Study', id: 'Studi Kasus' })}
+                            <ArrowRightIcon size={14} />
+                          </span>
+                        </RouteLink>
+                      )}
+                      {isKlikBeres && (
+                        <RouteLink
+                          to="/projects/klikberes"
                           className="gp-btn gp-btn--primary gp-btn--sm"
                         >
                           <span>

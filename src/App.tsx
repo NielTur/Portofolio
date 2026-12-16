@@ -18,11 +18,39 @@ const InapinCaseStudyPage = lazy(
   () => import('./pages/InapinCaseStudy/InapinCaseStudyPage'),
 );
 
+const KlikBeresCaseStudyPage = lazy(
+  () => import('./pages/KlikBeresCaseStudy/KlikBeresCaseStudyPage'),
+);
+
 function setMetaTag(selector: string, attribute: string, value: string): void {
   const el = document.querySelector<HTMLMetaElement | HTMLLinkElement>(selector);
   if (el) {
     el.setAttribute(attribute, value);
   }
+}
+
+function RouteLoadingSkeleton({ label }: { label: string }) {
+  return (
+    <section className="route-skeleton" role="status" aria-live="polite" aria-label={label}>
+      <div className="p-container route-skeleton__inner">
+        <span className="sr-only">{label}</span>
+        <div className="route-skeleton__bar route-skeleton__bar--eyebrow" />
+        <div className="route-skeleton__bar route-skeleton__bar--title" />
+        <div className="route-skeleton__bar route-skeleton__bar--subtitle" />
+        <div className="route-skeleton__bar route-skeleton__bar--subtitle-short" />
+        <div className="route-skeleton__stats">
+          <div className="route-skeleton__card route-skeleton__card--stat" />
+          <div className="route-skeleton__card route-skeleton__card--stat" />
+          <div className="route-skeleton__card route-skeleton__card--stat" />
+          <div className="route-skeleton__card route-skeleton__card--stat" />
+        </div>
+        <div className="route-skeleton__grid">
+          <div className="route-skeleton__card route-skeleton__card--body" />
+          <div className="route-skeleton__card route-skeleton__card--body" />
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function HomePage() {
@@ -68,20 +96,73 @@ function PortfolioShell() {
   const normalizedPath = pathname.toLowerCase();
   const isHome = normalizedPath === '/';
   const isInapin = normalizedPath === '/projects/inapin';
+  const isKlikBeres = normalizedPath === '/projects/klikberes';
+
+  useEffect(() => {
+    const curtain = document.getElementById('app-boot-curtain');
+    if (!curtain) return;
+
+    let raf1 = 0;
+    let raf2 = 0;
+    let fallbackTimer = 0;
+    let removed = false;
+
+    const removeCurtain = () => {
+      if (removed) return;
+      removed = true;
+      window.clearTimeout(fallbackTimer);
+      curtain.removeEventListener('transitionend', handleTransitionEnd);
+      curtain.remove();
+    };
+
+    const handleTransitionEnd = (event: TransitionEvent) => {
+      if (event.target === curtain) {
+        removeCurtain();
+      }
+    };
+
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      removeCurtain();
+      return;
+    }
+
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        curtain.addEventListener('transitionend', handleTransitionEnd);
+        curtain.classList.add('is-leaving');
+        fallbackTimer = window.setTimeout(removeCurtain, 550);
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+      window.clearTimeout(fallbackTimer);
+      curtain.removeEventListener('transitionend', handleTransitionEnd);
+    };
+  }, []);
 
   useEffect(() => {
     const baseUrl = portfolioConfig.siteUrl.replace(/\/+$/, '');
     const title = isInapin
       ? 'INAPIN Case Study | Dhaniel Faturahman'
-      : isHome
-        ? portfolioConfig.siteTitle
-        : '404 | Dhaniel Faturahman';
+      : isKlikBeres
+        ? 'KlikBeres Case Study | Dhaniel Faturahman'
+        : isHome
+          ? portfolioConfig.siteTitle
+          : '404 | Dhaniel Faturahman';
 
     const description = isInapin
       ? 'Technical case study of INAPIN — a multi-role Laravel 10 and MySQL villa reservation web platform with Midtrans Snap integration, built by Dhaniel Faturahman.'
-      : portfolioConfig.siteDescription;
+      : isKlikBeres
+        ? 'Technical case study of KlikBeres (jasa-rumahan) — a Laravel 10 and Flutter home-services marketplace monorepo with pay-first Midtrans Snap checkout, sequential Mitra matching, and Web Admin analytics.'
+        : portfolioConfig.siteDescription;
 
-    const canonicalUrl = isInapin ? `${baseUrl}/projects/inapin` : `${baseUrl}/`;
+    const canonicalUrl = isInapin
+      ? `${baseUrl}/projects/inapin`
+      : isKlikBeres
+        ? `${baseUrl}/projects/klikberes`
+        : `${baseUrl}/`;
 
     document.title = title;
     setMetaTag('meta[name="description"]', 'content', description);
@@ -91,7 +172,7 @@ function PortfolioShell() {
     setMetaTag('meta[name="twitter:title"]', 'content', title);
     setMetaTag('meta[name="twitter:description"]', 'content', description);
     setMetaTag('link[rel="canonical"]', 'href', canonicalUrl);
-  }, [isHome, isInapin]);
+  }, [isHome, isInapin, isKlikBeres]);
 
   return (
     <>
@@ -100,21 +181,39 @@ function PortfolioShell() {
       </a>
       <Navbar />
       <main id="main-content">
-        {isHome ? (
-          <HomePage />
-        ) : isInapin ? (
-          <Suspense
-            fallback={
-              <div className="route-fallback" role="status" aria-live="polite">
-                {locale === 'id' ? 'Memuat studi kasus INAPIN…' : 'Loading INAPIN case study…'}
-              </div>
-            }
-          >
-            <InapinCaseStudyPage />
-          </Suspense>
-        ) : (
-          <NotFoundPage />
-        )}
+        <div key={normalizedPath} className="route-stage">
+          {isHome ? (
+            <HomePage />
+          ) : isInapin ? (
+            <Suspense
+              fallback={
+                <RouteLoadingSkeleton
+                  label={
+                    locale === 'id' ? 'Memuat studi kasus INAPIN…' : 'Loading INAPIN case study…'
+                  }
+                />
+              }
+            >
+              <InapinCaseStudyPage />
+            </Suspense>
+          ) : isKlikBeres ? (
+            <Suspense
+              fallback={
+                <RouteLoadingSkeleton
+                  label={
+                    locale === 'id'
+                      ? 'Memuat studi kasus KlikBeres…'
+                      : 'Loading KlikBeres case study…'
+                  }
+                />
+              }
+            >
+              <KlikBeresCaseStudyPage />
+            </Suspense>
+          ) : (
+            <NotFoundPage />
+          )}
+        </div>
       </main>
       <Footer />
     </>

@@ -764,8 +764,14 @@
 .gp-card-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem;
+  align-items: center;
+  gap: 0.55rem 0.65rem;
   margin-top: auto;
+  min-width: 0;
+}
+
+.gp-card-actions .gp-btn {
+  max-width: 100%;
 }
 
 /* Curated Project Thumbnail Preview Strip */
@@ -2038,6 +2044,18 @@
   .gp-featured__actions .gp-btn,
   .gp-cta-banner .gp-btn {
     width: 100%;
+  }
+
+  .gp-curated-card .gp-card-actions {
+    gap: 0.5rem;
+  }
+
+  .gp-curated-card .gp-card-actions .gp-btn--primary {
+    flex: 1 0 100%;
+  }
+
+  .gp-curated-card .gp-card-actions .gp-btn--secondary {
+    flex: 1 1 auto;
   }
 
   .gp-btn {

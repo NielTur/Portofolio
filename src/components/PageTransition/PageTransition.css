@@ -1,0 +1,158 @@
+/* GPU-safe cross-route page transitions (transform: translate3d + opacity ONLY).
+ * Zero blur(), zero backdrop-filter, zero box-shadow animation. */
+
+.pt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.pt-overlay[data-transition-phase='entering'],
+.pt-overlay[data-transition-phase='covered'] {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.pt-overlay[data-transition-phase='exiting'] {
+  visibility: visible;
+  pointer-events: none;
+}
+
+/* --- Shape tier: 2 skewed geometric ribbons (leading slash + primary veil) --- */
+.pt-ribbon {
+  position: absolute;
+  top: -2vh;
+  bottom: -2vh;
+  /* Wide enough that skewX(-12deg) never exposes a diagonal gap even on 360x800 portrait. */
+  left: -30vh;
+  width: calc(100vw + 60vh);
+  transform-origin: center center;
+  transform: translate3d(115%, 0, 0) skewX(-12deg);
+  will-change: transform;
+}
+
+.pt-ribbon--accent {
+  background: linear-gradient(90deg, #00d9ff 0%, #176bff 22%, #0d3491 100%);
+  z-index: 1;
+}
+
+.pt-ribbon--veil {
+  background: #050b1a;
+  z-index: 2;
+  border-left: 3px solid #00d9ff;
+}
+
+[data-theme='light'] .pt-ribbon--veil {
+  background: #ffffff;
+  border-left: 3px solid #176bff;
+}
+
+.pt-overlay[data-transition-phase='entering'] .pt-ribbon--accent {
+  animation: pt-slash-in 175ms cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+.pt-overlay[data-transition-phase='entering'] .pt-ribbon--veil {
+  animation: pt-veil-in 190ms cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+.pt-overlay[data-transition-phase='covered'] .pt-ribbon--accent,
+.pt-overlay[data-transition-phase='covered'] .pt-ribbon--veil {
+  transform: translate3d(0, 0, 0) skewX(-12deg);
+}
+
+.pt-overlay[data-transition-phase='exiting'] .pt-ribbon--veil {
+  animation: pt-veil-out 220ms cubic-bezier(0.65, 0, 0.25, 1) forwards;
+}
+
+.pt-overlay[data-transition-phase='exiting'] .pt-ribbon--accent {
+  animation: pt-slash-out 250ms cubic-bezier(0.65, 0, 0.25, 1) forwards;
+}
+
+@keyframes pt-slash-in {
+  from {
+    transform: translate3d(112%, 0, 0) skewX(-12deg);
+  }
+  to {
+    transform: translate3d(-4%, 0, 0) skewX(-12deg);
+  }
+}
+
+@keyframes pt-veil-in {
+  from {
+    transform: translate3d(118%, 0, 0) skewX(-12deg);
+  }
+  to {
+    transform: translate3d(0, 0, 0) skewX(-12deg);
+  }
+}
+
+@keyframes pt-veil-out {
+  from {
+    transform: translate3d(0, 0, 0) skewX(-12deg);
+  }
+  to {
+    transform: translate3d(-115%, 0, 0) skewX(-12deg);
+  }
+}
+
+@keyframes pt-slash-out {
+  from {
+    transform: translate3d(-2%, 0, 0) skewX(-12deg);
+  }
+  to {
+    transform: translate3d(-118%, 0, 0) skewX(-12deg);
+  }
+}
+
+/* --- Fade tier: single lightweight opacity veil for low-RAM / Save-Data devices --- */
+.pt-fade-veil {
+  position: absolute;
+  inset: 0;
+  background: #050b1a;
+  opacity: 0;
+  will-change: opacity;
+}
+
+[data-theme='light'] .pt-fade-veil {
+  background: #ffffff;
+}
+
+.pt-overlay[data-transition-phase='entering'] .pt-fade-veil {
+  animation: pt-fade-in 110ms ease-out forwards;
+}
+
+.pt-overlay[data-transition-phase='covered'] .pt-fade-veil {
+  opacity: 1;
+}
+
+.pt-overlay[data-transition-phase='exiting'] .pt-fade-veil {
+  animation: pt-fade-out 150ms ease-in forwards;
+}
+
+@keyframes pt-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pt-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-overlay {
+    display: none !important;
+  }
+}

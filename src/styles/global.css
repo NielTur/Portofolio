@@ -244,19 +244,115 @@ a {
   transform: translateY(0);
 }
 
-/* Lazy route loading fallback */
-.route-fallback {
-  min-height: 60vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6rem 1.5rem;
+/* Subtle GPU-safe route entrance (transform + opacity only) */
+.route-stage {
+  animation: route-stage-enter 220ms var(--ease-snappy) backwards;
+}
+
+@keyframes route-stage-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Styled lazy route skeleton (opacity pulse ONLY — zero blur or background-position repaint) */
+.route-skeleton {
+  min-height: 72vh;
+  padding-top: calc(var(--nav-height) + 3.5rem);
+  padding-bottom: 4.5rem;
   background: var(--bg-page);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 0.92rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+}
+
+.route-skeleton__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.route-skeleton__bar,
+.route-skeleton__card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  animation: route-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+[data-theme='light'] .route-skeleton__bar,
+[data-theme='light'] .route-skeleton__card {
+  background: var(--bg-card-elevated);
+}
+
+.route-skeleton__bar--eyebrow {
+  width: 180px;
+  max-width: 60%;
+  height: 22px;
+  transform: skewX(-12deg);
+}
+
+.route-skeleton__bar--title {
+  width: 520px;
+  max-width: 92%;
+  height: 52px;
+}
+
+.route-skeleton__bar--subtitle {
+  width: 640px;
+  max-width: 100%;
+  height: 18px;
+}
+
+.route-skeleton__bar--subtitle-short {
+  width: 420px;
+  max-width: 78%;
+  height: 18px;
+}
+
+.route-skeleton__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.route-skeleton__card--stat {
+  height: 82px;
+}
+
+.route-skeleton__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.route-skeleton__card--body {
+  height: 240px;
+  border-radius: var(--radius-card);
+}
+
+@keyframes route-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@media (max-width: 768px) {
+  .route-skeleton__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .route-skeleton__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .route-not-found {
@@ -302,9 +398,11 @@ a {
     scroll-behavior: auto;
   }
 
-  .reveal {
+  .reveal,
+  .route-stage {
     opacity: 1;
     transform: none;
+    animation: none !important;
   }
 
   *,

@@ -10,6 +10,10 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
+import {
+  PageTransition,
+  type TransitionController,
+} from '../components/PageTransition/PageTransition';
 
 interface RouterContextValue {
   pathname: string;
@@ -52,7 +56,7 @@ function buildBrowserHref(appPath: string, hash?: string): string {
   return `${pathPart}${hashPart}`;
 }
 
-function scrollElementIntoView(sectionId: string): boolean {
+function scrollElementIntoView(sectionId: string, requestedBehavior: ScrollBehavior): boolean {
   const cleanId = sectionId.replace(/^#/, '');
   if (!cleanId) return false;
   const target = document.getElementById(cleanId);
@@ -60,21 +64,40 @@ function scrollElementIntoView(sectionId: string): boolean {
   const prefersReduced =
     typeof window !== 'undefined' &&
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+  const behavior: ScrollBehavior =
+    requestedBehavior === 'auto' || prefersReduced ? 'auto' : 'smooth';
+  target.scrollIntoView({ behavior, block: 'start' });
   return true;
 }
 
 export function RouterProvider({ children }: { children: ReactNode }) {
   const [pathname, setPathname] = useState<string>(readAppPathname);
   const pendingSectionRef = useRef<string | null>(null);
+  const pendingScrollBehaviorRef = useRef<ScrollBehavior>('smooth');
+  const transitionRef = useRef<TransitionController | null>(null);
+
+  const registerTransition = useCallback((controller: TransitionController | null) => {
+    transitionRef.current = controller;
+  }, []);
+
+  const runCrossRoute = useCallback((commit: () => void) => {
+    if (transitionRef.current) {
+      transitionRef.current.run(commit);
+    } else {
+      commit();
+    }
+  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
+      // Skip overlay on browser back/forward so native swipe/history feels instant.
+      transitionRef.current?.cancel();
       const next = readAppPathname();
       setPathname(next);
       const hash = window.location.hash.replace(/^#/, '');
       if (next === '/' && hash) {
         pendingSectionRef.current = hash;
+        pendingScrollBehaviorRef.current = 'auto';
       } else {
         pendingSectionRef.current = null;
         window.scrollTo({ top: 0, behavior: 'auto' });
@@ -89,12 +112,14 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     if (pathname !== '/') return;
     const targetId = pendingSectionRef.current || window.location.hash.replace(/^#/, '');
     if (!targetId) return;
+    const behavior = pendingSectionRef.current ? pendingScrollBehaviorRef.current : 'auto';
 
     let attempts = 0;
     let frameId = 0;
     const tryScroll = () => {
-      if (scrollElementIntoView(targetId)) {
+      if (scrollElementIntoView(targetId, behavior)) {
         pendingSectionRef.current = null;
+        pendingScrollBehaviorRef.current = 'smooth';
         return;
       }
       attempts += 1;
@@ -106,30 +131,44 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     return () => window.cancelAnimationFrame(frameId);
   }, [pathname]);
 
-  const navigateToSection = useCallback((sectionId: string) => {
-    const cleanId = sectionId.replace(/^#/, '');
-    if (!cleanId) return;
+  const navigateToSection = useCallback(
+    (sectionId: string) => {
+      const cleanId = sectionId.replace(/^#/, '');
+      if (!cleanId) return;
 
-    const current = readAppPathname();
-    const targetHref = buildBrowserHref('/', cleanId);
+      const current = readAppPathname();
+      const targetHref = buildBrowserHref('/', cleanId);
 
-    if (current === '/') {
-      window.history.replaceState(null, '', targetHref);
-      if (cleanId === 'hero') {
-        const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+      if (current === '/') {
+        // Same-page hash scroll: cancel any pending cross-route transition and scroll smoothly.
+        transitionRef.current?.cancel();
+        window.history.replaceState(null, '', targetHref);
+        if (cleanId === 'hero') {
+          const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+          return;
+        }
+        if (!scrollElementIntoView(cleanId, 'smooth')) {
+          pendingSectionRef.current = cleanId;
+          pendingScrollBehaviorRef.current = 'smooth';
+        }
         return;
       }
-      if (!scrollElementIntoView(cleanId)) {
-        pendingSectionRef.current = cleanId;
-      }
-      return;
-    }
 
-    pendingSectionRef.current = cleanId;
-    window.history.pushState(null, '', targetHref);
-    setPathname('/');
-  }, []);
+      // Cross-route section navigation: jump instantaneously under the transition veil.
+      runCrossRoute(() => {
+        pendingSectionRef.current = cleanId;
+        pendingScrollBehaviorRef.current = 'auto';
+        window.history.pushState(null, '', targetHref);
+        setPathname('/');
+        if (cleanId === 'hero') {
+          pendingSectionRef.current = null;
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      });
+    },
+    [runCrossRoute],
+  );
 
   const navigate = useCallback(
     (to: string) => {
@@ -157,16 +196,27 @@ export function RouterProvider({ children }: { children: ReactNode }) {
 
       const current = readAppPathname();
       const targetHref = buildBrowserHref(nextPath, hash || undefined);
-      pendingSectionRef.current = null;
 
-      if (nextPath !== current || window.location.hash) {
-        window.history.pushState(null, '', targetHref);
+      if (nextPath.toLowerCase() === current.toLowerCase()) {
+        transitionRef.current?.cancel();
+        pendingSectionRef.current = null;
+        if (window.location.hash) {
+          window.history.replaceState(null, '', targetHref);
+        }
+        const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+        return;
       }
 
-      setPathname(nextPath);
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      runCrossRoute(() => {
+        pendingSectionRef.current = null;
+        pendingScrollBehaviorRef.current = 'auto';
+        window.history.pushState(null, '', targetHref);
+        setPathname(nextPath);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      });
     },
-    [navigateToSection],
+    [navigateToSection, runCrossRoute],
   );
 
   const value = useMemo<RouterContextValue>(
@@ -178,7 +228,12 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     [pathname, navigate, navigateToSection],
   );
 
-  return <RouterContext.Provider value={value}>{children}</RouterContext.Provider>;
+  return (
+    <RouterContext.Provider value={value}>
+      {children}
+      <PageTransition onRegister={registerTransition} />
+    </RouterContext.Provider>
+  );
 }
 
 export function useRouter(): RouterContextValue {

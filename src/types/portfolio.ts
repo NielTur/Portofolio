@@ -171,6 +171,86 @@ export interface InapinCaseStudy {
   verification?: InapinVerificationSummary;
 }
 
+export interface MonorepoPackageItem {
+  path: string;
+  label: LocalizedText;
+  runtime: string;
+  fileSummary: LocalizedText;
+  highlights: LocalizedText[];
+}
+
+export interface StateMachineNode {
+  id: string;
+  label: string;
+  phase: 'entry' | 'payment' | 'matching' | 'active' | 'terminal' | 'cancelled';
+  caption: LocalizedText;
+}
+
+export interface ScheduledCommandItem {
+  command: string;
+  cadence: LocalizedText;
+  purpose: LocalizedText;
+}
+
+export interface SchemaDomainGroup {
+  id: 'identity' | 'catalog' | 'orders' | 'payments';
+  title: LocalizedText;
+  summary: LocalizedText;
+  tables: {
+    name: string;
+    role: LocalizedText;
+    keyNotes: string;
+  }[];
+}
+
+export interface EvolutionComparisonItem {
+  topic: LocalizedText;
+  inapin: LocalizedText;
+  klikberes: LocalizedText;
+}
+
+export interface KlikBeresCaseStudy {
+  slug: 'klikberes';
+  title: string;
+  subtitle: LocalizedText;
+  status: LocalizedText;
+  category: LocalizedText;
+  repositoryUrl: string;
+  period: LocalizedText;
+  role: LocalizedText;
+  academicContext: LocalizedText;
+  summary: LocalizedText;
+  overview: LocalizedText[];
+  background: LocalizedText[];
+  stack: { group: LocalizedText; items: string[] }[];
+  monorepo: MonorepoPackageItem[];
+  features: { title: LocalizedText; description: LocalizedText; roleScope: LocalizedText }[];
+  orderStates: StateMachineNode[];
+  paymentStatuses: string[];
+  marketplaceRules: { key: string; value: string; label: LocalizedText }[];
+  contribution: {
+    summary: LocalizedText;
+    highlights: LocalizedText[];
+    contextNote: LocalizedText;
+  };
+  evolutionFromInapin: EvolutionComparisonItem[];
+  architectureStats: { label: LocalizedText; value: string }[];
+  technicalHighlights: LocalizedText[];
+  scheduledCommands: ScheduledCommandItem[];
+  testSuiteSummary: {
+    backendFeatureFiles: number;
+    backendTestMethods: number;
+    flutterTestFiles: number;
+    note: LocalizedText;
+    groups: { area: string; details: LocalizedText }[];
+  };
+  schemaDomains: SchemaDomainGroup[];
+  schemaNote: LocalizedText;
+  engineeringReflections: LocalizedText[];
+  screenshots: ProjectScreenshotSlot[];
+  galleryNotice: LocalizedText;
+}
+
 export interface CuratedProject {
   id: string;
   name: string;
@@ -262,6 +342,7 @@ export interface PortfolioConfig {
   bio: BioConfig;
   skills: SkillItem[];
   inapinCaseStudy: InapinCaseStudy;
+  klikBeresCaseStudy: KlikBeresCaseStudy;
   otherProjects: CuratedProject[];
   experience: ExperienceItem[];
   certificates: CertificateItem[];
