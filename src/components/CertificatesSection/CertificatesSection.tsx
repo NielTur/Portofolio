@@ -1,14 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { portfolioConfig } from '../../data/portfolio.config';
 import { useLanguage } from '../../context/LanguageContext';
-import { useRouter } from '../../context/RouterContext';
 import { useReveal } from '../../hooks/useReveal';
 import { assetUrl } from '../../utils/assets';
 import {
-  ArrowRightIcon,
   CheckIcon,
-  ChevronDownIcon,
   CloseIcon,
   CopyIcon,
   ExternalLinkIcon,
@@ -20,10 +17,6 @@ import type {
 } from '../../types/portfolio';
 import './CertificatesSection.css';
 
-type FilterValue = 'all' | CertificateCategory;
-
-const INITIAL_VISIBLE_ALL = 6;
-
 const FOCUSABLE_SELECTOR = [
   'a[href]',
   'button:not([disabled])',
@@ -33,21 +26,12 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(', ');
 
-const CATEGORY_ORDER: CertificateCategory[] = [
-  'ai',
-  'backend',
-  'hki',
-  'security',
-  'seminar',
-];
-
-const CATEGORY_LABELS: Record<FilterValue, LocalizedText> = {
-  all: { en: 'ALL', id: 'SEMUA' },
+const CATEGORY_LABELS: Record<CertificateCategory, LocalizedText> = {
   ai: { en: 'AI & LLM', id: 'AI & LLM' },
-  backend: { en: 'BACKEND & DB', id: 'BACKEND & DB' },
-  hki: { en: 'COPYRIGHT (HKI)', id: 'HKI / HAK CIPTA' },
-  security: { en: 'IT & SECURITY', id: 'IT & KEAMANAN' },
-  seminar: { en: 'SEMINARS & RESEARCH', id: 'SEMINAR & RISET' },
+  backend: { en: 'Database & SQL', id: 'Basis Data & SQL' },
+  hki: { en: 'Copyright (HKI)', id: 'HKI / Hak Cipta' },
+  security: { en: 'IT & Security', id: 'IT & Keamanan' },
+  seminar: { en: 'Seminar', id: 'Seminar' },
 };
 
 const CATEGORY_CODES: Record<CertificateCategory, string> = {
@@ -62,11 +46,6 @@ function cleanUrl(url?: string): string | null {
   if (!url) return null;
   const trimmed = url.trim();
   return trimmed.length > 0 ? trimmed : null;
-}
-
-function isImageDocumentUrl(url: string | null): boolean {
-  if (!url) return false;
-  return /\.(png|jpe?g|webp)(\?.*)?$/i.test(url);
 }
 
 function copyToClipboard(text: string): Promise<boolean> {
@@ -99,246 +78,74 @@ function fallbackCopyText(text: string): boolean {
   }
 }
 
-function CategorySealIcon({ category }: { category: CertificateCategory }) {
-  return (
-    <svg
-      className="cert-seal-svg"
-      viewBox="0 0 56 56"
-      width="56"
-      height="56"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <polygon
-        points="28,2 34,9 43,7 45,16 53,21 49,29 53,37 45,42 43,51 34,49 28,55 22,49 13,51 11,42 3,37 7,29 3,21 11,16 13,7 22,9"
-        className="cert-seal-outer"
-      />
-      <polygon
-        points="28,7 48,18 48,38 28,49 8,38 8,18"
-        className="cert-seal-inner"
-      />
-      <polygon
-        points="28,10 45,19.5 45,36.5 28,46 11,36.5 11,19.5"
-        className="cert-seal-ring"
-      />
-      {category === 'ai' && (
-        <g className="cert-seal-glyph">
-          <path d="M28 16.5v4.2M28 35.3v4.2M16.5 28h4.2M35.3 28h4.2" />
-          <polygon points="28,20.8 34.4,28 28,35.2 21.6,28" />
-          <circle cx="28" cy="28" r="2.1" fill="#00D9FF" stroke="none" />
-        </g>
-      )}
-      {category === 'backend' && (
-        <g className="cert-seal-glyph">
-          <ellipse cx="28" cy="20.5" rx="9.5" ry="3.2" />
-          <path d="M18.5 20.5v7.2c0 1.8 4.25 3.2 9.5 3.2s9.5-1.4 9.5-3.2v-7.2" />
-          <path d="M18.5 27.7v7.2c0 1.8 4.25 3.2 9.5 3.2s9.5-1.4 9.5-3.2v-7.2" />
-          <circle cx="22.5" cy="24.5" r="1.15" fill="#00D9FF" stroke="none" />
-          <circle cx="22.5" cy="31.8" r="1.15" fill="#00D9FF" stroke="none" />
-        </g>
-      )}
-      {category === 'hki' && (
-        <g className="cert-seal-glyph">
-          <path d="M28 16.5 37.5 20v7.5c0 5.8-4 10-9.5 11.8-5.5-1.8-9.5-6-9.5-11.8V20L28 16.5Z" />
-          <path d="M24.2 22.8h7.6M28 22.8v10.2" />
-          <polygon
-            points="28,24.8 29.4,27.5 32.3,27.9 30.1,29.9 30.7,32.7 28,31.3 25.3,32.7 25.9,29.9 23.7,27.9 26.6,27.5"
-            fill="#FBBF24"
-            stroke="none"
-          />
-        </g>
-      )}
-      {category === 'security' && (
-        <g className="cert-seal-glyph">
-          <path d="M28 17.5 37 21v7c0 5.4-3.7 9.4-9 11-5.3-1.6-9-5.6-9-11v-7l9-3.5Z" />
-          <path d="m24.5 28 2.4 2.4 4.8-5" />
-        </g>
-      )}
-      {category === 'seminar' && (
-        <g className="cert-seal-glyph">
-          <path d="M18 22.5 28 17.5l10 5-10 5-10-5Z" />
-          <path d="M21.5 25.2v6.6c0 1.8 3 3.4 6.5 3.4s6.5-1.6 6.5-3.4v-6.6" />
-          <path d="M38 22.5v7.5" />
-          <circle cx="38" cy="31.4" r="1.4" fill="#00D9FF" stroke="none" />
-        </g>
-      )}
-    </svg>
-  );
-}
-
-function ComingSoonSealIcon() {
-  return (
-    <svg
-      className="certs-coming-soon__svg"
-      viewBox="0 0 88 88"
-      width="88"
-      height="88"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <polygon
-        points="44,3 53,13 67,10 70,24 83,31 77,44 83,57 70,64 67,78 53,75 44,85 35,75 21,78 18,64 5,57 11,44 5,31 18,24 21,10 35,13"
-        className="certs-coming-soon__seal-outer"
-      />
-      <polygon
-        points="44,11 73,27.5 73,60.5 44,77 15,60.5 15,27.5"
-        className="certs-coming-soon__seal-inner"
-      />
-      <polygon
-        points="44,16 68,29.5 68,58.5 44,72 20,58.5 20,29.5"
-        className="certs-coming-soon__seal-ring"
-      />
-      <path
-        d="M34 30h20M34 58h20M36 30v4c0 4.5 8 7 8 10s-8 5.5-8 10v4M52 30v4c0 4.5-8 7-8 10s8 5.5 8 10v4"
-        className="certs-coming-soon__seal-glyph"
-      />
-      <circle cx="44" cy="44" r="2.2" fill="#00D9FF" />
-    </svg>
-  );
+function CategoryGlyph({ category }: { category: CertificateCategory }) {
+  switch (category) {
+    case 'backend':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+          <ellipse cx="12" cy="6" rx="7.5" ry="2.6" />
+          <path d="M4.5 6v12c0 1.44 3.36 2.6 7.5 2.6s7.5-1.16 7.5-2.6V6" />
+          <path d="M4.5 12c0 1.44 3.36 2.6 7.5 2.6s7.5-1.16 7.5-2.6" />
+        </svg>
+      );
+    case 'hki':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+          <path d="M12 3 19.5 6v6c0 4.6-3.2 8-7.5 9.5C7.7 20 4.5 16.6 4.5 12V6L12 3Z" />
+          <path d="m9 12 2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case 'security':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+          <rect x="4.5" y="10.5" width="15" height="10" rx="2" />
+          <path d="M8 10.5V7.5a4 4 0 1 1 8 0v3" />
+        </svg>
+      );
+    case 'ai':
+    default:
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3" strokeLinecap="round" />
+          <polygon points="12,7 17,12 12,17 7,12" strokeLinejoin="round" />
+        </svg>
+      );
+  }
 }
 
 function DocumentIcon() {
   return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M4 2.5h5.5L12.5 5.5v8H4v-11Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="miter"
-      />
-      <path
-        d="M9.5 2.5v3h3M6 8.5h4M6 11h3"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="square"
-      />
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M4 2.5h5.5L12.5 5.5v8H4v-11Z" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M9.5 2.5v3h3M6 8.5h4M6 11h3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
     </svg>
   );
 }
 
 function ShieldCheckIcon() {
   return (
-    <svg
-      width="15"
-      height="15"
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M8 1.8 13.4 3.9v4.2c0 3.3-2.2 5.7-5.4 6.7-3.2-1-5.4-3.4-5.4-6.7V3.9L8 1.8Z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-      <path
-        d="m5.5 8.1 1.7 1.7 3.4-3.5"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="square"
-      />
-    </svg>
-  );
-}
-
-function InspectIcon() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 16 16"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M1.5 8C3 4.8 5.3 3.5 8 3.5C10.7 3.5 13 4.8 14.5 8C13 11.2 10.7 12.5 8 12.5C5.3 12.5 3 11.2 1.5 8Z"
-        stroke="currentColor"
-        strokeWidth="1.7"
-      />
-      <circle cx="8" cy="8" r="2.2" fill="currentColor" />
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M8 1.8 13.4 3.9v4.2c0 3.3-2.2 5.7-5.4 6.7-3.2-1-5.4-3.4-5.4-6.7V3.9L8 1.8Z" stroke="currentColor" strokeWidth="1.6" />
+      <path d="m5.5 8.1 1.7 1.7 3.4-3.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="square" />
     </svg>
   );
 }
 
 export function CertificatesSection() {
   const { locale, pick } = useLanguage();
-  const { navigateToSection } = useRouter();
-  const { ref: revealRef, isVisible } = useReveal<HTMLDivElement>({
+  const { ref: sectionRef, isVisible } = useReveal<HTMLElement>({
     threshold: 0.01,
-    rootMargin: '0px 0px -24px 0px',
+    rootMargin: '0px 0px -20px 0px',
   });
 
   const certificates = portfolioConfig.certificates;
-  const hasCertificates = certificates.length > 0;
-  const linkedinSocial = useMemo(
-    () =>
-      portfolioConfig.socials.find((item) => item.platform === 'linkedin') ??
-      null,
-    [],
-  );
-
-  const [activeFilter, setActiveFilter] = useState<FilterValue>('all');
-  const [showAllInAll, setShowAllInAll] = useState<boolean>(false);
-  const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(
-    null,
-  );
-  const [copiedCredId, setCopiedCredId] = useState<boolean>(false);
+  const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
+  const [copiedCredId, setCopiedCredId] = useState(false);
 
   const modalRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const triggerBtnRef = useRef<HTMLButtonElement | null>(null);
   const copyTimerRef = useRef<number | null>(null);
-
-  const availableCategories = useMemo<FilterValue[]>(() => {
-    const present = new Set<CertificateCategory>(
-      certificates.map((cert) => cert.category),
-    );
-    const ordered = CATEGORY_ORDER.filter((cat) => present.has(cat));
-    return ['all', ...ordered];
-  }, [certificates]);
-
-  const categoryCounts = useMemo<Record<FilterValue, number>>(() => {
-    const counts: Record<FilterValue, number> = {
-      all: certificates.length,
-      ai: 0,
-      backend: 0,
-      hki: 0,
-      security: 0,
-      seminar: 0,
-    };
-    for (const cert of certificates) {
-      counts[cert.category] = (counts[cert.category] ?? 0) + 1;
-    }
-    return counts;
-  }, [certificates]);
-
-  const filteredCerts = useMemo(() => {
-    if (activeFilter === 'all') return certificates;
-    return certificates.filter((cert) => cert.category === activeFilter);
-  }, [certificates, activeFilter]);
-
-  const canExpandAll =
-    activeFilter === 'all' && filteredCerts.length > INITIAL_VISIBLE_ALL;
-
-  const visibleCerts = useMemo(() => {
-    if (canExpandAll && !showAllInAll) {
-      return filteredCerts.slice(0, INITIAL_VISIBLE_ALL);
-    }
-    return filteredCerts;
-  }, [canExpandAll, showAllInAll, filteredCerts]);
-
-  const remainingHiddenCount = Math.max(
-    0,
-    filteredCerts.length - INITIAL_VISIBLE_ALL,
-  );
 
   const closeModal = useCallback(() => {
     setSelectedCert(null);
@@ -361,7 +168,6 @@ export function CertificatesSection() {
     [],
   );
 
-  // Scroll lock, Escape close, and keyboard focus trap (Tab / Shift+Tab)
   useEffect(() => {
     if (!selectedCert) return;
 
@@ -389,9 +195,7 @@ export function CertificatesSection() {
         (el) =>
           !el.hasAttribute('disabled') &&
           el.getAttribute('aria-hidden') !== 'true' &&
-          (el.offsetWidth > 0 ||
-            el.offsetHeight > 0 ||
-            el.getClientRects().length > 0),
+          (el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length > 0),
       );
 
       if (focusables.length === 0) {
@@ -444,448 +248,146 @@ export function CertificatesSection() {
     });
   }, []);
 
-  const selectedVerifyUrl = selectedCert
-    ? cleanUrl(selectedCert.credentialUrl)
-    : null;
-  const selectedRawDocUrl = selectedCert
-    ? cleanUrl(selectedCert.documentUrl)
-    : null;
-  const selectedDocHref = selectedRawDocUrl
-    ? assetUrl(selectedRawDocUrl)
-    : null;
-  const selectedHasImagePreview = isImageDocumentUrl(selectedRawDocUrl);
+  const selectedVerifyUrl = selectedCert ? cleanUrl(selectedCert.credentialUrl) : null;
+  const selectedRawDocUrl = selectedCert ? cleanUrl(selectedCert.documentUrl) : null;
+  const selectedDocHref = selectedRawDocUrl ? assetUrl(selectedRawDocUrl) : null;
   const selectedIsOfficialRecordOnly = Boolean(
     selectedCert && !selectedVerifyUrl && !selectedRawDocUrl,
   );
 
   const t = {
-    eyebrow: '05 // CERTIFICATES',
-    subTag: locale === 'id' ? 'ARSIP KREDENSIAL' : 'VERIFIED ARCHIVE',
-    heading:
+    eyebrow: '06 // CERTIFICATIONS',
+    jpTag: '資格',
+    heading: locale === 'id' ? 'Sertifikasi & Kredensial' : 'Certifications',
+    subtitle:
       locale === 'id'
-        ? 'Sertifikat & Kredensial'
-        : 'Certificates & Credentials',
-    subtitle: hasCertificates
-      ? locale === 'id'
-        ? 'Kredensial terverifikasi lintas AI & LLM, sistem basis data, hak cipta perangkat lunak (HKI), keamanan IT, serta riset dan seminar.'
-        : 'Verified credentials spanning AI & LLMs, database systems, software copyright (HKI), IT security, and academic seminars & research.'
-      : locale === 'id'
-        ? 'Daftar sertifikat dan kredensial terverifikasi sedang dirapikan agar hanya dokumentasi resmi yang tampil di sini.'
-        : 'Verified credentials and certifications are currently being curated so only authentic documentation appears here.',
-    verifiedLabel: locale === 'id' ? 'TERVERIFIKASI' : 'VERIFIED',
-    soonStatCode: locale === 'id' ? 'SEGERA' : 'SOON',
-    soonStatLabel: locale === 'id' ? 'DISIAPKAN' : 'UPDATING',
-    comingSoonRibbon:
-      locale === 'id' ? 'STATUS // SEDANG DISIAPKAN' : 'STATUS // ARCHIVE SYNC',
-    comingSoonBadge:
-      locale === 'id'
-        ? 'SEGERA HADIR // DALAM PENYIAPAN'
-        : 'COMING SOON // IN PROGRESS',
-    comingSoonTitle:
-      locale === 'id'
-        ? 'Sertifikat Sedang Disiapkan'
-        : 'Certificates Coming Soon',
-    comingSoonDesc:
-      locale === 'id'
-        ? 'Sertifikat resmi dan bukti kompetensi teknis sedang didata untuk ditambahkan ke bagian ini. Sementara itu, Anda dapat menelusuri proyek kode aktif di bagian Proyek atau terhubung melalui LinkedIn.'
-        : 'Official certifications and verified technical credentials are currently being compiled for this section. In the meantime, explore active repositories in Projects or connect directly on LinkedIn.',
-    comingSoonProjectsCta: locale === 'id' ? 'Lihat Proyek' : 'Explore Projects',
-    comingSoonLinkedinCta:
-      locale === 'id' ? 'Buka LinkedIn' : 'Visit LinkedIn',
-    filterAria:
-      locale === 'id'
-        ? 'Filter kategori sertifikat'
-        : 'Filter certificates by category',
-    showingPrefix: locale === 'id' ? 'Menampilkan' : 'Showing',
-    showingOf: locale === 'id' ? 'dari' : 'of',
-    showingSuffix: locale === 'id' ? 'sertifikat' : 'certificates',
-    inspectBtn: locale === 'id' ? 'Lihat Detail' : 'Inspect Details',
-    verifyBtn: locale === 'id' ? 'Verifikasi' : 'Verify Online',
-    viewDocBtn: locale === 'id' ? 'Lihat Sertifikat' : 'View Certificate',
+        ? 'Kredensial teknis pilihan yang relevan dengan basis data, perangkat lunak, keamanan IT, dan AI.'
+        : 'Selected verified credentials relevant to databases, software engineering, IT security, and AI.',
+    viewPdf: locale === 'id' ? 'Lihat PDF' : 'View PDF',
+    verifyCredly: locale === 'id' ? 'Verifikasi' : 'Verify',
+    detailsBtn: locale === 'id' ? 'Detail' : 'Details',
     officialDjkiChip:
-      locale === 'id'
-        ? 'Tercatat Resmi · DJKI Kemenkum RI'
-        : 'Officially Registered · DJKI',
+      locale === 'id' ? 'Tercatat Resmi · DJKI' : 'Officially Registered · DJKI',
     officialDjkiModalNote:
       locale === 'id'
         ? 'Tercatat resmi pada pangkalan data DJKI Kementerian Hukum RI. Dokumen PDF asli disimpan secara privat untuk menjaga privasi data alamat para pencipta.'
         : 'Officially registered with DJKI (Ministry of Law of the Republic of Indonesia). The raw PDF is intentionally kept private to protect co-creators’ residential address data.',
-    previewHeading:
-      locale === 'id' ? 'Pratinjau Sertifikat' : 'Certificate Preview',
-    openFullImage:
-      locale === 'id' ? 'Buka Ukuran Penuh' : 'Open Full Size',
-    expandAllBtn:
-      locale === 'id'
-        ? `Tampilkan Semua ${filteredCerts.length} Sertifikat`
-        : `Show All ${filteredCerts.length} Certificates`,
-    collapseBtn:
-      locale === 'id' ? 'Tampilkan Lebih Sedikit' : 'Show Fewer',
     closeBtn: locale === 'id' ? 'Tutup modal' : 'Close dialog',
     closeActionBtn: locale === 'id' ? 'Tutup' : 'Close',
-    emptyText:
-      locale === 'id'
-        ? 'Belum ada sertifikat pada kategori ini.'
-        : 'No certificates found in this category.',
-    modalTag:
-      locale === 'id' ? 'DETAIL KREDENSIAL' : 'CREDENTIAL DOSSIER',
+    modalTag: locale === 'id' ? 'DETAIL KREDENSIAL' : 'CREDENTIAL DETAILS',
     issuerLabel: locale === 'id' ? 'Penerbit' : 'Issuer',
     dateLabel: locale === 'id' ? 'Tanggal Terbit' : 'Issued',
     categoryLabel: locale === 'id' ? 'Kategori' : 'Category',
     credIdLabel: locale === 'id' ? 'ID Kredensial' : 'Credential ID',
-    skillsLabel:
-      locale === 'id' ? 'Kompetensi Terverifikasi' : 'Verified Competencies',
     copyIdBtn: locale === 'id' ? 'Salin ID' : 'Copy ID',
     copiedBtn: locale === 'id' ? 'Tersalin!' : 'Copied!',
   };
 
+  if (certificates.length === 0) return null;
+
   return (
     <section
       id="certificates"
-      className="certs-section"
+      ref={sectionRef}
+      className={`certs-section${isVisible ? ' is-revealed' : ''}`}
       aria-labelledby="certs-heading"
     >
-      <div className="certs-bg-decor" aria-hidden="true">
-        <div className="certs-halftone-strip" />
-        <svg
-          className="certs-shards-svg"
-          viewBox="0 0 1200 420"
-          preserveAspectRatio="none"
-        >
-          <polygon
-            points="960,24 1045,60 995,118"
-            className="certs-shard certs-shard--soft"
-          />
-          <polygon
-            points="1080,82 1165,42 1142,148"
-            className="certs-shard certs-shard--mid"
-          />
-          <polygon
-            points="1028,150 1072,132 1058,195"
-            className="certs-shard certs-shard--bright"
-          />
-          <polygon
-            points="64,295 148,262 110,360"
-            className="certs-shard certs-shard--soft"
-          />
-          <polygon
-            points="162,334 205,310 190,378"
-            className="certs-shard certs-shard--bright"
-          />
-        </svg>
-        <span className="certs-watermark">CREDENTIALS</span>
-      </div>
-
-      <div
-        ref={revealRef}
-        className={`certs-container certs-reveal${isVisible ? ' is-visible' : ''}`}
-      >
-        <header className="certs-header-banner">
-          <div className="certs-header-slash" aria-hidden="true" />
+      <div className="certs-container">
+        <header className="certs-header">
           <div className="certs-header-main">
             <div className="certs-eyebrow-row">
               <span className="certs-eyebrow-badge">
                 <span>{t.eyebrow}</span>
               </span>
-              <span className="certs-sub-tag">{t.subTag}</span>
+              <span className="certs-jp-tag" lang="ja">
+                {t.jpTag}
+              </span>
             </div>
             <h2 id="certs-heading" className="certs-heading">
               {t.heading}
+              <span className="certs-title-slash" aria-hidden="true" />
             </h2>
-            <p className="certs-subtitle">{t.subtitle}</p>
           </div>
-
-          <div
-            className="certs-header-stat"
-            aria-label={
-              hasCertificates
-                ? `${certificates.length} ${t.verifiedLabel}`
-                : `${t.soonStatCode} ${t.soonStatLabel}`
-            }
-          >
-            <div
-              className={`certs-stat-card${!hasCertificates ? ' certs-stat-card--soon' : ''}`}
-            >
-              <span className="certs-stat-tri" aria-hidden="true" />
-              <span className="certs-stat-number">
-                {hasCertificates
-                  ? String(certificates.length).padStart(2, '0')
-                  : t.soonStatCode}
-              </span>
-              <span className="certs-stat-label">
-                {hasCertificates ? t.verifiedLabel : t.soonStatLabel}
-              </span>
-            </div>
-          </div>
+          <p className="certs-subtitle">{t.subtitle}</p>
         </header>
 
-        {!hasCertificates ? (
-          <div
-            className="certs-coming-soon"
-            role="region"
-            aria-label={t.comingSoonTitle}
-          >
-            <div className="certs-coming-soon__top">
-              <div className="certs-coming-soon__ribbon">
-                <span className="cert-card__index">05</span>
-                <span className="cert-card__issuer-name">
-                  {t.comingSoonRibbon}
-                </span>
-              </div>
-            </div>
+        <div className="certs-grid">
+          {certificates.map((cert) => {
+            const verifyUrl = cleanUrl(cert.credentialUrl);
+            const rawDocUrl = cleanUrl(cert.documentUrl);
+            const docHref = rawDocUrl ? assetUrl(rawDocUrl) : null;
+            const isOfficialOnly = !verifyUrl && !docHref;
 
-            <div className="certs-coming-soon__body">
-              <div className="certs-coming-soon__emblem" aria-hidden="true">
-                <ComingSoonSealIcon />
-              </div>
-
-              <div className="certs-coming-soon__content">
-                <span className="certs-coming-soon__badge">
-                  <span>{t.comingSoonBadge}</span>
-                </span>
-                <h3 className="certs-coming-soon__title">
-                  {t.comingSoonTitle}
-                </h3>
-                <p className="certs-coming-soon__desc">{t.comingSoonDesc}</p>
-
-                <div className="certs-coming-soon__actions">
-                  <button
-                    type="button"
-                    className="cert-btn cert-btn--primary"
-                    onClick={() => navigateToSection('projects')}
-                  >
-                    <span className="cert-btn__inner">
-                      <span>{t.comingSoonProjectsCta}</span>
-                      <ArrowRightIcon size={14} />
-                    </span>
-                  </button>
-
-                  {linkedinSocial && (
-                    <a
-                      href={linkedinSocial.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="cert-btn cert-btn--outline"
-                    >
-                      <span className="cert-btn__inner">
-                        <span>{t.comingSoonLinkedinCta}</span>
-                        <ExternalLinkIcon size={14} />
-                      </span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        ) : (
-          <>
-            <div className="certs-toolbar">
-              <div
-                className="certs-filter-group"
-                role="group"
-                aria-label={t.filterAria}
+            return (
+              <article
+                key={cert.id}
+                className={`cert-card cert-card--${cert.category}`}
               >
-                {availableCategories.map((cat) => {
-                  const isActive = activeFilter === cat;
-                  const label = pick(CATEGORY_LABELS[cat]);
-                  const count = categoryCounts[cat] ?? 0;
-
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      className={`certs-filter-pill${isActive ? ' is-active' : ''}`}
-                      aria-pressed={isActive}
-                      onClick={() => setActiveFilter(cat)}
-                    >
-                      <span className="certs-filter-pill__inner">
-                        <span className="certs-filter-pill__label">
-                          {label}
-                        </span>
-                        <span className="certs-filter-pill__count">
-                          {count}
-                        </span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <p className="certs-results-readout" aria-live="polite">
-                {t.showingPrefix} <strong>{visibleCerts.length}</strong>{' '}
-                {t.showingOf} <strong>{certificates.length}</strong>{' '}
-                {t.showingSuffix}
-              </p>
-            </div>
-
-            {visibleCerts.length === 0 ? (
-              <div className="certs-empty" role="status">
-                <p>{t.emptyText}</p>
-              </div>
-            ) : (
-              <>
-                <div className="certs-grid">
-                  {visibleCerts.map((cert, index) => {
-                    const verifyUrl = cleanUrl(cert.credentialUrl);
-                    const rawDocUrl = cleanUrl(cert.documentUrl);
-                    const docHref = rawDocUrl ? assetUrl(rawDocUrl) : null;
-                    const hasBothLinks = Boolean(verifyUrl && docHref);
-                    const isOfficialOnly = !verifyUrl && !docHref;
-
-                    const actionsClassName = hasBothLinks
-                      ? 'cert-card__actions cert-card__actions--triple'
-                      : isOfficialOnly
-                        ? 'cert-card__actions cert-card__actions--single'
-                        : 'cert-card__actions';
-
-                    return (
-                      <article
-                        key={cert.id}
-                        className={`cert-card cert-card--${cert.category}`}
-                      >
-                        <div className="cert-card__top">
-                          <div className="cert-card__ribbon-wrap">
-                            <div className="cert-card__issuer-ribbon">
-                              <span className="cert-card__index">
-                                {String(index + 1).padStart(2, '0')}
-                              </span>
-                              <span className="cert-card__issuer-name">
-                                {cert.issuer}
-                              </span>
-                            </div>
-                            <div className="cert-card__meta-chips">
-                              <span className="cert-card__date">
-                                {cert.issueDate}
-                              </span>
-                              <span className="cert-card__cat-tag">
-                                {CATEGORY_CODES[cert.category]} //{' '}
-                                {pick(CATEGORY_LABELS[cert.category])}
-                              </span>
-                            </div>
-                          </div>
-
-                          <div className="cert-card__seal" aria-hidden="true">
-                            <CategorySealIcon category={cert.category} />
-                          </div>
-                        </div>
-
-                        <div className="cert-card__body">
-                          <h3 className="cert-card__title">
-                            {pick(cert.title)}
-                          </h3>
-                          <p className="cert-card__desc">
-                            {pick(cert.description)}
-                          </p>
-
-                          {cert.skills.length > 0 && (
-                            <ul
-                              className="cert-card__skills"
-                              aria-label={t.skillsLabel}
-                            >
-                              {cert.skills.map((skill) => (
-                                <li
-                                  key={skill}
-                                  className="cert-card__skill-chip"
-                                >
-                                  {skill}
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                        </div>
-
-                        <div className="cert-card__footer">
-                          <div className="cert-card__cred-row">
-                            <span className="cert-card__cred-prefix">ID</span>
-                            <code className="cert-card__cred-id">
-                              {cert.credentialId}
-                            </code>
-                          </div>
-
-                          {isOfficialOnly && (
-                            <div className="cert-card__official-chip">
-                              <ShieldCheckIcon />
-                              <span>{t.officialDjkiChip}</span>
-                            </div>
-                          )}
-
-                          <div className={actionsClassName}>
-                            <button
-                              type="button"
-                              className="cert-btn cert-btn--primary"
-                              onClick={(e) => openModal(cert, e.currentTarget)}
-                            >
-                              <span className="cert-btn__inner">
-                                <InspectIcon />
-                                <span>{t.inspectBtn}</span>
-                              </span>
-                            </button>
-
-                            {verifyUrl && (
-                              <a
-                                href={verifyUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="cert-btn cert-btn--accent"
-                              >
-                                <span className="cert-btn__inner">
-                                  <span>{t.verifyBtn}</span>
-                                  <ExternalLinkIcon size={14} />
-                                </span>
-                              </a>
-                            )}
-
-                            {docHref && (
-                              <a
-                                href={docHref}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="cert-btn cert-btn--outline"
-                              >
-                                <span className="cert-btn__inner">
-                                  <DocumentIcon />
-                                  <span>{t.viewDocBtn}</span>
-                                  <ExternalLinkIcon size={14} />
-                                </span>
-                              </a>
-                            )}
-                          </div>
-                        </div>
-                      </article>
-                    );
-                  })}
+                <div className="cert-card__top">
+                  <div className="cert-card__cat-wrap">
+                    <span className="cert-card__icon" aria-hidden="true">
+                      <CategoryGlyph category={cert.category} />
+                    </span>
+                    <span className="cert-card__cat-tag">
+                      {CATEGORY_CODES[cert.category]} · {pick(CATEGORY_LABELS[cert.category])}
+                    </span>
+                  </div>
+                  <span className="cert-card__date">{cert.issueDate}</span>
                 </div>
 
-                {canExpandAll && (
-                  <div className="certs-expand-bar">
-                    <span className="certs-expand-line" aria-hidden="true" />
+                <h3 className="cert-card__title">{pick(cert.title)}</h3>
+                <p className="cert-card__issuer">{cert.issuer}</p>
+
+                <div className="cert-card__footer">
+                  <div className="cert-card__meta">
+                    <code className="cert-card__cred-id">ID: {cert.credentialId}</code>
+                    {isOfficialOnly && (
+                      <span className="cert-card__official-chip">
+                        <ShieldCheckIcon />
+                        <span>{t.officialDjkiChip}</span>
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="cert-card__actions">
+                    {docHref && (
+                      <a
+                        href={docHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cert-btn cert-btn--primary"
+                      >
+                        <DocumentIcon />
+                        <span>{t.viewPdf}</span>
+                        <ExternalLinkIcon size={12} />
+                      </a>
+                    )}
+
+                    {verifyUrl && (
+                      <a
+                        href={verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cert-btn cert-btn--accent"
+                      >
+                        <span>{t.verifyCredly}</span>
+                        <ExternalLinkIcon size={12} />
+                      </a>
+                    )}
+
                     <button
                       type="button"
-                      className="certs-expand-btn"
-                      aria-expanded={showAllInAll}
-                      onClick={() => setShowAllInAll((prev) => !prev)}
+                      className={`cert-btn ${isOfficialOnly ? 'cert-btn--primary' : 'cert-btn--outline'}`}
+                      onClick={(e) => openModal(cert, e.currentTarget)}
                     >
-                      <span className="certs-expand-btn__inner">
-                        <span>
-                          {showAllInAll ? t.collapseBtn : t.expandAllBtn}
-                        </span>
-                        {!showAllInAll && (
-                          <span className="certs-expand-btn__badge">
-                            +{remainingHiddenCount}
-                          </span>
-                        )}
-                        <ChevronDownIcon
-                          size={16}
-                          className={`certs-expand-chevron${showAllInAll ? ' is-expanded' : ''}`}
-                        />
-                      </span>
+                      <span>{t.detailsBtn}</span>
                     </button>
-                    <span className="certs-expand-line" aria-hidden="true" />
                   </div>
-                )}
-              </>
-            )}
-          </>
-        )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
 
       {selectedCert &&
@@ -902,22 +404,17 @@ export function CertificatesSection() {
           >
             <div
               ref={modalRef}
-              className={`cert-modal cert-modal--${selectedCert.category}`}
+              className="cert-modal"
               role="dialog"
               aria-modal="true"
               aria-labelledby="cert-modal-title"
             >
               <div className="cert-modal__header">
-                <div className="cert-modal__header-left">
-                  <div className="cert-modal__seal" aria-hidden="true">
-                    <CategorySealIcon category={selectedCert.category} />
-                  </div>
-                  <div className="cert-modal__heading-group">
-                    <span className="cert-modal__kicker">{t.modalTag}</span>
-                    <h3 id="cert-modal-title" className="cert-modal__title">
-                      {pick(selectedCert.title)}
-                    </h3>
-                  </div>
+                <div className="cert-modal__heading-group">
+                  <span className="cert-modal__kicker">{t.modalTag}</span>
+                  <h3 id="cert-modal-title" className="cert-modal__title">
+                    {pick(selectedCert.title)}
+                  </h3>
                 </div>
 
                 <button
@@ -927,54 +424,21 @@ export function CertificatesSection() {
                   onClick={closeModal}
                   aria-label={t.closeBtn}
                 >
-                  <span className="cert-modal__close-key">ESC</span>
                   <CloseIcon size={16} />
                 </button>
               </div>
 
               <div className="cert-modal__body">
-                <p className="cert-modal__desc">
-                  {pick(selectedCert.description)}
-                </p>
+                <p className="cert-modal__desc">{pick(selectedCert.description)}</p>
 
                 {selectedIsOfficialRecordOnly && (
-                  <div className="cert-modal__official-banner">
+                  <div className="cert-modal__official-banner" role="note">
                     <div className="cert-modal__official-chip">
                       <ShieldCheckIcon />
                       <span>{t.officialDjkiChip}</span>
                     </div>
-                    <p className="cert-modal__official-note">
-                      {t.officialDjkiModalNote}
-                    </p>
+                    <p className="cert-modal__official-note">{t.officialDjkiModalNote}</p>
                   </div>
-                )}
-
-                {selectedDocHref && selectedHasImagePreview && (
-                  <figure className="cert-modal__preview">
-                    <div className="cert-modal__preview-bar">
-                      <span className="cert-modal__preview-label">
-                        {t.previewHeading}
-                      </span>
-                      <a
-                        href={selectedDocHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="cert-modal__preview-link"
-                      >
-                        <span>{t.openFullImage}</span>
-                        <ExternalLinkIcon size={13} />
-                      </a>
-                    </div>
-                    <div className="cert-modal__preview-frame">
-                      <img
-                        src={selectedDocHref}
-                        alt={pick(selectedCert.title)}
-                        className="cert-modal__preview-img"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                  </figure>
                 )}
 
                 <dl className="cert-modal__meta-grid">
@@ -997,35 +461,14 @@ export function CertificatesSection() {
                       <button
                         type="button"
                         className={`cert-modal__copy-btn${copiedCredId ? ' is-copied' : ''}`}
-                        onClick={() =>
-                          handleCopyCredentialId(selectedCert.credentialId)
-                        }
+                        onClick={() => handleCopyCredentialId(selectedCert.credentialId)}
                       >
-                        {copiedCredId ? (
-                          <CheckIcon size={14} />
-                        ) : (
-                          <CopyIcon size={14} />
-                        )}
+                        {copiedCredId ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
                         <span>{copiedCredId ? t.copiedBtn : t.copyIdBtn}</span>
                       </button>
                     </dd>
                   </div>
                 </dl>
-
-                {selectedCert.skills.length > 0 && (
-                  <div className="cert-modal__skills-block">
-                    <span className="cert-modal__skills-heading">
-                      {t.skillsLabel}
-                    </span>
-                    <ul className="cert-card__skills">
-                      {selectedCert.skills.map((skill) => (
-                        <li key={skill} className="cert-card__skill-chip">
-                          {skill}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
               </div>
 
               <div className="cert-modal__footer">
@@ -1034,12 +477,10 @@ export function CertificatesSection() {
                     href={selectedVerifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="cert-btn cert-btn--primary"
+                    className="cert-btn cert-btn--accent"
                   >
-                    <span className="cert-btn__inner">
-                      <span>{t.verifyBtn}</span>
-                      <ExternalLinkIcon size={14} />
-                    </span>
+                    <span>{t.verifyCredly}</span>
+                    <ExternalLinkIcon size={12} />
                   </a>
                 )}
 
@@ -1048,17 +489,11 @@ export function CertificatesSection() {
                     href={selectedDocHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={
-                      selectedVerifyUrl
-                        ? 'cert-btn cert-btn--accent'
-                        : 'cert-btn cert-btn--primary'
-                    }
+                    className="cert-btn cert-btn--primary"
                   >
-                    <span className="cert-btn__inner">
-                      <DocumentIcon />
-                      <span>{t.viewDocBtn}</span>
-                      <ExternalLinkIcon size={14} />
-                    </span>
+                    <DocumentIcon />
+                    <span>{t.viewPdf}</span>
+                    <ExternalLinkIcon size={12} />
                   </a>
                 )}
 
@@ -1067,9 +502,7 @@ export function CertificatesSection() {
                   className="cert-btn cert-btn--outline"
                   onClick={closeModal}
                 >
-                  <span className="cert-btn__inner">
-                    <span>{t.closeActionBtn}</span>
-                  </span>
+                  <span>{t.closeActionBtn}</span>
                 </button>
               </div>
             </div>

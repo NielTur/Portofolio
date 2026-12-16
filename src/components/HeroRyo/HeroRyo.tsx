@@ -41,8 +41,6 @@ export function HeroRyo() {
 
   const emblemLabel =
     locale === 'id' ? 'Laptop / Workstation Developer' : 'Laptop / Developer Workstation';
-  const cvUnavailableTitle =
-    locale === 'id' ? 'CV PDF akan segera tersedia' : 'CV PDF coming soon';
 
   return (
     <section id="hero" className="hero-ryo" aria-labelledby="hero-heading">
@@ -143,10 +141,10 @@ export function HeroRyo() {
           </div>
         </div>
 
-        {/* === BOTTOM EDITORIAL HAIRLINE & 3-CTA ACTION RAIL === */}
+        {/* === BOTTOM EDITORIAL HAIRLINE & ACTION RAIL === */}
         <div className="hero-ryo__action-rail">
           <div className="hero-ryo__scroll-meta">
-            <span className="hero-ryo__issue-code">00 // PORTFOLIO</span>
+            <span className="hero-ryo__issue-code">01 // PORTFOLIO</span>
             <a
               href="#about"
               className="hero-ryo__scroll-cue"
@@ -157,7 +155,9 @@ export function HeroRyo() {
             </a>
           </div>
 
-          <div className="hero-ryo__cta-group">
+          <div
+            className={`hero-ryo__cta-group${resolvedCvHref ? ' hero-ryo__cta-group--three' : ''}`}
+          >
             <a
               href="#projects"
               className="hero-ryo__cta hero-ryo__cta--primary"
@@ -167,7 +167,7 @@ export function HeroRyo() {
               <ArrowRightIcon size={15} />
             </a>
 
-            {resolvedCvHref ? (
+            {resolvedCvHref && (
               <a
                 href={resolvedCvHref}
                 download={cvFilename}
@@ -176,17 +176,6 @@ export function HeroRyo() {
                 <DownloadIcon size={15} />
                 <span className="hero-ryo__cta-text">{pick(hero.ctaCv)}</span>
               </a>
-            ) : (
-              <button
-                type="button"
-                disabled
-                aria-disabled="true"
-                title={cvUnavailableTitle}
-                className="hero-ryo__cta hero-ryo__cta--cv hero-ryo__cta--disabled"
-              >
-                <DownloadIcon size={15} />
-                <span className="hero-ryo__cta-text">{pick(hero.ctaCvUnavailable)}</span>
-              </button>
             )}
 
             <a

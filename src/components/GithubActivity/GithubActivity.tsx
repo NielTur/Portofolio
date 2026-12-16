@@ -393,28 +393,11 @@ export function GithubActivity({ username }: GithubActivityProps) {
     return resultMap;
   }, [scopedItems]);
 
-  // Overall totals across loaded (repo-scoped) history
-  const totalStats = useMemo(() => {
-    let commits = 0;
-    const repos = new Set<string>();
-    for (const item of scopedItems) {
-      commits += getItemCommitCount(item);
-      repos.add(item.repoName);
-    }
-    return {
-      commits,
-      days: dayBuckets.size,
-      repos: repos.size,
-    };
-  }, [scopedItems, dayBuckets]);
-
-  // Calendar grid & exact month-scoped stats (always match the visible calendar 1-to-1)
+  // Calendar grid & peak/active-day counts for the visible month
   const {
     calendarCells,
     peakDateKeyInMonth,
-    monthCommits,
     monthActiveDays,
-    monthRepoCount,
   } = useMemo(() => {
     const firstDayWeekday = new Date(viewYear, viewMonth, 1).getDay();
     const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
@@ -434,8 +417,6 @@ export function GithubActivity({ username }: GithubActivityProps) {
     let peakCount = 0;
     let minCount = Infinity;
     let activeDays = 0;
-    let commitsSum = 0;
-    const reposInMonth = new Set<string>();
 
     for (let day = 1; day <= daysInMonth; day += 1) {
       const dateKey = `${viewYear}-${pad2(viewMonth + 1)}-${pad2(day)}`;
@@ -444,8 +425,6 @@ export function GithubActivity({ username }: GithubActivityProps) {
 
       if (bucket) {
         activeDays += 1;
-        commitsSum += bucket.commitCount;
-        for (const it of bucket.items) reposInMonth.add(it.repoName);
         if (bucket.commitCount > peakCount) {
           peakCount = bucket.commitCount;
           peakKey = dateKey;
@@ -470,9 +449,7 @@ export function GithubActivity({ username }: GithubActivityProps) {
     return {
       calendarCells: cells,
       peakDateKeyInMonth: verifiedPeak,
-      monthCommits: commitsSum,
       monthActiveDays: activeDays,
-      monthRepoCount: reposInMonth.size,
     };
   }, [viewYear, viewMonth, dayBuckets]);
 
@@ -552,41 +529,27 @@ export function GithubActivity({ username }: GithubActivityProps) {
       aria-labelledby="ga-heading"
     >
       <div className="ga-inner">
-        {/* Top Header */}
+        {/* Compact Single-Row Secondary Header */}
         <header className="ga-top">
           <div className="ga-heading-block">
-            <div className="ga-kicker-row">
-              <span className="ga-index-tag">
-                <span>
-                  {pick({
-                    en: 'GITHUB ACTIVITY',
-                    id: 'AKTIVITAS GITHUB',
-                  })}
-                </span>
-              </span>
-              <a
-                href={profileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ga-handle-link"
-              >
-                <GitHubIcon size={14} />
-                @{activeUsername}
-                <ExternalLinkIcon size={12} />
-              </a>
-            </div>
             <h2 id="ga-heading" className="ga-title">
-              {pick({
-                en: 'RECENT GITHUB UPDATES',
-                id: 'RIWAYAT UPDATE GITHUB',
-              })}
+              <GitHubIcon size={17} />
+              <span>
+                {pick({
+                  en: 'Recent GitHub Activity',
+                  id: 'Aktivitas GitHub Terbaru',
+                })}
+              </span>
             </h2>
-            <p className="ga-subtitle">
-              {pick({
-                en: 'Live commit history from my public repositories. Pick any highlighted date to see what was updated.',
-                id: 'Riwayat pembaruan kode langsung dari repositori publik saya. Klik tanggal bertanda untuk melihat detailnya.',
-              })}
-            </p>
+            <a
+              href={profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ga-handle-link"
+            >
+              @{activeUsername}
+              <ExternalLinkIcon size={11} />
+            </a>
           </div>
 
           <div className="ga-controls">
@@ -599,7 +562,7 @@ export function GithubActivity({ username }: GithubActivityProps) {
               ) : isLiveWithItems ? (
                 <span className="ga-status-pill ga-status-pill--live">
                   <span className="ga-status-pill__dot" aria-hidden="true" />
-                  {`LIVE · @${activeUsername}`}
+                  LIVE
                 </span>
               ) : (
                 <span className="ga-status-pill ga-status-pill--unavailable">
@@ -621,8 +584,9 @@ export function GithubActivity({ username }: GithubActivityProps) {
                 en: 'Refresh GitHub updates',
                 id: 'Muat ulang update GitHub',
               })}
+              title={pick({ en: 'Refresh', id: 'Muat Ulang' })}
             >
-              <RefreshIcon className={loading ? 'ga-spin' : undefined} size={14} />
+              <RefreshIcon className={loading ? 'ga-spin' : undefined} size={13} />
               <span>{pick({ en: 'Refresh', id: 'Muat Ulang' })}</span>
             </button>
           </div>
@@ -675,12 +639,6 @@ export function GithubActivity({ username }: GithubActivityProps) {
                   <span aria-hidden="true">›</span>
                 </button>
               </div>
-              <p className="ga-cal-hint">
-                {pick({
-                  en: 'Small number under a date shows commits on that day.',
-                  id: 'Angka kecil di bawah tanggal menunjukkan jumlah update.',
-                })}
-              </p>
             </div>
 
             <div className="ga-cal-weekdays" aria-hidden="true">
@@ -804,65 +762,6 @@ export function GithubActivity({ username }: GithubActivityProps) {
                   <span className="ga-cal-legend__swatch ga-cal-legend__swatch--selected" />
                   {pick({ en: 'Selected', id: 'Dipilih' })}
                 </span>
-              </div>
-
-              <div className="ga-cal-stats-wrap">
-                <p className="ga-cal-stats-scope">
-                  {locale === 'id'
-                    ? `Ringkasan ${MONTH_FULL.id[viewMonth]} ${viewYear}`
-                    : `Summary for ${MONTH_FULL.en[viewMonth]} ${viewYear}`}
-                </p>
-                <div className="ga-cal-stats">
-                  <div className="ga-cal-stat ga-cal-stat--commits">
-                    <span className="ga-cal-stat__value">
-                      {isLive ? monthCommits : '—'}
-                    </span>
-                    <span className="ga-cal-stat__label">
-                      {pick({ en: 'Commits', id: 'Update' })}
-                    </span>
-                    {isLive && (
-                      <span className="ga-cal-stat__sub">
-                        {totalStats.commits > monthCommits
-                          ? locale === 'id'
-                            ? `${totalStats.commits} total`
-                            : `${totalStats.commits} recent`
-                          : pick({ en: 'this month', id: 'bulan ini' })}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="ga-cal-stat ga-cal-stat--days">
-                    <span className="ga-cal-stat__value">
-                      {isLive ? monthActiveDays : '—'}
-                    </span>
-                    <span className="ga-cal-stat__label">
-                      {pick({ en: 'Active Days', id: 'Hari Aktif' })}
-                    </span>
-                    {isLive && (
-                      <span className="ga-cal-stat__sub">
-                        {pick({ en: 'in calendar', id: 'di kalender' })}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="ga-cal-stat ga-cal-stat--repos">
-                    <span className="ga-cal-stat__value">
-                      {isLive ? monthRepoCount : '—'}
-                    </span>
-                    <span className="ga-cal-stat__label">
-                      {pick({ en: 'Projects', id: 'Proyek' })}
-                    </span>
-                    {isLive && (
-                      <span className="ga-cal-stat__sub">
-                        {totalStats.repos > monthRepoCount
-                          ? locale === 'id'
-                            ? `${totalStats.repos} total`
-                            : `${totalStats.repos} total`
-                          : pick({ en: 'this month', id: 'bulan ini' })}
-                      </span>
-                    )}
-                  </div>
-                </div>
               </div>
             </div>
           </div>
@@ -1020,8 +919,8 @@ export function GithubActivity({ username }: GithubActivityProps) {
                           const isExpanded = Boolean(expandedCardIds[item.id]);
                           const visibleCommits = isExpanded
                             ? item.commits
-                            : item.commits.slice(0, 4);
-                          const hiddenCount = Math.max(0, item.commits.length - 4);
+                            : item.commits.slice(0, 2);
+                          const hiddenCount = Math.max(0, item.commits.length - 2);
 
                           return (
                             <article key={item.id} className="ga-repo-card">

@@ -87,7 +87,7 @@ export interface SkillItem {
   id: string;
   name: string;
   category: SkillCategory;
-  proficiency: SkillProficiency;
+  proficiency?: SkillProficiency;
   summary: LocalizedText;
   iconKey: string;
   projects: SkillProjectRef[];

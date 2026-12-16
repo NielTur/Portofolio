@@ -14,13 +14,13 @@ interface NavSectionItem {
 }
 
 const NAV_SECTIONS: NavSectionItem[] = [
-  { id: 'hero', code: '00', label: { en: 'Home', id: 'Beranda' } },
-  { id: 'about', code: '01', label: { en: 'About', id: 'Tentang' } },
-  { id: 'skills', code: '02', label: { en: 'Skills', id: 'Keahlian' } },
-  { id: 'projects', code: '03', label: { en: 'Projects', id: 'Proyek' } },
-  { id: 'experience', code: '04', label: { en: 'Experience', id: 'Pengalaman' } },
-  { id: 'certificates', code: '05', label: { en: 'Certificates', id: 'Sertifikat' } },
-  { id: 'contact', code: '06', label: { en: 'Contact', id: 'Kontak' } },
+  { id: 'hero', code: '01', label: { en: 'Home', id: 'Beranda' } },
+  { id: 'about', code: '02', label: { en: 'About', id: 'Tentang' } },
+  { id: 'skills', code: '03', label: { en: 'Skills', id: 'Keahlian' } },
+  { id: 'projects', code: '04', label: { en: 'Projects', id: 'Proyek' } },
+  { id: 'experience', code: '05', label: { en: 'Experience', id: 'Pengalaman' } },
+  { id: 'certificates', code: '06', label: { en: 'Certificates', id: 'Sertifikat' } },
+  { id: 'contact', code: '07', label: { en: 'Contact', id: 'Kontak' } },
 ];
 
 const FOCUSABLE_SELECTOR =
